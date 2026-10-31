@@ -83,7 +83,7 @@ in crux-toolkit/crux-toolkit.
 | [#423](https://github.com/crux-toolkit/crux-toolkit/issues/423) | mzIdentML file malformed | 35 | crash | | | | | |
 | [#429](https://github.com/crux-toolkit/crux-toolkit/issues/429) | Failure to parse mzid file | 35 | crash | | | | | |
 | [#432](https://github.com/crux-toolkit/crux-toolkit/issues/432) | cascade-search failing at "Starting search" with (edited:) num-threads > 1 | 36 | crash | | | | | |
-| [#435](https://github.com/crux-toolkit/crux-toolkit/issues/435) | Crux percolator: spectrum neutral mass and peptide mass are off by multiples of the TMT static mod | 9 | silent-wrong-result | | | | | |
+| [#435](https://github.com/crux-toolkit/crux-toolkit/issues/435) | Crux percolator: spectrum neutral mass and peptide mass are off by multiples of the TMT static mod | 9 | silent-wrong-result | confirmed | linux | [repro](../../test/triage/issue-435/) | 0f57aa531 | Comet TMT pepXML (issue's file, 70-query subset): make-pin CalcMass is 228.16 Da below Comet's calc_neutral_pep_mass (+proton) on 22/46 PSMs, all without a variable N-term mod; the static N-terminal TMT (229.16) is dropped. Correct on the other 24. Same mechanism as #375. |
 | [#438](https://github.com/crux-toolkit/crux-toolkit/issues/438) | Add command for TMT/iTRAQ quantitation | 80 | enhancement | | | | | |
 | [#439](https://github.com/crux-toolkit/crux-toolkit/issues/439) | Create spectrum-convert command | 1 | enhancement | | | | | |
 | [#440](https://github.com/crux-toolkit/crux-toolkit/issues/440) | Allow param-medic to work in m/z or ppm | 75 | enhancement | | | | | |
