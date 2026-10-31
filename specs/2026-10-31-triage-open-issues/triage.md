@@ -1,0 +1,132 @@
+# Triage table
+
+Source of truth for Phase 1 (see `requirements.md`). One row per open issue
+in crux-toolkit/crux-toolkit.
+
+## Baseline
+
+- **Triaged against:** upstream `master` @ `0f57aa531` unless a row says
+  otherwise.
+- **Build:** _to be filled in plan step 2 (build command, compiler,
+  `crux version`)._
+
+## Columns
+
+- **Phase:** the roadmap phase the issue belongs to (`specs/roadmap.md`).
+- **Category:** the `research/issues` category. It comes from the phase's
+  severity marker in the roadmap, or else from its stage: B
+  silent-wrong-result, C crash, D and E build, F and G usability, H
+  enhancement. #439 and #452 (Phase 1) are feature requests, so
+  enhancement.
+- **Status:** `confirmed` · `cannot-reproduce` · `already-fixed` ·
+  `needs-platform` (interim only).
+- **Platform:** where the repro was run (`linux`, `windows`, `macos-arm64`,
+  `macos-x86_64`).
+- **Repro:** `test/triage/issue-<N>/`, or the evidence of absence for an
+  enhancement.
+- **SHA:** the master commit the repro was run against.
+- **Notes:** the wrong value seen, the fixing commit for `already-fixed`,
+  the evidence-comment link, or a severity-tier concern.
+
+| Issue | Title | Phase | Category | Status | Platform | Repro | SHA | Notes |
+|---|---|---|---|---|---|---|---|---|
+| [#4](https://github.com/crux-toolkit/crux-toolkit/issues/4) | Update handling of ambiguous AA masses | 29 | silent-wrong-result | | | | | |
+| [#5](https://github.com/crux-toolkit/crux-toolkit/issues/5) | Change SpectrumCollection to use binary search for lookups | 81 | enhancement | | | | | |
+| [#64](https://github.com/crux-toolkit/crux-toolkit/issues/64) | Tide theoretical spectra are limited to charge 2+ fragments | 63 | enhancement | | | | | |
+| [#85](https://github.com/crux-toolkit/crux-toolkit/issues/85) | Specify whether a modification impacts digestion or cross-linking | 68 | enhancement | | | | | |
+| [#91](https://github.com/crux-toolkit/crux-toolkit/issues/91) | Implement amino acid-dependent neutral losses | 69 | enhancement | | | | | |
+| [#94](https://github.com/crux-toolkit/crux-toolkit/issues/94) | hardklor output: crux hardklor different than crux bullseye | 26 | silent-wrong-result | | | | | |
+| [#110](https://github.com/crux-toolkit/crux-toolkit/issues/110) | Pass digestion rules instead of enzyme names | 67 | enhancement | | | | | |
+| [#113](https://github.com/crux-toolkit/crux-toolkit/issues/113) | Modify PinWriter to use DelimitedFileWriter | 74 | enhancement | | | | | |
+| [#159](https://github.com/crux-toolkit/crux-toolkit/issues/159) | MatchCollectionParser creating Proteins for Targets instead of PostProcess Proteins | 27 | silent-wrong-result | | | | | |
+| [#162](https://github.com/crux-toolkit/crux-toolkit/issues/162) | Update Crux APIs | 61 | usability | | | | | |
+| [#164](https://github.com/crux-toolkit/crux-toolkit/issues/164) | Add a "node" for Crux in ProteomeDiscoverer | 82 | enhancement | | | | | |
+| [#165](https://github.com/crux-toolkit/crux-toolkit/issues/165) | Add support for ECD/ETD spectra to Tide | 64 | enhancement | | | | | |
+| [#167](https://github.com/crux-toolkit/crux-toolkit/issues/167) | Enable --use-spec-features in Q-Ranker with modified peptides. | 73 | enhancement | | | | | |
+| [#177](https://github.com/crux-toolkit/crux-toolkit/issues/177) | Bullseye does not follow spec | 26 | silent-wrong-result | | | | | |
+| [#202](https://github.com/crux-toolkit/crux-toolkit/issues/202) | Improve "No search paths found!" error message | 53 | usability | | | | | |
+| [#209](https://github.com/crux-toolkit/crux-toolkit/issues/209) | Percolator performs poorly in conjunction with exact p-values | 15 | silent-wrong-result | | | | | |
+| [#219](https://github.com/crux-toolkit/crux-toolkit/issues/219) | Enhance CMake packaging code to create installers for OS X and Windows | 48 | build | | | | | |
+| [#223](https://github.com/crux-toolkit/crux-toolkit/issues/223) | Group parameter file options by command | 56 | usability | | | | | |
+| [#225](https://github.com/crux-toolkit/crux-toolkit/issues/225) | tide-search results are incorrect when exact-pvalue is used with non-tsv formats | 14 | silent-wrong-result | | | | | |
+| [#233](https://github.com/crux-toolkit/crux-toolkit/issues/233) | All crux commands should start by outputting the Crux version number | 52 | usability | | | | | |
+| [#272](https://github.com/crux-toolkit/crux-toolkit/issues/272) | tide-index should treat asterisks as stop codons | 65 | enhancement | | | | | |
+| [#282](https://github.com/crux-toolkit/crux-toolkit/issues/282) | Make assign-confidence work with generic tab-delimited files | 57 | usability | | | | | |
+| [#293](https://github.com/crux-toolkit/crux-toolkit/issues/293) | Add Crux version number to output files | 52 | usability | | | | | |
+| [#298](https://github.com/crux-toolkit/crux-toolkit/issues/298) | Alternative output formats unavailable in conjunction with exact p-values | 14 | silent-wrong-result | | | | | |
+| [#303](https://github.com/crux-toolkit/crux-toolkit/issues/303) | top-match does not work correctly for delimited files | 23 | silent-wrong-result | | | | | |
+| [#311](https://github.com/crux-toolkit/crux-toolkit/issues/311) | Add use-*-ions flags to tide-index | 62 | enhancement | | | | | |
+| [#318](https://github.com/crux-toolkit/crux-toolkit/issues/318) | PSMConvert fatal exception on mac os x | 38 | crash | | | | | |
+| [#322](https://github.com/crux-toolkit/crux-toolkit/issues/322) | Fix lint test errors in all directories. | 47 | build | | | | | |
+| [#325](https://github.com/crux-toolkit/crux-toolkit/issues/325) | Once lint errors are removed, add readability/casting test back in and fix errors | 47 | build | | | | | |
+| [#332](https://github.com/crux-toolkit/crux-toolkit/issues/332) | Add PEFF support to tide-index | 66 | enhancement | | | | | |
+| [#333](https://github.com/crux-toolkit/crux-toolkit/issues/333) | Allow tide-index to handle selenocysteine | 65 | enhancement | | | | | |
+| [#335](https://github.com/crux-toolkit/crux-toolkit/issues/335) | Handle missing input columns in assign-confidence | 57 | usability | | | | | |
+| [#346](https://github.com/crux-toolkit/crux-toolkit/issues/346) | Add to developers doc a page describing how to track Crux usage | 60 | usability | | | | | |
+| [#353](https://github.com/crux-toolkit/crux-toolkit/issues/353) | Create smoke tests for cascade-search | 49 | build | | | | | |
+| [#358](https://github.com/crux-toolkit/crux-toolkit/issues/358) | Cascade search file column bug | 24 | silent-wrong-result | | | | | |
+| [#368](https://github.com/crux-toolkit/crux-toolkit/issues/368) | percolator -- different results based on input filetype | 10 | silent-wrong-result | | | | | |
+| [#375](https://github.com/crux-toolkit/crux-toolkit/issues/375) | crux percolator n-terminal modification | 11 | silent-wrong-result | | | | | |
+| [#378](https://github.com/crux-toolkit/crux-toolkit/issues/378) | Crux Percolator does not handle non-standard feature files properly | 21 | silent-wrong-result | | | | | |
+| [#388](https://github.com/crux-toolkit/crux-toolkit/issues/388) | Tide does not report ties properly | 13 | silent-wrong-result | | | | | |
+| [#389](https://github.com/crux-toolkit/crux-toolkit/issues/389) | predict-peptide-ions does not allow modifications | 70 | enhancement | | | | | |
+| [#396](https://github.com/crux-toolkit/crux-toolkit/issues/396) | make-pin not filling in some fields | 20 | silent-wrong-result | | | | | |
+| [#398](https://github.com/crux-toolkit/crux-toolkit/issues/398) | Can't build crux-support (ptr_fun wrapper error) | 43 | build | | | | | |
+| [#408](https://github.com/crux-toolkit/crux-toolkit/issues/408) | pepXML splits search_hits across spectrum_queries | 22 | silent-wrong-result | | | | | |
+| [#409](https://github.com/crux-toolkit/crux-toolkit/issues/409) | Problems with spectral-count temp files | 31 | crash | | | | | |
+| [#416](https://github.com/crux-toolkit/crux-toolkit/issues/416) | Get smoke tests to work on MacOS | 46 | build | | | | | |
+| [#417](https://github.com/crux-toolkit/crux-toolkit/issues/417) | error: ‘unique_ptr’ in namespace ‘std’ does not name a type | 43 | build | | | | | |
+| [#418](https://github.com/crux-toolkit/crux-toolkit/issues/418) | param-medic not integrated with cascade-search | 37 | crash | | | | | |
+| [#423](https://github.com/crux-toolkit/crux-toolkit/issues/423) | mzIdentML file malformed | 35 | crash | | | | | |
+| [#429](https://github.com/crux-toolkit/crux-toolkit/issues/429) | Failure to parse mzid file | 35 | crash | | | | | |
+| [#432](https://github.com/crux-toolkit/crux-toolkit/issues/432) | cascade-search failing at "Starting search" with (edited:) num-threads > 1 | 36 | crash | | | | | |
+| [#435](https://github.com/crux-toolkit/crux-toolkit/issues/435) | Crux percolator: spectrum neutral mass and peptide mass are off by multiples of the TMT static mod | 9 | silent-wrong-result | | | | | |
+| [#438](https://github.com/crux-toolkit/crux-toolkit/issues/438) | Add command for TMT/iTRAQ quantitation | 80 | enhancement | | | | | |
+| [#439](https://github.com/crux-toolkit/crux-toolkit/issues/439) | Create spectrum-convert command | 1 | enhancement | | | | | |
+| [#440](https://github.com/crux-toolkit/crux-toolkit/issues/440) | Allow param-medic to work in m/z or ppm | 75 | enhancement | | | | | |
+| [#442](https://github.com/crux-toolkit/crux-toolkit/issues/442) | overwrite=T does not work on Windows | 39 | crash | | | | | |
+| [#452](https://github.com/crux-toolkit/crux-toolkit/issues/452) | Add label-free MS1 quant | 1 | enhancement | | | | | |
+| [#453](https://github.com/crux-toolkit/crux-toolkit/issues/453) | percolator reported mass seem to be wrong? (input from comet) | 9 | silent-wrong-result | | | | | |
+| [#457](https://github.com/crux-toolkit/crux-toolkit/issues/457) | Problem parsing mzidentml | 35 | crash | | | | | |
+| [#467](https://github.com/crux-toolkit/crux-toolkit/issues/467) | Allow spectral-counts to handle multiple samples at once. | 76 | enhancement | | | | | |
+| [#469](https://github.com/crux-toolkit/crux-toolkit/issues/469) | percolator "FATAL" error while trying to write pepXML | 34 | crash | | | | | |
+| [#471](https://github.com/crux-toolkit/crux-toolkit/issues/471) | -nan reported as modification mass in pepxml | 12 | silent-wrong-result | | | | | |
+| [#478](https://github.com/crux-toolkit/crux-toolkit/issues/478) | <= in deisotope | 25 | silent-wrong-result | | | | | |
+| [#485](https://github.com/crux-toolkit/crux-toolkit/issues/485) | Comet automatically adding Cysteine Static Modification | 16 | silent-wrong-result | | | | | |
+| [#488](https://github.com/crux-toolkit/crux-toolkit/issues/488) | spectral-counts bug on Windows | 31 | crash | | | | | |
+| [#491](https://github.com/crux-toolkit/crux-toolkit/issues/491) | Temporary filenames are not unique | 32 | crash | | | | | |
+| [#501](https://github.com/crux-toolkit/crux-toolkit/issues/501) | Create additional smoke tests for spectral-counts | 50 | build | | | | | |
+| [#533](https://github.com/crux-toolkit/crux-toolkit/issues/533) | crux comet does not support indexed databases | 40 | crash | | | | | |
+| [#534](https://github.com/crux-toolkit/crux-toolkit/issues/534) | Comet decoys in target file with concat=T | 18 | silent-wrong-result | | | | | |
+| [#547](https://github.com/crux-toolkit/crux-toolkit/issues/547) | Add Comet E-value to Percolator features | 72 | enhancement | | | | | |
+| [#548](https://github.com/crux-toolkit/crux-toolkit/issues/548) | Optimize DIAmeter's redundant usage of peaks_ in XCorr | 77 | enhancement | | | | | |
+| [#566](https://github.com/crux-toolkit/crux-toolkit/issues/566) | Transition to Google Analytics 4 | 60 | usability | | | | | |
+| [#573](https://github.com/crux-toolkit/crux-toolkit/issues/573) | Percolator calculates different lnNumDSP for targets and decoys | 7 | silent-wrong-result | | | | | |
+| [#592](https://github.com/crux-toolkit/crux-toolkit/issues/592) | DIAmeter produces extraneous output files | 41 | crash | | | | | |
+| [#593](https://github.com/crux-toolkit/crux-toolkit/issues/593) | DeepRT tutorial | 59 | usability | | | | | |
+| [#609](https://github.com/crux-toolkit/crux-toolkit/issues/609) | Create tutorial for pipeline command | 59 | usability | | | | | |
+| [#620](https://github.com/crux-toolkit/crux-toolkit/issues/620) | Allow multithreading in DIAmeter | 78 | enhancement | | | | | |
+| [#638](https://github.com/crux-toolkit/crux-toolkit/issues/638) | Spectral Count keeps rejecting protein database | 30 | crash | | | | | |
+| [#645](https://github.com/crux-toolkit/crux-toolkit/issues/645) | remove one of the fragment p-values from diameter | 28 | silent-wrong-result | | | | | |
+| [#651](https://github.com/crux-toolkit/crux-toolkit/issues/651) | Crux won't build on latest version of MacOS for Apple M1 chip | 45 | build | | | | | |
+| [#652](https://github.com/crux-toolkit/crux-toolkit/issues/652) | DIAMeter should remove all output files at launch. | 41 | crash | | | | | |
+| [#665](https://github.com/crux-toolkit/crux-toolkit/issues/665) | DIAmeter quantification | 79 | enhancement | | | | | |
+| [#670](https://github.com/crux-toolkit/crux-toolkit/issues/670) | Convert Ruby scripts in test/smoke to Python | 51 | build | | | | | |
+| [#672](https://github.com/crux-toolkit/crux-toolkit/issues/672) | add b/y ions fractions to txt-formats | 71 | enhancement | | | | | |
+| [#683](https://github.com/crux-toolkit/crux-toolkit/issues/683) | Add support to handle PEFF format in tide index. | 66 | enhancement | | | | | |
+| [#705](https://github.com/crux-toolkit/crux-toolkit/issues/705) | Dissociate --auto_fragment_bin_tol from Comet | 55 | usability | | | | | |
+| [#707](https://github.com/crux-toolkit/crux-toolkit/issues/707) | Wrong default protein delimiter for make-pin.pin | 19 | silent-wrong-result | | | | | |
+| [#711](https://github.com/crux-toolkit/crux-toolkit/issues/711) | Add crux-lfq to main page | 58 | usability | | | | | |
+| [#712](https://github.com/crux-toolkit/crux-toolkit/issues/712) | subtract-index not working | 33 | crash | | | | | |
+| [#716](https://github.com/crux-toolkit/crux-toolkit/issues/716) | RT values are nan in percolator output | 8 | silent-wrong-result | | | | | |
+| [#722](https://github.com/crux-toolkit/crux-toolkit/issues/722) | spectrum-converter is missing from home page | 58 | usability | | | | | |
+| [#723](https://github.com/crux-toolkit/crux-toolkit/issues/723) | Selecting ion types in tide-search | 62 | enhancement | | | | | |
+| [#731](https://github.com/crux-toolkit/crux-toolkit/issues/731) | The comet variable modification format differs from crux comet to comet standalone | 17 | silent-wrong-result | | | | | |
+| [#735](https://github.com/crux-toolkit/crux-toolkit/issues/735) | `-fpermissive` in the Comet patch obsolete? | 44 | build | | | | | |
+| [#736](https://github.com/crux-toolkit/crux-toolkit/issues/736) | Faster repeated builds in the CI | 6 | build | | | | | |
+| [#742](https://github.com/crux-toolkit/crux-toolkit/issues/742) | change comet index idx file name | 54 | usability | | | | | |
+| [#752](https://github.com/crux-toolkit/crux-toolkit/issues/752) | make-pin/Percolator report rt = 0 when the search results have no retention time | 8a | silent-wrong-result | | | | | |
+| [#753](https://github.com/crux-toolkit/crux-toolkit/issues/753) | Retention-time units differ between spectrum and PSM readers | 8b | silent-wrong-result | | | | | |
+| [#754](https://github.com/crux-toolkit/crux-toolkit/issues/754) | Smoke tests never check crux's exit code (CruxTester.exec always returns 0) | 1a | crash | | | | | |
+| [#755](https://github.com/crux-toolkit/crux-toolkit/issues/755) | tide-search crashes when crux is built outside a git checkout (CRUX_VERSION has no date) | 1b | crash | | | | | |
+| [#756](https://github.com/crux-toolkit/crux-toolkit/issues/756) | Comet can't read the K562 smoke-test mzML files (committed with CRLF line endings) | 2a | build | | | | | |
