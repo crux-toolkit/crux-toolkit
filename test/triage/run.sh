@@ -28,7 +28,7 @@ trap 'rm -rf "$work"' EXIT
   echo "# issue: #$1"
   echo "# date: $(date -u +%Y-%m-%dT%H:%M:%SZ)"
   echo "# platform: $(uname -sm)"
-  echo "# crux version: $("$CRUX" version 2>&1 | tr '\n' ' ')"
+  echo "# $("$CRUX" version 2>/dev/null | grep -m1 '^Crux version')"
   echo
   cd "$work" &&
     CRUX="$CRUX" ISSUE_DIR="$issue_dir" \

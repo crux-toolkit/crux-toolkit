@@ -7,8 +7,11 @@ in crux-toolkit/crux-toolkit.
 
 - **Triaged against:** upstream `master` @ `0f57aa531` unless a row says
   otherwise.
-- **Build:** _to be filled in plan step 2 (build command, compiler,
-  `crux version`)._
+- **Build:** fresh clone of `0f57aa531` (not a worktree, #755), Linux
+  x86_64 (WSL2), GCC 13.3.0, CMake 3.28.3.
+  `cmake -S . -B build -DCMAKE_BUILD_TYPE=Release -DUSE_LATEST_PWIZ=OFF &&
+  cmake --build build -j4`. `crux version`: `Crux version
+  5.0.0-0f57aa531-2026-09-29`, ProteoWizard 3.0.26304, Percolator 3.07.1.
 
 ## Columns
 
@@ -101,7 +104,7 @@ in crux-toolkit/crux-toolkit.
 | [#547](https://github.com/crux-toolkit/crux-toolkit/issues/547) | Add Comet E-value to Percolator features | 72 | enhancement | | | | | |
 | [#548](https://github.com/crux-toolkit/crux-toolkit/issues/548) | Optimize DIAmeter's redundant usage of peaks_ in XCorr | 77 | enhancement | | | | | |
 | [#566](https://github.com/crux-toolkit/crux-toolkit/issues/566) | Transition to Google Analytics 4 | 60 | usability | | | | | |
-| [#573](https://github.com/crux-toolkit/crux-toolkit/issues/573) | Percolator calculates different lnNumDSP for targets and decoys | 7 | silent-wrong-result | | | | | |
+| [#573](https://github.com/crux-toolkit/crux-toolkit/issues/573) | Percolator calculates different lnNumDSP for targets and decoys | 7 | silent-wrong-result | confirmed | linux | [repro](../../test/triage/issue-573/) | 0f57aa531 | lnNumDSP 6.25958157 on all 5 targets, 6.23832464 on all 5 decoys (expected 6.2596 for all 10). make-pin writes the pin; Percolator then exits 1 because 10 PSMs are too few to train, which doesn't affect the evidence. |
 | [#592](https://github.com/crux-toolkit/crux-toolkit/issues/592) | DIAmeter produces extraneous output files | 41 | crash | | | | | |
 | [#593](https://github.com/crux-toolkit/crux-toolkit/issues/593) | DeepRT tutorial | 59 | usability | | | | | |
 | [#609](https://github.com/crux-toolkit/crux-toolkit/issues/609) | Create tutorial for pipeline command | 59 | usability | | | | | |
@@ -118,7 +121,7 @@ in crux-toolkit/crux-toolkit.
 | [#707](https://github.com/crux-toolkit/crux-toolkit/issues/707) | Wrong default protein delimiter for make-pin.pin | 19 | silent-wrong-result | | | | | |
 | [#711](https://github.com/crux-toolkit/crux-toolkit/issues/711) | Add crux-lfq to main page | 58 | usability | | | | | |
 | [#712](https://github.com/crux-toolkit/crux-toolkit/issues/712) | subtract-index not working | 33 | crash | | | | | |
-| [#716](https://github.com/crux-toolkit/crux-toolkit/issues/716) | RT values are nan in percolator output | 8 | silent-wrong-result | | | | | |
+| [#716](https://github.com/crux-toolkit/crux-toolkit/issues/716) | RT values are nan in percolator output | 8 | silent-wrong-result | confirmed | linux | [repro](../../test/triage/issue-716/) | 0f57aa531 | demo.ms2 has `I RTime` on every scan. Comet → Percolator gives rt = -1 on all 830 pin rows and 118 target PSMs from comet.txt, and rt = 0 from comet.pep.xml. The pepXML path already shows #752's "0 looks real" problem on master. |
 | [#722](https://github.com/crux-toolkit/crux-toolkit/issues/722) | spectrum-converter is missing from home page | 58 | usability | | | | | |
 | [#723](https://github.com/crux-toolkit/crux-toolkit/issues/723) | Selecting ion types in tide-search | 62 | enhancement | | | | | |
 | [#731](https://github.com/crux-toolkit/crux-toolkit/issues/731) | The comet variable modification format differs from crux comet to comet standalone | 17 | silent-wrong-result | | | | | |
@@ -127,6 +130,6 @@ in crux-toolkit/crux-toolkit.
 | [#742](https://github.com/crux-toolkit/crux-toolkit/issues/742) | change comet index idx file name | 54 | usability | | | | | |
 | [#752](https://github.com/crux-toolkit/crux-toolkit/issues/752) | make-pin/Percolator report rt = 0 when the search results have no retention time | 8a | silent-wrong-result | | | | | |
 | [#753](https://github.com/crux-toolkit/crux-toolkit/issues/753) | Retention-time units differ between spectrum and PSM readers | 8b | silent-wrong-result | | | | | |
-| [#754](https://github.com/crux-toolkit/crux-toolkit/issues/754) | Smoke tests never check crux's exit code (CruxTester.exec always returns 0) | 1a | crash | | | | | |
-| [#755](https://github.com/crux-toolkit/crux-toolkit/issues/755) | tide-search crashes when crux is built outside a git checkout (CRUX_VERSION has no date) | 1b | crash | | | | | |
-| [#756](https://github.com/crux-toolkit/crux-toolkit/issues/756) | Comet can't read the K562 smoke-test mzML files (committed with CRLF line endings) | 2a | build | | | | | |
+| [#754](https://github.com/crux-toolkit/crux-toolkit/issues/754) | Smoke tests never check crux's exit code (CruxTester.exec always returns 0) | 1a | crash | confirmed | linux | [repro](../../test/triage/issue-754/) | 0f57aa531 | `tide-search` on missing inputs exits 1; `CruxTester#exec` returns 0 for the same command. |
+| [#755](https://github.com/crux-toolkit/crux-toolkit/issues/755) | tide-search crashes when crux is built outside a git checkout (CRUX_VERSION has no date) | 1b | crash | confirmed | linux | [repro](../../test/triage/issue-755/) | 0f57aa531 | No crux build needed: make-version-header.cmake yields `5.0.0` for worktree and tarball layouts, and getDateFromCurxVersion() compiled from src/util/crux-utils.cpp throws `basic_string::substr` on it. The full tide-search crash isn't re-run from a worktree build. |
+| [#756](https://github.com/crux-toolkit/crux-toolkit/issues/756) | Comet can't read the K562 smoke-test mzML files (committed with CRLF line endings) | 2a | build | confirmed | linux | [repro](../../test/triage/issue-756/) | 0f57aa531 | Root cause differs from the issue: the committed index is stale (1/101, 5/802, 7/672 offsets point at an element), not the CRLF endings. sliced-mzml.mzML: exit 249 as committed and as LF with old index; exit 0 and 344 PSM rows with the index recomputed, whether CRLF or LF. Fix should re-index; `-text` in .gitattributes still prevents a recurrence. |
