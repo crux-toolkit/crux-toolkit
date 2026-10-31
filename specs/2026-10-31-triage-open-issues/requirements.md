@@ -94,4 +94,7 @@ In scope, per roadmap Phase 1 plus the decisions below:
 - **#755:** builds from a `git worktree` crash in `tide-search`, so the
   triage build is made from a normal clone.
 - **PR flow** (roadmap definition of done; tech-stack §4): the PR targets
-  `develop`, stacked on #758 because it needs `specs/`.
+  `develop`. The existing stack (#740 → #757 → #758) stays on `master`, so
+  `specs/` only reaches `develop` once #758 merges and the sync workflow
+  (#760) runs. The PR is opened after that; until then the branch is pushed
+  upstream without a PR.

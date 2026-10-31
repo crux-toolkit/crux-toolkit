@@ -67,9 +67,11 @@ order, so the most dangerous issues are triaged first.
 
 ## 10. PR
 
-- Open a PR from `triage-open-issues` into `develop`, stacked on #758
-  (`specs/constitution`). Update `doc/user/release-notes.html` (CI
-  requires it; note that no outputs change).
+- Once #758 has merged to `master` and been synced into `develop` (#760),
+  merge `develop` into `triage-open-issues` and open a PR into `develop`.
+  Until then, push the branch upstream without a PR. Update
+  `doc/user/release-notes.html` (CI requires it; note that no outputs
+  change).
 - The description states this is Phase 1, lists counts per status and any
   issue whose severity tier looks wrong, and says what is deliberately not
   included: no fixes, no CI wiring of the repro scripts, no labels or
