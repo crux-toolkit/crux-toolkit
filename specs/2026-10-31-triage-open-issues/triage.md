@@ -22,6 +22,7 @@ in crux-toolkit/crux-toolkit.
   enhancement. #439 and #452 (Phase 1) are feature requests, so
   enhancement.
 - **Status:** `confirmed` · `cannot-reproduce` · `already-fixed` ·
+  `excluded` (assigned to someone else; not worked on) ·
   `needs-platform` (interim only).
 - **Platform:** where the repro was run (`linux`, `windows`, `macos-arm64`,
   `macos-x86_64`).
@@ -68,8 +69,8 @@ in crux-toolkit/crux-toolkit.
 | [#346](https://github.com/crux-toolkit/crux-toolkit/issues/346) | Add to developers doc a page describing how to track Crux usage | 60 | usability | | | | | |
 | [#353](https://github.com/crux-toolkit/crux-toolkit/issues/353) | Create smoke tests for cascade-search | 49 | build | | | | | |
 | [#358](https://github.com/crux-toolkit/crux-toolkit/issues/358) | Cascade search file column bug | 24 | silent-wrong-result | | | | | |
-| [#368](https://github.com/crux-toolkit/crux-toolkit/issues/368) | percolator -- different results based on input filetype | 10 | silent-wrong-result | | | | | |
-| [#375](https://github.com/crux-toolkit/crux-toolkit/issues/375) | crux percolator n-terminal modification | 11 | silent-wrong-result | | | | | |
+| [#368](https://github.com/crux-toolkit/crux-toolkit/issues/368) | percolator -- different results based on input filetype | 10 | silent-wrong-result | excluded | | | | Assigned to caspilton; left to them, not triaged here. |
+| [#375](https://github.com/crux-toolkit/crux-toolkit/issues/375) | crux percolator n-terminal modification | 11 | silent-wrong-result | excluded | | | | Assigned to caspilton; left to them, not triaged here. |
 | [#378](https://github.com/crux-toolkit/crux-toolkit/issues/378) | Crux Percolator does not handle non-standard feature files properly | 21 | silent-wrong-result | | | | | |
 | [#388](https://github.com/crux-toolkit/crux-toolkit/issues/388) | Tide does not report ties properly | 13 | silent-wrong-result | | | | | |
 | [#389](https://github.com/crux-toolkit/crux-toolkit/issues/389) | predict-peptide-ions does not allow modifications | 70 | enhancement | | | | | |

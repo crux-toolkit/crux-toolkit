@@ -118,10 +118,12 @@ Legend: 🔴 silent wrong results · 🟠 crash/data loss · 🟡 build/platform
   Comet/Tide inputs.
 
 ### Phase 10 — Percolator result depends on input format · #368
+- **Excluded:** #368 is assigned to caspilton, so it is left to them and not worked on here.
 - **Done when:** tsv, pin, pepXML and mzIdentML inputs of the same search
   give identical Percolator output (format-equivalence invariant).
 
 ### Phase 11 — Percolator N-terminal modification handling · #375
+- **Excluded:** #375 is assigned to caspilton, so it is left to them and not worked on here.
 - **Done when:** N-term mods round-trip identically through every format.
 
 ### Phase 12 — `-nan` modification mass in pepXML · #471
