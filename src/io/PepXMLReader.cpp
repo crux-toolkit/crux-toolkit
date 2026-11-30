@@ -396,47 +396,33 @@ void PepXMLReader::searchHitClose() {
 }
 
 void PepXMLReader::modificationInfoOpen(const char** attr) {
-  double modMass = 0.0;
-  ModPosition modPosition = UNKNOWN;
-  for (int i = 0; attr[i]; i += 2) {
-    if (strcmp(attr[i], "mod_nterm_mass") == 0) {
-      // mass of modification + n-terminus
-      modPosition = PEPTIDE_N;
-      modMass = atof(attr[i+1]) - MASS_H;
-    } else if (strcmp(attr[i], "mod_cterm_mass") == 0) {
-      // mass of modification + c-terminus
-      modPosition = PEPTIDE_C;
-      modMass = atof(attr[i+1]) - MASS_O - MASS_H;
-    }
+  const string& seq = current_peptide_sequence_;
+  if (seq.empty()) {
+    return;
+  }
 
-    if (modPosition == UNKNOWN || MathUtil::Round(modMass, Params::GetInt("mod-precision")) == 0.0) {
+  const bool mono = Params::GetString("isotopic-mass") == "mono";
+  const double h = mono ? MASS_H : MASS_H_AVERAGE;
+  const double oh = (mono ? MASS_H2O_MONO : MASS_H2O_AVERAGE) - h;
+  const int precision = Params::GetInt("mod-precision");
+  Peptide* peptide = current_match_->getPeptide();
+
+  for (int i = 0; attr[i]; i += 2) {
+    const bool nTerm = strcmp(attr[i], "mod_nterm_mass") == 0;
+    if (!nTerm && strcmp(attr[i], "mod_cterm_mass") != 0) {
       continue;
     }
 
-    char* seq = current_match_->getPeptide()->getSequence();
-    unsigned char position = 0;
-    if (modPosition == PEPTIDE_C) {
-      position = strlen(seq) - 1;
+    const double delta = atof(attr[i + 1]) - (nTerm ? h : oh);
+    if (MathUtil::AlmostEqual(delta, 0.0, precision)) {
+      continue;
     }
-    char aa = seq[position];
-    free(seq);
 
-    // look for a variable mod with this mass
-    const ModificationDefinition* mod = ModificationDefinition::Find(modMass, false);
-    if (mod == NULL) {
-      // no variable mod with this mass, try finding a static one
-      mod = ModificationDefinition::Find(modMass, true);
-    }
-    if (mod != NULL) {
-      if (!mod->Static()) {
-        current_match_->getPeptide()->addMod(mod, position);
-      }
-    } else {
-      // mod was not defined at top of file, add it as a variable modification
-      modMass = MathUtil::Round(modMass, Params::GetInt("mod-precision"));
-      mod = ModificationDefinition::NewVarMod(string(1, aa), modMass, modPosition);
-      current_match_->getPeptide()->addMod(mod, position);
-    }
+    const size_t index = nTerm ? 0 : seq.size() - 1;
+    const ModPosition site = nTerm ? PEPTIDE_N : PEPTIDE_C;
+    const auto* mod =
+        ModificationDefinition::NewVarMod(string(1, seq[index]), delta, site);
+    peptide->addMod(mod, static_cast<unsigned char>(index));
   }
 }
 
