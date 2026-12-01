@@ -1,0 +1,31 @@
+<msms_pipeline_analysis>
+  <msms_run_summary base_name="comet-scores">
+    <search_summary search_engine="Comet">
+      <parameter name="max_precursor_charge" value="6" />
+    </search_summary>
+    <spectrum_query spectrum="comet-scores.01661.01661.3" start_scan="1661" end_scan="1661" precursor_neutral_mass="1220.564171" assumed_charge="3" index="1" retention_time_sec="607.6">
+      <search_result>
+        <search_hit hit_rank="1" peptide="SQESTAAPTTTK" peptide_prev_aa="K" peptide_next_aa="V" protein="decoy_YDL223C" num_tot_proteins="1" num_matched_ions="17" tot_num_ions="44" calc_neutral_pep_mass="1220.588461" massdiff="-0.024290" num_tol_term="2" num_missed_cleavages="0" num_matched_peptides="36">
+          <search_score name="xcorr" value="1.0080" />
+          <search_score name="deltacn" value="0.0010" />
+          <search_score name="spscore" value="315.0" />
+          <search_score name="sprank" value="1" />
+          <search_score name="expect" value="0" />
+          <search_score name="deltLCn" value="0.0010" />
+        </search_hit>
+      </search_result>
+    </spectrum_query>
+    <spectrum_query spectrum="comet-scores.02335.02335.2" start_scan="2335" end_scan="2335" precursor_neutral_mass="770.404647" assumed_charge="2" index="4" retention_time_sec="796.7">
+      <search_result>
+        <search_hit hit_rank="1" peptide="EKKLQK" peptide_prev_aa="R" peptide_next_aa="K" protein="YDR093W" num_tot_proteins="1" num_matched_ions="8" tot_num_ions="10" calc_neutral_pep_mass="772.480689" massdiff="-2.076041" num_tol_term="2" num_missed_cleavages="2" num_matched_peptides="30">
+          <search_score name="xcorr" value="1.1500" />
+          <search_score name="deltacn" value="0.0426" />
+          <search_score name="spscore" value="380.0" />
+          <search_score name="sprank" value="2" />
+          <search_score name="expect" value="2.36E+00" />
+          <search_score name="deltLCn" value="0.0812" />
+        </search_hit>
+      </search_result>
+    </spectrum_query>
+  </msms_run_summary>
+</msms_pipeline_analysis>

@@ -14,4 +14,5 @@ Examples:
   |test_name   |output_file     |target_input                 |expected_output |
   |make-pin-txt|make-pin_txt.pin|sample2.search.target.txt    |make-pin_txt.pin|
   |make-pin-pep|make-pin_pep.pin|sample2.search.target.pep.xml|make-pin_pep.pin|
-
+  |comet-scores-txt|scores-txt.pin|comet-scores.txt|scores-txt.pin|
+  |comet-scores-pepxml|scores-pep.xml.pin|comet-scores.pep.xml|scores-pep.xml.pin|

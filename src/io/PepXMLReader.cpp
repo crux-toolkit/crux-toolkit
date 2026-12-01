@@ -26,6 +26,26 @@ void open_handler(void *data, const char *el, const char **attr) {
   PepXMLReader* reader = (PepXMLReader*)data;
   if (strcmp(el, "aminoacid_modification") == 0) {
     reader->aminoacidModificationOpen(attr);
+  } else if (strcmp(el, "search_summary") == 0) {
+    reader->comet_run_ = false;
+    for (int i = 0; attr[i]; i += 2) {
+      if (strcmp(attr[i], "search_engine") == 0) {
+        reader->comet_run_ = strcmp(attr[i+1], "Comet") == 0;
+      }
+    }
+    reader->comet_summary_ = reader->comet_run_;
+  } else if (reader->comet_summary_ && strcmp(el, "parameter") == 0) {
+    const char* name = "";
+    const char* value = "";
+    for (int i = 0; attr[i]; i += 2) {
+      if (strcmp(attr[i], "name") == 0) name = attr[i+1];
+      if (strcmp(attr[i], "value") == 0) value = attr[i+1];
+    }
+    if (strcmp(name, "max_precursor_charge") == 0) {
+      int charge = min(9, atoi(value));
+      MatchCollection* collection = reader->current_match_collection_;
+      collection->setSearchMaxCharge(max(collection->getSearchMaxCharge(), charge));
+    }
   } else if (strcmp(el, "spectrum_query") == 0) {
     reader->spectrumQueryOpen(attr);
   } else if (strcmp(el, "search_result") == 0) {
@@ -69,6 +89,9 @@ void close_handler(void *data, const char *el) {
     reader->peptideProphetResultClose();
   } else if (strcmp(el, "msms_run_summary") == 0) {
     reader->MsmsRunSummaryClose();
+    reader->comet_run_ = false;
+  } else if (strcmp(el, "search_summary") == 0) {
+    reader->comet_summary_ = false;
   } else {
     carp(CARP_DEBUG, "Unsupported close tag:%s", el);
   }
@@ -376,7 +399,9 @@ void PepXMLReader::searchHitOpen(
 
   if (current_num_matches > 0) {
     current_match_->setLnExperimentSize(logf(current_num_matches));
-    current_match_collection_->setHasDistinctMatches(true);
+    if (!comet_run_) {
+      current_match_collection_->setHasDistinctMatches(true);
+    }
   } else {
     current_match_->setLnExperimentSize(0);
   }
@@ -556,9 +581,14 @@ void PepXMLReader::searchScoreOpen(
   } else if (name == "xcorr_rank") {
     current_match_->setRank(XCORR, value);
   } else if (name == "expect") {
+    current_match_collection_->setScoredType(EVALUE, true);
     current_match_->setScore(EVALUE, value);
   } else if (name == "delta_cn" || name == "deltacn") {
+    current_match_collection_->setScoredType(DELTA_CN, true);
     current_match_->setScore(DELTA_CN, value);
+  } else if (name == "deltLCn") {
+    current_match_collection_->setScoredType(DELTA_LCN, true);
+    current_match_->setScore(DELTA_LCN, value);
   } else if (name == "sp" || name == "spscore") {
     current_match_collection_->setScoredType(SP, true);
     current_match_->setScore(SP, value);

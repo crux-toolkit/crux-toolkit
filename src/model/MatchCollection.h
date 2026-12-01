@@ -63,6 +63,7 @@ class MatchCollection {
     ///< has an itterator been created? if TRUE can't manipulate matches
 
   bool has_distinct_matches_; ///< does the match collection have distinct matches?
+  int search_max_charge_ = 0; ///< Maximum precursor charge specified by the search.
   bool has_mulitple_decoys_;
   bool has_decoy_indexes_;
 
@@ -333,6 +334,8 @@ class MatchCollection {
    */
   FLOAT_T getCalibrationCorr();
 
+  int getSearchMaxCharge() const { return search_max_charge_; }
+  void setSearchMaxCharge(int charge) { search_max_charge_ = charge; }
   bool getHasDistinctMatches();
   void setHasDistinctMatches(bool distinct_matches);
 
