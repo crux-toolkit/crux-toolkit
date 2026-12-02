@@ -58,6 +58,7 @@ int MakePinApplication::main(const vector<string>& paths) {
     }
 
     MatchCollection* current_collection = parser.create(iter->c_str(), "");
+    max_charge = max(max_charge, current_collection->getSearchMaxCharge());
     if (!target_collection->getHasDistinctMatches() && current_collection->getHasDistinctMatches()) {
       target_collection->setHasDistinctMatches(true);
       decoy_collection->setHasDistinctMatches(true);
@@ -115,6 +116,7 @@ int MakePinApplication::main(const vector<string>& paths) {
   }
   writer.setEnabledStatus("deltCn", target_collection->getScoredType(DELTA_CN));
   writer.setEnabledStatus("deltLCn", target_collection->getScoredType(DELTA_LCN));
+  writer.setEnabledStatus("lnExpect", target_collection->getScoredType(EVALUE));
   bool is_sp = target_collection->getScoredType(SP);
   writer.setEnabledStatus("lnrSp", is_sp);
   writer.setEnabledStatus("Sp", is_sp);

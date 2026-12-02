@@ -22,6 +22,8 @@ class PepXMLReader : public PSMReader {
 
  protected:
   int maxRank_;
+  bool comet_summary_ = false;
+  bool comet_run_ = false;
 
   SpectrumZState current_zstate_; ///< keeps track of the current zstate
   Crux::Spectrum* current_spectrum_; ///< Keeps track of the current spectrum object

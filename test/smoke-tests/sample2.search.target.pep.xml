@@ -8,6 +8,8 @@
 <search_database local_path="(null)" type="AA" />
 <enzymatic_search_constraint enzyme="trypsin" max_num_internal_cleavages="0" min_number_termini="2"/>
 <aminoacid_modification aminoacid="C" mass="160.030657" massdiff="57.021464" variable="N" />
+<terminal_modification terminus="C" massdiff="57.021464" mass="74.024204" variable="Y" protein_terminus="N" />
+<terminal_modification terminus="N" massdiff="57.021464" mass="58.029289" variable="Y" protein_terminus="N" />
 <parameter name="output-file" value=""/>
 <parameter name="version" value="false"/>
 <parameter name="verbosity" value="30"/>
@@ -5987,6 +5989,30 @@
         <search_score name="xcorr_score" value="0.20562769" />
         <search_score name="xcorr_rank" value="2" />
         <search_score name="deltacn" value="0.00000000" />
+    </search_hit>
+    </search_result>
+    </spectrum_query>
+    <spectrum_query spectrum="demo.90001.90001.1" start_scan="90001" end_scan="90001" precursor_neutral_mass="766.4701" assumed_charge="1" index="167">
+    <search_result>
+    <search_hit hit_rank="1" peptide="SIHILK" peptide_prev_aa="R" peptide_next_aa="V" protein="YMR242C" num_tot_proteins="1" num_matched_ions="2" tot_num_ions="10" calc_neutral_pep_mass="766.4701" massdiff="0.0000" num_tol_term="2" num_missed_cleavages="0" num_matched_peptides="8" is_rejected="0" protein_descr="">
+        <modification_info mod_nterm_mass="58.029289" />
+    <search_score name="spscore" value="11.07242203" />
+        <search_score name="sprank" value="4" />
+        <search_score name="xcorr_score" value="0.24048588" />
+        <search_score name="xcorr_rank" value="1" />
+        <search_score name="deltacn" value="0.01036784" />
+    </search_hit>
+    </search_result>
+    </spectrum_query>
+    <spectrum_query spectrum="demo.90002.90002.1" start_scan="90002" end_scan="90002" precursor_neutral_mass="766.4701" assumed_charge="1" index="168">
+    <search_result>
+    <search_hit hit_rank="1" peptide="SIHILK" peptide_prev_aa="R" peptide_next_aa="V" protein="YMR242C" num_tot_proteins="1" num_matched_ions="2" tot_num_ions="10" calc_neutral_pep_mass="766.4701" massdiff="0.0000" num_tol_term="2" num_missed_cleavages="0" num_matched_peptides="8" is_rejected="0" protein_descr="">
+        <modification_info mod_cterm_mass="74.024204" />
+    <search_score name="spscore" value="11.07242203" />
+        <search_score name="sprank" value="4" />
+        <search_score name="xcorr_score" value="0.24048588" />
+        <search_score name="xcorr_rank" value="1" />
+        <search_score name="deltacn" value="0.01036784" />
     </search_hit>
     </search_result>
     </spectrum_query>

@@ -39,27 +39,20 @@ PinWriter::PinWriter():
     
   features_.push_back(make_pair("SpecId", true));
   features_.push_back(make_pair("Label", true));
-  features_.push_back(make_pair("filename", true));
   features_.push_back(make_pair("ScanNr", true));
-  features_.push_back(make_pair("rt", true));
   features_.push_back(make_pair("ExpMass", true));
   features_.push_back(make_pair("CalcMass", true));
+  // Percolator requires optional metadata before the first numeric feature.
+  features_.push_back(make_pair("filename", true));
+  features_.push_back(make_pair("rt", true));
   features_.push_back(make_pair("lnrSp", false));
   features_.push_back(make_pair("deltLCn", true));
   features_.push_back(make_pair("deltCn", true));
+  features_.push_back(make_pair("lnExpect", false));
   features_.push_back(make_pair("XCorr", true));
-  features_.push_back(make_pair("TailorScore", true));  
-  features_.push_back(make_pair("byIonsMatched", true));  
-  features_.push_back(make_pair("byIonsTotal", true));  
-  features_.push_back(make_pair("byIonsFraction", true));  
-  features_.push_back(make_pair("byIonsRepeatMatch", true));  
-
   features_.push_back(make_pair("Sp", false));
   features_.push_back(make_pair("IonFrac", false));
-  features_.push_back(make_pair("RefactoredXCorr", false));
-  features_.push_back(make_pair("NegLog10PValue", false));
-  features_.push_back(make_pair("NegLog10ResEvPValue", false));
-  features_.push_back(make_pair("NegLog10CombinePValue", false));
+  features_.push_back(make_pair("Mass", true));
   features_.push_back(make_pair("PepLen", true));
   for (int i = '1'; i <= '9'; i++) {
     features_.push_back(make_pair("Charge" + string(1, i), false));
@@ -68,9 +61,20 @@ PinWriter::PinWriter():
   features_.push_back(make_pair("enzC", true));
   features_.push_back(make_pair("enzInt", true));
   features_.push_back(make_pair("lnNumSP", true));
-  features_.push_back(make_pair("lnNumDSP", false));
   features_.push_back(make_pair("dM", true));
   features_.push_back(make_pair("absdM", true));
+
+  // Crux-specific columns follow the shared Comet PIN columns.
+  features_.push_back(make_pair("lnNumDSP", false));
+  features_.push_back(make_pair("TailorScore", true));
+  features_.push_back(make_pair("byIonsMatched", true));
+  features_.push_back(make_pair("byIonsTotal", true));
+  features_.push_back(make_pair("byIonsFraction", true));
+  features_.push_back(make_pair("byIonsRepeatMatch", true));
+  features_.push_back(make_pair("RefactoredXCorr", false));
+  features_.push_back(make_pair("NegLog10PValue", false));
+  features_.push_back(make_pair("NegLog10ResEvPValue", false));
+  features_.push_back(make_pair("NegLog10CombinePValue", false));
 
   // DIAmeter related, added by Yang
   if (!MathUtil::AlmostEqual(Params::GetDouble("coeff-precursor"), 0)) {
@@ -183,6 +187,7 @@ void PinWriter::write(MatchCollection* collection, string database) {
   setEnabledStatus("lnrSp", sp);
   setEnabledStatus("deltLCn", collection->getScoredType(DELTA_LCN));
   setEnabledStatus("deltCn", collection->getScoredType(DELTA_CN));
+  setEnabledStatus("lnExpect", collection->getScoredType(EVALUE));
   setEnabledStatus("XCorr", xcorr);
   setEnabledStatus("Sp", sp);
   setEnabledStatus("IonFrac", sp);
@@ -214,7 +219,7 @@ void PinWriter::write(MatchCollection* collection, string database) {
   setEnabledStatus("EnsembleScore", collection->getScoredType(ENSEMBLE_SCORE));
 
 
-  int max_charge = 0;
+  int max_charge = collection->getSearchMaxCharge();
   for (MatchIterator i = MatchIterator(collection); i.hasNext();) {
     max_charge = max(i.next()->getCharge(), max_charge);
   }
@@ -297,6 +302,9 @@ void PinWriter::printPSM(
         delta_cn = 0;
       }
       fields.push_back(StringUtils::ToString(delta_cn, precision_));
+    } else if (feature == "lnExpect") {
+      double expect = match->getScore(EVALUE);
+      fields.push_back(StringUtils::ToString(expect > 0 ? log(expect) : -20.0, precision_));
     } else if (feature == "XCorr") {
       fields.push_back(StringUtils::ToString(match->getScore(XCORR), precision_));
     } else if (feature == "Sp") {
@@ -335,6 +343,8 @@ void PinWriter::printPSM(
     } else if (feature == "byIonsRepeatMatch" ) {
       FLOAT_T byIonsRepeatMatch = match->getScore(BY_ION_REPEAT_MATCH);
       fields.push_back(StringUtils::ToString(byIonsRepeatMatch));
+    } else if (feature == "Mass") {
+      fields.push_back(StringUtils::ToString(obsMass, precision_));
     } else if (feature == "PepLen") {
       fields.push_back(StringUtils::ToString((unsigned) peptide->getLength()));
     } else if (StringUtils::StartsWith(feature, "Charge")) {
