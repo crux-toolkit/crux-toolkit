@@ -26,6 +26,26 @@ void open_handler(void *data, const char *el, const char **attr) {
   PepXMLReader* reader = (PepXMLReader*)data;
   if (strcmp(el, "aminoacid_modification") == 0) {
     reader->aminoacidModificationOpen(attr);
+  } else if (strcmp(el, "search_summary") == 0) {
+    reader->comet_run_ = false;
+    for (int i = 0; attr[i]; i += 2) {
+      if (strcmp(attr[i], "search_engine") == 0) {
+        reader->comet_run_ = strcmp(attr[i+1], "Comet") == 0;
+      }
+    }
+    reader->comet_summary_ = reader->comet_run_;
+  } else if (reader->comet_summary_ && strcmp(el, "parameter") == 0) {
+    const char* name = "";
+    const char* value = "";
+    for (int i = 0; attr[i]; i += 2) {
+      if (strcmp(attr[i], "name") == 0) name = attr[i+1];
+      if (strcmp(attr[i], "value") == 0) value = attr[i+1];
+    }
+    if (strcmp(name, "max_precursor_charge") == 0) {
+      int charge = min(9, atoi(value));
+      MatchCollection* collection = reader->current_match_collection_;
+      collection->setSearchMaxCharge(max(collection->getSearchMaxCharge(), charge));
+    }
   } else if (strcmp(el, "spectrum_query") == 0) {
     reader->spectrumQueryOpen(attr);
   } else if (strcmp(el, "search_result") == 0) {
@@ -69,6 +89,9 @@ void close_handler(void *data, const char *el) {
     reader->peptideProphetResultClose();
   } else if (strcmp(el, "msms_run_summary") == 0) {
     reader->MsmsRunSummaryClose();
+    reader->comet_run_ = false;
+  } else if (strcmp(el, "search_summary") == 0) {
+    reader->comet_summary_ = false;
   } else {
     carp(CARP_DEBUG, "Unsupported close tag:%s", el);
   }
@@ -376,7 +399,9 @@ void PepXMLReader::searchHitOpen(
 
   if (current_num_matches > 0) {
     current_match_->setLnExperimentSize(logf(current_num_matches));
-    current_match_collection_->setHasDistinctMatches(true);
+    if (!comet_run_) {
+      current_match_collection_->setHasDistinctMatches(true);
+    }
   } else {
     current_match_->setLnExperimentSize(0);
   }
@@ -396,47 +421,33 @@ void PepXMLReader::searchHitClose() {
 }
 
 void PepXMLReader::modificationInfoOpen(const char** attr) {
-  double modMass = 0.0;
-  ModPosition modPosition = UNKNOWN;
-  for (int i = 0; attr[i]; i += 2) {
-    if (strcmp(attr[i], "mod_nterm_mass") == 0) {
-      // mass of modification + n-terminus
-      modPosition = PEPTIDE_N;
-      modMass = atof(attr[i+1]) - MASS_H;
-    } else if (strcmp(attr[i], "mod_cterm_mass") == 0) {
-      // mass of modification + c-terminus
-      modPosition = PEPTIDE_C;
-      modMass = atof(attr[i+1]) - MASS_O - MASS_H;
-    }
+  const string& seq = current_peptide_sequence_;
+  if (seq.empty()) {
+    return;
+  }
 
-    if (modPosition == UNKNOWN || MathUtil::Round(modMass, Params::GetInt("mod-precision")) == 0.0) {
+  const bool mono = Params::GetString("isotopic-mass") == "mono";
+  const double h = mono ? MASS_H : MASS_H_AVERAGE;
+  const double oh = (mono ? MASS_H2O_MONO : MASS_H2O_AVERAGE) - h;
+  const int precision = Params::GetInt("mod-precision");
+  Peptide* peptide = current_match_->getPeptide();
+
+  for (int i = 0; attr[i]; i += 2) {
+    const bool nTerm = strcmp(attr[i], "mod_nterm_mass") == 0;
+    if (!nTerm && strcmp(attr[i], "mod_cterm_mass") != 0) {
       continue;
     }
 
-    char* seq = current_match_->getPeptide()->getSequence();
-    unsigned char position = 0;
-    if (modPosition == PEPTIDE_C) {
-      position = strlen(seq) - 1;
+    const double delta = atof(attr[i + 1]) - (nTerm ? h : oh);
+    if (MathUtil::AlmostEqual(delta, 0.0, precision)) {
+      continue;
     }
-    char aa = seq[position];
-    free(seq);
 
-    // look for a variable mod with this mass
-    const ModificationDefinition* mod = ModificationDefinition::Find(modMass, false);
-    if (mod == NULL) {
-      // no variable mod with this mass, try finding a static one
-      mod = ModificationDefinition::Find(modMass, true);
-    }
-    if (mod != NULL) {
-      if (!mod->Static()) {
-        current_match_->getPeptide()->addMod(mod, position);
-      }
-    } else {
-      // mod was not defined at top of file, add it as a variable modification
-      modMass = MathUtil::Round(modMass, Params::GetInt("mod-precision"));
-      mod = ModificationDefinition::NewVarMod(string(1, aa), modMass, modPosition);
-      current_match_->getPeptide()->addMod(mod, position);
-    }
+    const size_t index = nTerm ? 0 : seq.size() - 1;
+    const ModPosition site = nTerm ? PEPTIDE_N : PEPTIDE_C;
+    const auto* mod =
+        ModificationDefinition::NewVarMod(string(1, seq[index]), delta, site);
+    peptide->addMod(mod, static_cast<unsigned char>(index));
   }
 }
 
@@ -570,9 +581,14 @@ void PepXMLReader::searchScoreOpen(
   } else if (name == "xcorr_rank") {
     current_match_->setRank(XCORR, value);
   } else if (name == "expect") {
+    current_match_collection_->setScoredType(EVALUE, true);
     current_match_->setScore(EVALUE, value);
-  } else if (name == "delta_cn" || name == "deltacn") {
+  } else if (name == "delta_cn" || name == "deltacn" || name == "deltcn") {
+    current_match_collection_->setScoredType(DELTA_CN, true);
     current_match_->setScore(DELTA_CN, value);
+  } else if (name == "deltLCn") {
+    current_match_collection_->setScoredType(DELTA_LCN, true);
+    current_match_->setScore(DELTA_LCN, value);
   } else if (name == "sp" || name == "spscore") {
     current_match_collection_->setScoredType(SP, true);
     current_match_->setScore(SP, value);
