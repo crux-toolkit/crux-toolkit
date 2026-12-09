@@ -583,7 +583,7 @@ void PepXMLReader::searchScoreOpen(
   } else if (name == "expect") {
     current_match_collection_->setScoredType(EVALUE, true);
     current_match_->setScore(EVALUE, value);
-  } else if (name == "delta_cn" || name == "deltacn") {
+  } else if (name == "delta_cn" || name == "deltacn" || name == "deltcn") {
     current_match_collection_->setScoredType(DELTA_CN, true);
     current_match_->setScore(DELTA_CN, value);
   } else if (name == "deltLCn") {

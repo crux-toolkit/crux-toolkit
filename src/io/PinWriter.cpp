@@ -39,19 +39,28 @@ PinWriter::PinWriter():
     
   features_.push_back(make_pair("SpecId", true));
   features_.push_back(make_pair("Label", true));
+  features_.push_back(make_pair("filename", true));
   features_.push_back(make_pair("ScanNr", true));
+  features_.push_back(make_pair("rt", true));
   features_.push_back(make_pair("ExpMass", true));
   features_.push_back(make_pair("CalcMass", true));
-  // Percolator requires optional metadata before the first numeric feature.
-  features_.push_back(make_pair("filename", true));
-  features_.push_back(make_pair("rt", true));
   features_.push_back(make_pair("lnrSp", false));
   features_.push_back(make_pair("deltLCn", true));
   features_.push_back(make_pair("deltCn", true));
   features_.push_back(make_pair("lnExpect", false));
   features_.push_back(make_pair("XCorr", true));
+  features_.push_back(make_pair("TailorScore", true));
+  features_.push_back(make_pair("byIonsMatched", true));
+  features_.push_back(make_pair("byIonsTotal", true));
+  features_.push_back(make_pair("byIonsFraction", true));
+  features_.push_back(make_pair("byIonsRepeatMatch", true));
+
   features_.push_back(make_pair("Sp", false));
   features_.push_back(make_pair("IonFrac", false));
+  features_.push_back(make_pair("RefactoredXCorr", false));
+  features_.push_back(make_pair("NegLog10PValue", false));
+  features_.push_back(make_pair("NegLog10ResEvPValue", false));
+  features_.push_back(make_pair("NegLog10CombinePValue", false));
   features_.push_back(make_pair("Mass", true));
   features_.push_back(make_pair("PepLen", true));
   for (int i = '1'; i <= '9'; i++) {
@@ -61,20 +70,9 @@ PinWriter::PinWriter():
   features_.push_back(make_pair("enzC", true));
   features_.push_back(make_pair("enzInt", true));
   features_.push_back(make_pair("lnNumSP", true));
+  features_.push_back(make_pair("lnNumDSP", false));
   features_.push_back(make_pair("dM", true));
   features_.push_back(make_pair("absdM", true));
-
-  // Crux-specific columns follow the shared Comet PIN columns.
-  features_.push_back(make_pair("lnNumDSP", false));
-  features_.push_back(make_pair("TailorScore", true));
-  features_.push_back(make_pair("byIonsMatched", true));
-  features_.push_back(make_pair("byIonsTotal", true));
-  features_.push_back(make_pair("byIonsFraction", true));
-  features_.push_back(make_pair("byIonsRepeatMatch", true));
-  features_.push_back(make_pair("RefactoredXCorr", false));
-  features_.push_back(make_pair("NegLog10PValue", false));
-  features_.push_back(make_pair("NegLog10ResEvPValue", false));
-  features_.push_back(make_pair("NegLog10CombinePValue", false));
 
   // DIAmeter related, added by Yang
   if (!MathUtil::AlmostEqual(Params::GetDouble("coeff-precursor"), 0)) {

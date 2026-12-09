@@ -19,7 +19,7 @@
       <search_result>
         <search_hit hit_rank="1" peptide="EKKLQK" peptide_prev_aa="R" peptide_next_aa="K" protein="YDR093W" num_tot_proteins="1" num_matched_ions="8" tot_num_ions="10" calc_neutral_pep_mass="772.480689" massdiff="-2.076041" num_tol_term="2" num_missed_cleavages="2" num_matched_peptides="30">
           <search_score name="xcorr" value="1.1500" />
-          <search_score name="deltacn" value="0.0426" />
+          <search_score name="deltcn" value="0.0426" />
           <search_score name="spscore" value="380.0" />
           <search_score name="sprank" value="2" />
           <search_score name="expect" value="2.36E+00" />
