@@ -1,0 +1,43 @@
+# issue: #225
+# date: 2026-12-09T22:53:35Z
+# platform: Linux x86_64
+# Crux version 5.0.0-0f57aa531-2026-09-29
+
+tide-index exit=0
+tide-search tsv only: exit=0
+tide-search all formats: exit=0
+tsv identical with and without the other formats: yes
+spectra with >1 PSM: 165; rank-1 PSM (by combined p-value) is not the top XCorr: 36
+--- scan 81, charge 2
+ tsv (combined p-value rank, sequence, xcorr, exact p-value, combined p-value):
+  1 LPLNPNGK 0.03338505 0.59042655 0.031384614
+  2 SSMGPAFR 0.35562310 0.025431618 0.15913703
+  3 GPLATPIGK 0.53407667 0.025431618 0.15913703
+  4 THILSGVK 0.49637009 0.036950882 0.19292647
+  5 HASLILAK 0.33571531 0.14485521 0.38646987
+ sqt (M lines: xcorr rank, sp rank, xcorr, sp, sequence):
+  -1 -1 0.03338505 -1.00000000 K.LPLNPNGK.V
+  -1 -1 0.35562310 -1.00000000 K.SSMGPAFR.L
+  -1 -1 0.53407669 -1.00000000 K.GPLATPIGK.G
+  -1 -1 0.49637008 -1.00000000 R.THILSGVK.N
+  -1 -1 0.33571532 -1.00000000 K.HASLILAK.A
+ mzid (rank, sequence, scores):
+  rank=-1 LPLNPNGK SEQUEST:xcorr=0.0333850496 p-value=0.590426564
+  rank=-1 SSMGPAFR SEQUEST:xcorr=0.355623096 p-value=0.0254316181
+  rank=-1 GPLATPIGK SEQUEST:xcorr=0.534076691 p-value=0.0254316181
+  rank=-1 THILSGVK SEQUEST:xcorr=0.496370077 p-value=0.0369508825
+  rank=-1 HASLILAK SEQUEST:xcorr=0.335715324 p-value=0.144855216
+ pepXML (hit_rank, peptide, xcorr_rank, combined p-value):
+  hit_rank="4" peptide="THILSGVK" name="xcorr_rank" value="-1" name="combined p-value" value="0.19292647"
+  hit_rank="1" peptide="LPLNPNGK" name="xcorr_rank" value="-1" name="combined p-value" value="0.03138461"
+  hit_rank="3" peptide="GPLATPIGK" name="xcorr_rank" value="-1" name="combined p-value" value="0.15913703"
+  hit_rank="2" peptide="SSMGPAFR" name="xcorr_rank" value="-1" name="combined p-value" value="0.15913703"
+  hit_rank="5" peptide="HASLILAK" name="xcorr_rank" value="-1" name="combined p-value" value="0.38646987"
+ pin (SpecId, XCorr, NegLog10CombinePValue, Peptide):
+  target_0_81_2_-1 0.03338505 1.50328326 K.LPLNPNGK.V
+  target_0_81_2_-1 0.35562310 0.79822874 K.SSMGPAFR.L
+  target_0_81_2_-1 0.53407669 0.79822874 K.GPLATPIGK.G
+  target_0_81_2_-1 0.49637008 0.71460819 R.THILSGVK.N
+  target_0_81_2_-1 0.33571532 0.41288435 K.HASLILAK.A
+
+# repro.sh exit=0

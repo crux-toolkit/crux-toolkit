@@ -1,0 +1,18 @@
+# issue: #298
+# date: 2026-12-09T22:53:17Z
+# platform: Linux x86_64
+# Crux version 5.0.0-0f57aa531-2026-09-29
+
+tide-index exit=0
+--- tide-search --exact-p-value T --pepxml-output T: exit=1
+  FATAL: Options found that don't match tide-search application:
+  	-> exact-p-value used in 
+--- tide-search --score-function combined-p-values, all formats: exit=0
+  "not allowed" lines in log: 0
+  tide-search.target.mzid 31482 bytes
+  tide-search.target.pep.xml 55459 bytes
+  tide-search.target.pin 8154 bytes
+  tide-search.target.sqt 3685 bytes
+  tide-search.target.txt 7907 bytes
+
+# repro.sh exit=0
