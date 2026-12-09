@@ -142,6 +142,7 @@ Legend: 🔴 silent wrong results · 🟠 crash/data loss · 🟡 build/platform
   convention), fixed or documented, and benchmarked on known-answer data.
 
 ### Phase 16 — Comet adds Cys static mod implicitly · #485
+- **Excluded:** #485 is assigned to caspilton, so it is left to them and not worked on here.
 - **Done when:** `crux comet` defaults match standalone Comet, or the
   difference is documented and loudly logged.
 
