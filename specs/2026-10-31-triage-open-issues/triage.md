@@ -111,7 +111,7 @@ in crux-toolkit/crux-toolkit.
 | [#609](https://github.com/crux-toolkit/crux-toolkit/issues/609) | Create tutorial for pipeline command | 59 | usability | | | | | |
 | [#620](https://github.com/crux-toolkit/crux-toolkit/issues/620) | Allow multithreading in DIAmeter | 78 | enhancement | | | | | |
 | [#638](https://github.com/crux-toolkit/crux-toolkit/issues/638) | Spectral Count keeps rejecting protein database | 30 | crash | | | | | |
-| [#645](https://github.com/crux-toolkit/crux-toolkit/issues/645) | remove one of the fragment p-values from diameter | 28 | silent-wrong-result | | | | | |
+| [#645](https://github.com/crux-toolkit/crux-toolkit/issues/645) | remove one of the fragment p-values from diameter | 28 | silent-wrong-result | confirmed | linux | [repro](../../test/triage/issue-645/) | b8166f05d | Both fragment p-values are still computed (`DIAmeterApplication.cpp:664, 667`) and written: `dynamic fragment p-value` and `static fragment p-value` in diameter.psm-features.txt, `DynFragPVal` and `StaFragPVal` in the pin. This is a cleanup/research task rather than a wrong result, so its silent-wrong-result tier looks wrong. Side finding: diameter exits 1 on the smoke `diameter_test.mzXML` + small-yeast ("Fewer than 4 bins available for PEP estimation") instead of finishing with few PSMs. |
 | [#651](https://github.com/crux-toolkit/crux-toolkit/issues/651) | Crux won't build on latest version of MacOS for Apple M1 chip | 45 | build | | | | | |
 | [#652](https://github.com/crux-toolkit/crux-toolkit/issues/652) | DIAMeter should remove all output files at launch. | 41 | crash | | | | | |
 | [#665](https://github.com/crux-toolkit/crux-toolkit/issues/665) | DIAmeter quantification | 79 | enhancement | | | | | |
