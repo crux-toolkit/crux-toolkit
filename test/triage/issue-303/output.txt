@@ -1,0 +1,18 @@
+# issue: #303
+# date: 2026-12-10T19:46:17Z
+# platform: Linux x86_64
+# Crux version 5.0.0-b8166f05d-2026-11-22
+
+tide-search exit=0
+tide-search.txt: rows=3523 spectra=715 max PSMs/spectrum=5
+--top-match 1: exit=0
+  pin: rows=715 spectra=715 max PSMs/spectrum=1
+  percolator.target.psms.txt: rows=586 spectra=586 max PSMs/spectrum=1
+--top-match 2: exit=0
+  pin: rows=1430 spectra=1191 max PSMs/spectrum=2
+  percolator.target.psms.txt: rows=580 spectra=580 max PSMs/spectrum=1
+--top-match 5: exit=0
+  pin: rows=3523 spectra=1425 max PSMs/spectrum=5
+  percolator.target.psms.txt: rows=578 spectra=578 max PSMs/spectrum=1
+
+# repro.sh exit=0
