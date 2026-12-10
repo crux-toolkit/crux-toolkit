@@ -1,0 +1,15 @@
+# issue: #408
+# date: 2026-12-10T19:45:16Z
+# platform: Linux x86_64
+# Crux version 5.0.0-b8166f05d-2026-11-22
+
+tide-index exit=0
+t8-a (num-threads 8): exit=0 spectrum_query=715 distinct spectra=715 search_hit=3523 txt rows=3523 hits/query=2:8 4:28 5:679 
+t8-b (num-threads 8): exit=0 spectrum_query=715 distinct spectra=715 search_hit=3523 txt rows=3523 hits/query=2:8 4:28 5:679 
+t8-c (num-threads 8): exit=0 spectrum_query=715 distinct spectra=715 search_hit=3523 txt rows=3523 hits/query=2:8 4:28 5:679 
+t1 (num-threads 1): exit=0 spectrum_query=715 distinct spectra=715 search_hit=3523 txt rows=3523 hits/query=2:8 4:28 5:679 
+t8-a: same spectrum_query order as t1
+t8-b: same spectrum_query order as t1
+t8-c: same spectrum_query order as t1
+
+# repro.sh exit=0
