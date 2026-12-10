@@ -34,7 +34,7 @@ in crux-toolkit/crux-toolkit.
 
 | Issue | Title | Phase | Category | Status | Platform | Repro | SHA | Notes |
 |---|---|---|---|---|---|---|---|---|
-| [#4](https://github.com/crux-toolkit/crux-toolkit/issues/4) | Update handling of ambiguous AA masses | 29 | silent-wrong-result | | | | | |
+| [#4](https://github.com/crux-toolkit/crux-toolkit/issues/4) | Update handling of ambiguous AA masses | 29 | silent-wrong-result | confirmed | linux | [repro](../../test/triage/issue-4/) | b8166f05d | `util/mass.cpp` still sets B, X and Z to 7000.0 (lines 42, 65, 68, 73, 96, 99). With `--max-mass 20000`, generate-peptides on `ambiguous.fasta` reports `TISGQDALPNISBAER` at 8571.8032, `EZEVFMNYINGK` at 8343.6293 and `…EAXGHN…` at 9494.3042 (about 7000 above the real mass); J gets the I/L mass (`VADIJESNAR` 1087.5743). With the default max-mass these peptides are silently dropped (0 of the targets contain B, X or Z), which is why the 7000 is rarely seen. |
 | [#5](https://github.com/crux-toolkit/crux-toolkit/issues/5) | Change SpectrumCollection to use binary search for lookups | 81 | enhancement | | | | | |
 | [#64](https://github.com/crux-toolkit/crux-toolkit/issues/64) | Tide theoretical spectra are limited to charge 2+ fragments | 63 | enhancement | | | | | |
 | [#85](https://github.com/crux-toolkit/crux-toolkit/issues/85) | Specify whether a modification impacts digestion or cross-linking | 68 | enhancement | | | | | |

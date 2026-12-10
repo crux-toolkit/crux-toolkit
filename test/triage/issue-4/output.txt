@@ -1,0 +1,22 @@
+# issue: #4
+# date: 2026-12-10T19:51:19Z
+# platform: Linux x86_64
+# Crux version 5.0.0-b8166f05d-2026-11-22
+
+source: 42:  amino_masses['B' - 'A'] = 7000.0;
+source: 65:  amino_masses['X' - 'A'] = 7000.0;
+source: 68:  amino_masses['Z' - 'A'] = 7000.0;
+source: 73:  amino_masses['B' - 'A' + 26] = 7000.0;
+source: 96:  amino_masses['X' - 'A' + 26] = 7000.0;
+source: 99:  amino_masses['Z' - 'A' + 26] = 7000.0;
+generate-peptides exit=0
+  EZEVFMNYINGK                 mass 8343.6293
+  IFAZLLTGLAAAQPGFPLAQLK       mass 9140.2524
+  MSIAIMAGVLEAXGHNVTVIDPVEK    mass 9494.3042
+  QYJLJNIAYLLK                 mass 1464.8825
+  TISGQDALPNISBAER             mass 8571.8032
+  VADIJESNAR                   mass 1087.5743
+  VMFTTFYMJTNK                 mass 1495.7326
+with the default --max-mass: 0 target peptides contain B, X or Z
+
+# repro.sh exit=0
