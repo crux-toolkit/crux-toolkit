@@ -1,0 +1,26 @@
+# issue: #752
+# date: 2026-12-10T00:41:38Z
+# platform: Linux x86_64
+# Crux version 5.0.0-0f57aa531-2026-09-29
+
+demo.ms2 scans: 76 with I RTime, 74 without
+comet exit=0
+comet.txt has an RT column: 0
+tide-search exit=0
+--- percolator on comet.txt: exit=0
+  scan has no RT -> rt=-1              x71
+  scan has RT -> rt=-1                 x47
+  e.g. scan 158: input RTime 4.2795, reported -1
+  e.g. scan 156: input RTime none, reported -1
+--- percolator on comet.pep.xml: exit=0
+  scan has RT -> rt=0                  x47
+  scan has no RT -> rt=0               x71
+  e.g. scan 158: input RTime 4.2795, reported 0
+  e.g. scan 156: input RTime none, reported 0
+--- percolator on tide-search.txt: exit=0
+  scan has no RT -> rt=0               x10
+  scan has RT -> a measured rt (>0)    x3
+  e.g. scan 80: input RTime 7.2660, reported 435.96
+  e.g. scan 131: input RTime none, reported 0
+
+# repro.sh exit=0
