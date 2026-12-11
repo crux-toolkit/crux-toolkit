@@ -1,0 +1,10 @@
+# issue: #416
+# date: 2026-12-11T07:22:24Z
+# platform: Linux x86_64
+# Crux version 5.0.0-b8166f05d-2026-11-22
+
+cucumber exit=0
+132 scenarios (132 passed)
+1013 steps (1013 passed)
+
+# repro.sh exit=0

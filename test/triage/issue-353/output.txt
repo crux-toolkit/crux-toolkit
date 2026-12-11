@@ -1,0 +1,19 @@
+# issue: #353
+# date: 2026-12-11T07:29:47Z
+# platform: Linux x86_64
+# Crux version 5.0.0-b8166f05d-2026-11-22
+
+active example rows: 0  (commented-out rows: 10)
+rows using --num-threads: 0
+  cascade-2-index.txt: 1 lines
+  cascade-comb-cs.txt: 1 lines
+  cascade-comb-mp.txt: 1 lines
+  cascade-default.txt: 14 lines
+  cascade-extpval.txt: 1 lines
+  cascade-file-column.txt: 14 lines
+  cascade-min-max.txt: 31 lines
+  cascade-pep-lvl.txt: 1 lines
+  cascade-q-value.txt: 1 lines
+  cascade-sidak.txt: 1 lines
+
+# repro.sh exit=0

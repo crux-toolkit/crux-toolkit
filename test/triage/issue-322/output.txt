@@ -1,0 +1,10 @@
+# issue: #322
+# date: 2026-12-11T07:27:06Z
+# platform: Linux x86_64
+# Crux version 5.0.0-b8166f05d-2026-11-22
+
+cruxlint.sh calls: python2 cpplint/cpplint.py
+python2 available: no
+bundled cpplint.py under python3: NameError("name 'xrange' is not defined")
+CI workflows mentioning lint/cpplint: 
+cpplint 2.0.2 with the harness filter over src/ (excluding src/app/tide and third-party code is not done):
