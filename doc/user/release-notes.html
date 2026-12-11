@@ -82,6 +82,11 @@
     </ul>
     <h4>Minor changes</h4>
     <ul>
+      <li>11 December 2026: The smoke tests now check Crux's exit status
+      (previously the test harness always reported 0), including for setup
+      steps. One test that fails because of this, <code>kojak</code> with an
+      N-terminal cross-linker (issue #770), is tagged as a known failure and
+      skipped by default. No changes to Crux behavior or outputs.</li>
       <li>30 October 2026: Added a <code>develop</code> integration branch. Fixes
       merge there first and reach <code>master</code> in reviewed batches. A workflow
       keeps <code>develop</code> in sync with <code>master</code> and builds and tests it
