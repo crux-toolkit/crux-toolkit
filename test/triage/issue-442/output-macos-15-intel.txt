@@ -1,0 +1,13 @@
+# issue: #442
+# date: 2026-12-11T09:51:05Z
+# platform: Darwin x86_64
+# Crux version 5.0.0-b8166f0-2026-11-22
+
+pass 1: tide-index exit=0 tide-search exit=0 
+  out/: tide-index.log.txt tide-index.params.txt tide-search.decoy.txt tide-search.log.txt tide-search.params.txt tide-search.target.txt 
+  tide-search.log.txt written at: Fri Dec 11 09:51:07
+pass 2: tide-index exit=0 tide-search exit=0 
+  out/: tide-index.log.txt tide-index.params.txt tide-search.decoy.txt tide-search.log.txt tide-search.params.txt tide-search.target.txt 
+  tide-search.log.txt written at: Fri Dec 11 09:51:11
+
+# repro.sh exit=0
