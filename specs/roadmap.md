@@ -298,6 +298,7 @@ existing outputs unless the user turns it on.
 ### Phase 69 — Amino-acid-dependent neutral losses · #91
 ### Phase 70 — predict-peptide-ions with modifications · #389
 ### Phase 71 — b/y ion fractions in txt output · #672
+- **Excluded:** #672 is assigned to caspilton, so it is left to them and not worked on here.
 ### Phase 72 — Comet E-value as Percolator feature · #547
 ### Phase 73 — Q-Ranker spec features with modified peptides · #167
 ### Phase 74 — PinWriter uses DelimitedFileWriter · #113

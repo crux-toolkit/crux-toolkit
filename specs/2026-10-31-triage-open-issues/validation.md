@@ -57,3 +57,34 @@ repro link, the evidence comments are posted, the research records match
 the table, and the diff is triage-only. If one fails, fix it on the branch
 and re-check; don't merge with a follow-up promise. After merge, plan step
 11 (labels and closures) runs, then the next phase is Phase 1a (#754).
+
+## Results (2026-12-11)
+
+Run on `triage-open-issues` after merging `develop` (`b8166f05d`).
+
+1. **Status: passes, with two deviations decided during the phase.**
+   - The table covers the 100-issue snapshot.
+     - #453, #469, #716 and #736 were closed upstream during triage. Their rows are kept, with the closure noted, so the snapshot stays whole.
+     - #762–#768 were opened *by* this triage, from side findings. They are listed under "Opened during triage", not in the main table.
+     - Apart from those 11, the table matches `gh issue list --state open` exactly.
+   - Statuses: 65 `confirmed`, 23 `already-fixed`, 8 `cannot-reproduce`, 4 `excluded`, 0 `needs-platform`.
+     - `excluded` is a fifth status, not foreseen in this file. It is for issues assigned to caspilton (#368, #375, #485, #672), which are deliberately left to them and have no repro, SHA or comment.
+     - The platform rows were settled on `windows-2022` and `macos-15-intel` runners (fork-only workflow). arm64 macOS runners were unavailable.
+   - Every non-excluded row records its SHA: `0f57aa531` for 13 rows, `b8166f05d` for the rest. The table's Baseline section explains the second baseline.
+2. **Repro links: pass.**
+   - All 96 non-excluded rows have `test/triage/issue-<N>/repro.sh`.
+   - Rerun sample: #4, #110, #233, #272, #303, #435, #573, #645, #707, #753. All ten reproduced their recorded `output.txt`; only the date line differed.
+   - No file under `test/triage/` is over 1 MB.
+3. **Evidence quality: passes.**
+   - Every `confirmed` silent-wrong-result row quotes the wrong value.
+   - 28 of the 31 `already-fixed`/`cannot-reproduce` rows link their posted comment. The other three (#453, #469, #736) were closed upstream, so no comment was posted.
+   - #439 (`spectrum-converter`) and #452 (`lfq`) are `already-fixed`.
+4. **Research records: pass.**
+   - 96 records on `research/scaffold`, with statuses matching the table, and `summarize.py` accepts all of them.
+   - Fixed during this check: unquoted `status: no` was read by YAML as `false`.
+   - No `record_filled` date is more than 7 days after its repro run.
+5. **Scope: passes, with one deviation.**
+   - The diff touches this folder, `test/triage/` and `doc/user/release-notes.html`.
+   - It also touches `specs/roadmap.md`, adding only one-line "Excluded" notes on the four caspilton phases.
+   - The platform workflow lives only on the fork branch `triage-platform-runs`, not here.
+   - Nothing under `src/`, `ext/` or existing tests changed. No issue was closed and no label was created.
