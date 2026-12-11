@@ -1,0 +1,11 @@
+# issue: #417
+# date: 2026-12-11T07:26:04Z
+# platform: Linux x86_64
+# Crux version 5.0.0-b8166f05d-2026-11-22
+
+CMakeLists.txt:23:    set(CMAKE_CXX_STANDARD 11)
+CMakeLists.txt:33:    set(CMAKE_CXX_STANDARD 11)
+Crux version 5.0.0-b8166f05d-2026-11-22
+  built with: CMAKE_CXX_COMPILER_AR:FILEPATH=/usr/bin/gcc-ar-13
+
+# repro.sh exit=0
