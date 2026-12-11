@@ -15,9 +15,8 @@
 
 ## 3. Mark the known failure
 
-- `features/kojak.feature`: move the `kojak_multi-xlink` row into a second `Examples:` block tagged `@known-failure @issue-<N>`, with a comment linking the issue.
-- Add `test/smoke-tests/cucumber.yml`: a `default` profile with `--tags 'not @known-failure'`, and an `all` profile with no tag filter.
-- Check the cucumber version in CI (Ubuntu 22.04 apt `cucumber`, and `cucumber-ruby` from brew) supports `not @tag` syntax and `cucumber.yml` profiles.
+- Move the `kojak_multi-xlink` row from `features/kojak.feature` to `known-failures/kojak.feature` (same Scenario Outline), tagged `@known-failure @issue-770`, with a comment linking the issue and the command that runs it: `cucumber -r features known-failures`.
+- (Revised: a `cucumber.yml` tag-filter profile made CI run 0 scenarios with apt cucumber, as in #734, so it was dropped.)
 
 ## 4. Negative-control scenario
 
@@ -38,5 +37,5 @@
 - The description says:
   - this is Phase 1a (#754);
   - the one scenario found failing, and its new issue;
-  - how to run known failures (`cucumber -p all`);
+  - how to run known failures (`cucumber -r features known-failures`);
   - what is not included: no kojak fix, no workflow changes, no other harness changes.

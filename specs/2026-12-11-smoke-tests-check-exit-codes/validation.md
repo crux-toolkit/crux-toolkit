@@ -15,17 +15,17 @@ How to know Phase 1a is done and `smoke-tests-check-exit-codes` can merge into `
 
 ## 3. Every scenario's exit expectation is verified (roadmap done-when)
 
-- The full default run (`cucumber` from `test/smoke-tests`, binary built from this branch, Linux) is green: 132 existing scenarios minus the 1 tagged known failure, plus the new harness scenario.
-- `cucumber -p all` (no tag filter) fails only on the `@known-failure` example(s).
-- Each `@known-failure` example carries an `@issue-<N>` tag for an open upstream issue.
+- The full default run (`cucumber` from `test/smoke-tests`, binary built from this branch, Linux) is green: 132 existing scenarios minus the 1 known failure, plus the new harness scenario.
+- `cucumber -r features known-failures` fails only on the known-failure example(s), each with the exit code its issue describes.
+- Each known-failure feature carries an `@issue-<N>` tag for an open upstream issue.
 
 ## 4. CI picks it up unchanged
 
-- The cucumber in `ubuntu-22.04`'s apt and in Homebrew accepts `cucumber.yml` profiles and `not @tag` syntax. Shown by a manual `test.yml` dispatch on the fork, or `main.yml` `workflow_dispatch`, with the smoke step's result linked in the PR.
+- A manual `test.yml` dispatch on the fork (apt cucumber on `ubuntu-22.04`) runs the full suite: the HTML report lists the scenarios (not "Finished in 0m0.03s", #734), and `cucumber_exit_code` is 0. Link the run in the PR.
 
 ## 5. Scope
 
-- `git diff develop...smoke-tests-check-exit-codes --stat` touches only `test/smoke-tests/` (`features/support/CruxTester.rb`, `features/step_definitions/SmokeTestStepDefinitions.rb`, `features/kojak.feature`, `features/harness.feature`, `cucumber.yml`), `doc/user/release-notes.html` and this spec folder.
+- `git diff develop...smoke-tests-check-exit-codes --stat` touches only `test/smoke-tests/` (`features/support/CruxTester.rb`, `features/step_definitions/SmokeTestStepDefinitions.rb`, `features/kojak.feature`, `features/harness.feature`, `known-failures/kojak.feature`), `doc/user/release-notes.html` and this spec folder.
 - No golden file changed. Nothing under `src/`, `ext/` or `.github/`.
 
 ## Merge criteria
