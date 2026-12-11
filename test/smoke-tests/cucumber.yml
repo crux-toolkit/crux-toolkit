@@ -1,0 +1,4 @@
+# Scenarios tagged @known-failure fail for an open issue (named by their
+# @issue-<N> tag). The default run skips them; "cucumber -p all" runs them.
+default: --tags "not @known-failure"
+all: --tags "@known-failure or not @known-failure"
