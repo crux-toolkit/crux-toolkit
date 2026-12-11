@@ -1,0 +1,18 @@
+# issue: #346
+# date: 2026-12-11T08:27:18Z
+# platform: Linux x86_64
+# Crux version 5.0.0-b8166f05d-2026-11-22
+
+docs from b8166f05d
+crux-developer.html links crux-website.html: 1
+  Google Analytics
+  Crux uses Google Analytics to track user commands. A summary of these
+  counts are updated regularly to the main Crux web page. To see
+  details, go to
+  the Google
+  Analytics page, making sure you use the correct Google account. In
+  the menu on the left select Customisation/Custom Reports and click on
+  the Usage by App report link. This brings you to the crux commands
+  report. There is a date interval selection control in the upper-right
+
+# repro.sh exit=0
