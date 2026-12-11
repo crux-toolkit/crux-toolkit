@@ -1,0 +1,19 @@
+# issue: #429
+# date: 2026-12-11T07:14:43Z
+# platform: Linux x86_64
+# Crux version 5.0.0-b8166f05d-2026-11-22
+
+spectrumIDs in the edited file: spectrumID="controllerType=0 controllerNumber=1 scan=8861" spectrumID="controllerType=0 controllerNumber=1 scan=8862" 
+--- make-pin Sequest_example_ver1.1.mzid: exit=0 FATAL: No decoy matches found!  Did you set 'decoy-prefix' properly?
+        7 ERROR: Cannot find first,last scan from spectrumID:file=DTAN
+        7 ERROR: Error parsing scans line:file=DTAN
+        8 ERROR: Unknown modification: 0.N
+  psm-convert exit=0; scans: 487939216 
+--- make-pin thermo.mzid: exit=0 FATAL: No decoy matches found!  Did you set 'decoy-prefix' properly?
+        7 ERROR: Cannot find first,last scan from spectrumID:controllerType=0 controllerNumber=1 scan=N
+        7 ERROR: Error parsing scans line:controllerType=0 controllerNumber=1 scan=N
+        1 ERROR: Unknown modification: 0.N
+        7 ERROR: Unknown modification: 57.N
+  psm-convert exit=0; scans: -286645392 
+
+# repro.sh exit=0
