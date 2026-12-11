@@ -1,0 +1,10 @@
+# issue: #167
+# date: 2026-12-11T08:33:16Z
+# platform: Linux x86_64
+# Crux version 5.0.0-b8166f05d-2026-11-22
+
+crux q-ranker: exit=255 Cannot find q-ranker in available applications
+commands listed by crux: 24
+q-ranker listed: 0
+
+# repro.sh exit=0
