@@ -19,7 +19,8 @@ for input in comet/comet.txt comet/comet.pep.xml; do
   [[ -f "$input" ]] || { echo "missing $input"; continue; }
   out="perc-$(basename "$input" | tr . -)"
   "$CRUX" percolator --no-analytics T --output-dir "$out" "$input" > "$out.log" 2>&1
-  echo "--- percolator on $(basename "$input"): exit=$?"
+  status=$?
+  echo "--- percolator on $(basename "$input"): exit=$status"
   for f in "$out"/make-pin.pin "$out"/percolator.target.psms.txt; do
     [[ -f "$f" ]] && { echo " $(basename "$f"):"; rt_summary "$f"; }
   done

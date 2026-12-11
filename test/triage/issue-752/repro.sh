@@ -45,6 +45,7 @@ for input in comet/comet.txt comet/comet.pep.xml tide/tide-search.txt; do
   [[ -f "$input" ]] || { echo "missing $input"; continue; }
   out="perc-$(basename "$input" | tr . -)"
   "$CRUX" percolator --no-analytics T --output-dir "$out" "$input" > "$out.log" 2>&1
-  echo "--- percolator on $(basename "$input"): exit=$?"
+  status=$?
+  echo "--- percolator on $(basename "$input"): exit=$status"
   [[ -f "$out/percolator.target.psms.txt" ]] && rt_by_input "$out/percolator.target.psms.txt"
 done

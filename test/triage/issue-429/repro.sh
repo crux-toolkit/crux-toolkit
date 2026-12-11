@@ -14,8 +14,10 @@ echo "spectrumIDs in the edited file: $(grep -o 'spectrumID="[^"]*"' thermo.mzid
 for f in "$src" thermo.mzid; do
   n=$(basename "$f" .mzid)
   "$CRUX" make-pin --no-analytics T --output-dir pin-$n "$f" > pin-$n.log 2>&1
-  echo "--- make-pin $(basename "$f"): exit=$? $(grep -m1 FATAL pin-$n.log)"
+  status=$?
+  echo "--- make-pin $(basename "$f"): exit=$status $(grep -m1 FATAL pin-$n.log)"
   grep -E '^ERROR' pin-$n.log | sed -E 's/[0-9]+$/N/' | sort | uniq -c | sed 's/^/  /' | head -5
   "$CRUX" psm-convert --no-analytics T --output-dir pc-$n "$f" tsv > pc-$n.log 2>&1
-  echo "  psm-convert exit=$?; scans: $(tail -n +2 pc-$n/psm-convert.txt | cut -f1 | sort -u | tr '\n' ' ' | cut -c1-120)"
+  status=$?
+  echo "  psm-convert exit=$status; scans: $(tail -n +2 pc-$n/psm-convert.txt | cut -f1 | sort -u | tr '\n' ' ' | cut -c1-120)"
 done
