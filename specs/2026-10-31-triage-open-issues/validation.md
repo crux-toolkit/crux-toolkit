@@ -70,7 +70,7 @@ Run on `triage-open-issues` after merging `develop` (`b8166f05d`).
    - Statuses: 65 `confirmed`, 23 `already-fixed`, 8 `cannot-reproduce`, 4 `excluded`, 0 `needs-platform`.
      - `excluded` is a fifth status, not foreseen in this file. It is for issues assigned to caspilton (#368, #375, #485, #672), which are deliberately left to them and have no repro, SHA or comment.
      - The platform rows were settled on `windows-2022` and `macos-15-intel` runners (fork-only workflow). arm64 macOS runners were unavailable.
-   - Every non-excluded row records its SHA: `0f57aa531` for 13 rows, `b8166f05d` for the rest. The table's Baseline section explains the second baseline.
+   - Every non-excluded row records its SHA: `0f57aa531` for 12 rows, `b8166f05d` for 84. The table's Baseline section explains the second baseline.
 2. **Repro links: pass.**
    - All 96 non-excluded rows have `test/triage/issue-<N>/repro.sh`.
    - Rerun sample: #4, #110, #233, #272, #303, #435, #573, #645, #707, #753. All ten reproduced their recorded `output.txt`; only the date line differed.
