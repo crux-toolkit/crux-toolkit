@@ -1,11 +1,11 @@
 # issue: #645
-# date: 2026-12-10T19:50:52Z
+# date: 2026-12-11T07:19:19Z
 # platform: Linux x86_64
 # Crux version 5.0.0-b8166f05d-2026-11-22
 
 source: 664:    double ms2pval1 = -MathUtil::LogSumExp(&pvalue_binomial_probs);
 source: 667:    double ms2pval2 = 0.0, intensitysum = 0.0;
-diameter exit=1 FATAL: An exception occurred: ERROR: Fewer than 4 bins available for PEP estimation, cannot perform quadratic spline.
+diameter exit=0 
 diameter.psm-features.txt p-value columns: dynamic fragment p-value;static fragment p-value;
 diameter.features.pin: DynFragPVal StaFragPVal 
 
