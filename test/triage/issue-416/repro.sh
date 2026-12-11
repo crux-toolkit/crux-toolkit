@@ -12,5 +12,6 @@ cp -r "$SMOKE_DATA" t/test/smoke-tests
 cd t/test/smoke-tests
 cucumber --format progress > cucumber.out 2>&1
 echo "cucumber exit=$?"
-grep -E '^[0-9]+ scenarios|^[0-9]+ steps' cucumber.out
+grep -E '^[0-9]+ scenarios|^[0-9]+ steps' cucumber.out ||
+  { echo "no cucumber summary; last lines of its output:"; tail -8 cucumber.out | sed 's/^/  /'; }
 grep -E '^cucumber features/' cucumber.out | sed 's/ #.*//' | sort | sed 's/^/  failing: /'
