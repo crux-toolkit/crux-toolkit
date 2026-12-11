@@ -1,0 +1,16 @@
+# issue: #736
+# date: 2026-12-11T07:30:03Z
+# platform: Linux x86_64
+# Crux version 5.0.0-b8166f05d-2026-11-22
+
+workflows from b8166f05d
+lint.yml: 
+  cache steps: 0
+main.yml: cmake "${{github.workspace}}" -G "Visual Studio 17 2022" ;cmake "${{github.workspace}}" -G Ninja ;
+  cache steps: 0
+sync-develop.yml: 
+  cache steps: 0
+test.yml: cmake -G "Ninja" "${{github.workspace}}" ;
+  cache steps: 1
+
+# repro.sh exit=0

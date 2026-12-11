@@ -1,0 +1,10 @@
+# issue: #670
+# date: 2026-12-11T07:29:49Z
+# platform: Linux x86_64
+# Crux version 5.0.0-b8166f05d-2026-11-22
+
+  features/step_definitions/SmokeTestStepDefinitions.rb: 56 lines
+  features/support/CruxTester.rb: 212 lines
+  features/support/fileComparator.py: 130 lines
+
+# repro.sh exit=0

@@ -1,0 +1,17 @@
+# issue: #731
+# date: 2026-12-09T23:28:00Z
+# platform: Linux x86_64
+# Crux version 5.0.0-0f57aa531-2026-09-29
+
+seven    "79.966331 STY 0 3 -1 0 0": exit=0 rows=830 phospho-rows=444
+eight    "79.966331 STY 0 3 -1 0 0 97.976896": exit=0 rows=830 phospho-rows=444
+six      "79.966331 STY 0 3 -1 0": exit=0 rows=830 phospho-rows=444
+ten      "79.966331 STY 0 3 -1 0 0 0.0 junk extra": exit=0 rows=830 phospho-rows=444
+/mnt/c/Users/acquayefrank/Code/crux-toolkit/test/triage/issue-731/repro.sh: line 8: 88511 Segmentation fault      (core dumped) "$CRUX" comet --no-analytics T --output-dir "$1" --variable_mod01 "$2" "$SMOKE_DATA/demo.ms2" "$SMOKE_DATA/small-yeast.fasta" > "$1.log" 2>&1
+minmax   "79.966331 STY 0 2,3 -1 0 0 0.0": exit=139 | FATAL: An exception occurred: Could not convert string '2,3'
+
+comet.txt for eight is byte-identical to seven
+comet.txt for six is byte-identical to seven
+comet.txt for ten is byte-identical to seven
+
+# repro.sh exit=0

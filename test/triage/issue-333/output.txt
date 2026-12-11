@@ -1,0 +1,13 @@
+# issue: #333
+# date: 2026-12-11T08:30:10Z
+# platform: Linux x86_64
+# Crux version 5.0.0-b8166f05d-2026-11-22
+
+tide-index exit=0
+  SSSSCAAAK: tide-index 867.3756; expected 867.3756 (C+57.02146)
+  SSSSUAAAK: tide-index 876.3092; expected 858.2986 (U residue), 915.3201 (U+57.02146)
+  mass_constants.cc:144:  table['U'] = C*3  + H*7  + N   + O*2 + Se;
+  mass.cpp:61:  amino_masses['U' - 'A'] = 150.0388;
+  mass.cpp:92:  amino_masses['U' - 'A' + 26] = 150.04344;
+
+# repro.sh exit=0

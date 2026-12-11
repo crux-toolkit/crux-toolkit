@@ -1,0 +1,10 @@
+# issue: #272
+# date: 2026-12-11T08:31:19Z
+# platform: Linux x86_64
+# Crux version 5.0.0-b8166f05d-2026-11-22
+
+star.fasta (MAAAGGGK*LLLLPPPRSSSSCAAAK): exit=0; target peptides: MAAAGGGK SSSSCAAAK 
+  log: Ignoring 1 peptide sequences containing unrecognized characters.
+nostar.fasta (MAAAGGGKLLLLPPPRSSSSCAAAK): exit=0; target peptides: MAAAGGGK SSSSCAAAK LLLLPPPR 
+
+# repro.sh exit=0

@@ -1,0 +1,9 @@
+# issue: #219
+# date: 2026-12-11T07:29:49Z
+# platform: Linux x86_64
+# Crux version 5.0.0-b8166f05d-2026-11-22
+
+CMakeLists.txt:147:set (CPACK_GENERATOR ZIP)
+CMakeLists.txt:148:set (CPACK_SOURCE_GENERATOR TGZ)
+
+# repro.sh exit=0

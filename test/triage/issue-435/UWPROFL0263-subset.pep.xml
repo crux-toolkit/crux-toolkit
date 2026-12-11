@@ -1,0 +1,977 @@
+<?xml version="1.0" encoding="UTF-8"?>
+ <msms_pipeline_analysis date="2019-04-03T15:24:37" xmlns="http://regis-web.systemsbiology.net/pepXML" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://sashimi.sourceforge.net/schema_revision/pepXML/pepXML_v120.xsd" summary_xml="/net/pr/vol3/nobackups/ismith_NL_files/UWPROFL0263.pep.xml">
+ <msms_run_summary base_name="/net/pr/vol3/nobackups/ismith_NL_files/UWPROFL0263" msManufacturer="Thermo" msModel="Orbitrap Fusion Lumos" raw_data_type="raw" raw_data=".mzXML">
+ <sample_enzyme name="Trypsin">
+  <specificity cut="KR" no_cut="P" sense="C"/>
+ </sample_enzyme>
+ <search_summary base_name="/net/pr/vol3/nobackups/ismith_NL_files/UWPROFL0263" search_engine="Comet" search_engine_version="2018.01 rev. 4" precursor_mass_type="monoisotopic" fragment_mass_type="monoisotopic" search_id="1">
+  <search_database local_path="/net/pr/vol1/ProteomicsResource/dbase/UniProt/20180814/YEAST.fasta.20180814" type="AA"/>
+  <enzymatic_search_constraint enzyme="Trypsin" max_num_internal_cleavages="2" min_number_termini="2"/>
+  <aminoacid_modification aminoacid="M" massdiff="15.994900" mass="147.035385" variable="Y" symbol="*"/>
+  <aminoacid_modification aminoacid="S" massdiff="79.966331" mass="166.998359" variable="Y" symbol="#"/>
+  <aminoacid_modification aminoacid="T" massdiff="79.966331" mass="181.014010" variable="Y" symbol="#"/>
+  <aminoacid_modification aminoacid="Y" massdiff="79.966331" mass="243.029660" variable="Y" symbol="#"/>
+  <terminal_modification terminus="N" massdiff="42.010565" mass="272.181322" variable="Y" protein_terminus="N" symbol="@"/>
+  <terminal_modification terminus="N" massdiff="229.162932" mass="230.170757" variable="N" protein_terminus="N"/>
+  <aminoacid_modification aminoacid="C" massdiff="57.021464" mass="160.030649" variable="N"/>
+  <aminoacid_modification aminoacid="K" massdiff="229.162932" mass="357.257895" variable="N"/>
+  <parameter name="# comet_version " value="2018.01 rev. 2"/>
+  <parameter name="activation_method" value="ALL"/>
+  <parameter name="add_A_alanine" value="0.000000"/>
+  <parameter name="add_B_user_amino_acid" value="0.000000"/>
+  <parameter name="add_C_cysteine" value="57.021464"/>
+  <parameter name="add_Cterm_peptide" value="0.000000"/>
+  <parameter name="add_Cterm_protein" value="0.000000"/>
+  <parameter name="add_D_aspartic_acid" value="0.000000"/>
+  <parameter name="add_E_glutamic_acid" value="0.000000"/>
+  <parameter name="add_F_phenylalanine" value="0.000000"/>
+  <parameter name="add_G_glycine" value="0.000000"/>
+  <parameter name="add_H_histidine" value="0.000000"/>
+  <parameter name="add_I_isoleucine" value="0.000000"/>
+  <parameter name="add_J_user_amino_acid" value="0.000000"/>
+  <parameter name="add_K_lysine" value="229.162932"/>
+  <parameter name="add_L_leucine" value="0.000000"/>
+  <parameter name="add_M_methionine" value="0.000000"/>
+  <parameter name="add_N_asparagine" value="0.000000"/>
+  <parameter name="add_Nterm_peptide" value="229.162932"/>
+  <parameter name="add_Nterm_protein" value="0.000000"/>
+  <parameter name="add_O_ornithine" value="0.000000"/>
+  <parameter name="add_P_proline" value="0.000000"/>
+  <parameter name="add_Q_glutamine" value="0.000000"/>
+  <parameter name="add_R_arginine" value="0.000000"/>
+  <parameter name="add_S_serine" value="0.000000"/>
+  <parameter name="add_T_threonine" value="0.000000"/>
+  <parameter name="add_U_selenocysteine" value="0.000000"/>
+  <parameter name="add_V_valine" value="0.000000"/>
+  <parameter name="add_W_tryptophan" value="0.000000"/>
+  <parameter name="add_X_user_amino_acid" value="0.000000"/>
+  <parameter name="add_Y_tyrosine" value="0.000000"/>
+  <parameter name="add_Z_user_amino_acid" value="0.000000"/>
+  <parameter name="allowed_missed_cleavage" value="2"/>
+  <parameter name="clear_mz_range" value="0.000000 0.000000"/>
+  <parameter name="clip_nterm_methionine" value="0"/>
+  <parameter name="database_name" value="/net/pr/vol1/ProteomicsResource/dbase/UniProt/20180814/YEAST.fasta.20180814"/>
+  <parameter name="decoy_prefix" value="DECOY_"/>
+  <parameter name="decoy_search" value="1"/>
+  <parameter name="digest_mass_range" value="600.000000 5000.000000"/>
+  <parameter name="equal_I_and_L" value="1"/>
+  <parameter name="fragment_bin_offset" value="0.000000"/>
+  <parameter name="fragment_bin_tol" value="0.020000"/>
+  <parameter name="isotope_error" value="3"/>
+  <parameter name="mass_offsets" value=""/>
+  <parameter name="mass_type_fragment" value="1"/>
+  <parameter name="mass_type_parent" value="1"/>
+  <parameter name="max_fragment_charge" value="3"/>
+  <parameter name="max_precursor_charge" value="6"/>
+  <parameter name="max_variable_mods_in_peptide" value="5"/>
+  <parameter name="minimum_intensity" value="0"/>
+  <parameter name="minimum_peaks" value="10"/>
+  <parameter name="ms_level" value="2"/>
+  <parameter name="nucleotide_reading_frame" value="0"/>
+  <parameter name="num_enzyme_termini" value="2"/>
+  <parameter name="num_output_lines" value="1"/>
+  <parameter name="num_results" value="10"/>
+  <parameter name="num_threads" value="0"/>
+  <parameter name="output_pepxmlfile" value="1"/>
+  <parameter name="output_percolatorfile" value="0"/>
+  <parameter name="output_sqtfile" value="0"/>
+  <parameter name="output_sqtstream" value="0"/>
+  <parameter name="output_suffix" value=""/>
+  <parameter name="output_txtfile" value="1"/>
+  <parameter name="override_charge" value="0"/>
+  <parameter name="peff_format" value="0"/>
+  <parameter name="peff_obo" value=""/>
+  <parameter name="peptide_mass_tolerance" value="20.000000"/>
+  <parameter name="peptide_mass_units" value="2"/>
+  <parameter name="precursor_charge" value="0 0"/>
+  <parameter name="precursor_tolerance_type" value="1"/>
+  <parameter name="print_expect_score" value="1"/>
+  <parameter name="remove_precursor_peak" value="0"/>
+  <parameter name="remove_precursor_tolerance" value="1.500000"/>
+  <parameter name="require_variable_mod" value="0"/>
+  <parameter name="sample_enzyme_number" value="1"/>
+  <parameter name="scan_range" value="0 0"/>
+  <parameter name="search_enzyme_number" value="1"/>
+  <parameter name="show_fragment_ions" value="0"/>
+  <parameter name="skip_researching" value="1"/>
+  <parameter name="spectrum_batch_size" value="10000"/>
+  <parameter name="theoretical_fragment_ions" value="0"/>
+  <parameter name="use_A_ions" value="0"/>
+  <parameter name="use_B_ions" value="1"/>
+  <parameter name="use_C_ions" value="0"/>
+  <parameter name="use_NL_ions" value="0"/>
+  <parameter name="use_X_ions" value="0"/>
+  <parameter name="use_Y_ions" value="1"/>
+  <parameter name="use_Z_ions" value="0"/>
+  <parameter name="use_phosphateNL_ions" value="0"/>
+  <parameter name="variable_mod01" value="15.994900 M 0 3 -1 0 0"/>
+  <parameter name="variable_mod02" value="79.966331 STY 0 3 -1 0 0"/>
+  <parameter name="variable_mod03" value="42.010565 n 0 3 -1 0 0"/>
+  <parameter name="variable_mod04" value="0.000000 X 0 3 -1 0 0"/>
+  <parameter name="variable_mod05" value="0.000000 X 0 3 -1 0 0"/>
+  <parameter name="variable_mod06" value="0.000000 X 0 3 -1 0 0"/>
+  <parameter name="variable_mod07" value="0.000000 X 0 3 -1 0 0"/>
+  <parameter name="variable_mod08" value="0.000000 X 0 3 -1 0 0"/>
+  <parameter name="variable_mod09" value="0.000000 X 0 3 -1 0 0"/>
+ </search_summary>
+  <spectrum_query spectrum="UWPROFL0263.00952.00952.2" start_scan="952" end_scan="952" precursor_neutral_mass="867.753575" assumed_charge="2" index="1" retention_time_sec="402.7">
+  <search_result>
+  </search_result>
+ </spectrum_query>
+ <spectrum_query spectrum="UWPROFL0263.01171.01171.2" start_scan="1171" end_scan="1171" precursor_neutral_mass="999.644138" assumed_charge="2" index="2" retention_time_sec="492.0">
+  <search_result>
+  </search_result>
+ </spectrum_query>
+ <spectrum_query spectrum="UWPROFL0263.01234.01234.2" start_scan="1234" end_scan="1234" precursor_neutral_mass="881.708958" assumed_charge="2" index="3" retention_time_sec="516.9">
+  <search_result>
+  </search_result>
+ </spectrum_query>
+ <spectrum_query spectrum="UWPROFL0263.01240.01240.2" start_scan="1240" end_scan="1240" precursor_neutral_mass="1113.553196" assumed_charge="2" index="4" retention_time_sec="518.8">
+  <search_result>
+  </search_result>
+ </spectrum_query>
+ <spectrum_query spectrum="UWPROFL0263.01245.01245.2" start_scan="1245" end_scan="1245" precursor_neutral_mass="1063.699436" assumed_charge="2" index="5" retention_time_sec="520.3">
+  <search_result>
+  </search_result>
+ </spectrum_query>
+ <spectrum_query spectrum="UWPROFL0263.01251.01251.2" start_scan="1251" end_scan="1251" precursor_neutral_mass="1051.664280" assumed_charge="2" index="6" retention_time_sec="522.3">
+  <search_result>
+  </search_result>
+ </spectrum_query>
+ <spectrum_query spectrum="UWPROFL0263.01311.01311.2" start_scan="1311" end_scan="1311" precursor_neutral_mass="1124.140354" assumed_charge="2" index="7" retention_time_sec="546.0">
+  <search_result>
+  </search_result>
+ </spectrum_query>
+ <spectrum_query spectrum="UWPROFL0263.01402.01402.2" start_scan="1402" end_scan="1402" precursor_neutral_mass="850.424595" assumed_charge="2" index="8" retention_time_sec="582.2">
+  <search_result>
+   <search_hit hit_rank="1" peptide="NQVGY" peptide_prev_aa="K" peptide_next_aa="-" protein="sp|Q07471|THI3_YEAST" num_tot_proteins="1" num_matched_ions="1" tot_num_ions="8" calc_neutral_pep_mass="850.438773" massdiff="-0.014178" num_tol_term="2" num_missed_cleavages="0" num_matched_peptides="288">
+    <modification_info modified_peptide="n[272]NQVGY" mod_nterm_mass="272.181322">
+    </modification_info>
+    <search_score name="xcorr" value="0.129"/>
+    <search_score name="deltacn" value="0.050"/>
+    <search_score name="deltacnstar" value="0.000"/>
+    <search_score name="spscore" value="6.7"/>
+    <search_score name="sprank" value="1"/>
+    <search_score name="expect" value="1.76E+02"/>
+   </search_hit>
+  </search_result>
+ </spectrum_query>
+ <spectrum_query spectrum="UWPROFL0263.01487.01487.3" start_scan="1487" end_scan="1487" precursor_neutral_mass="1367.502279" assumed_charge="3" index="9" retention_time_sec="617.8">
+  <search_result>
+   <search_hit hit_rank="1" peptide="DYTTLSR" peptide_prev_aa="K" peptide_next_aa="A" protein="DECOY_sp|P07278|KAPR_YEAST" num_tot_proteins="1" num_matched_ions="1" tot_num_ions="24" calc_neutral_pep_mass="1365.485887" massdiff="2.016393" num_tol_term="2" num_missed_cleavages="0" num_matched_peptides="438">
+    <modification_info modified_peptide="n[272]DY[243]TT[181]LS[167]R" mod_nterm_mass="272.181322">
+     <mod_aminoacid_mass position="2" mass="243.029660" variable="79.966331" source="param"/>
+     <mod_aminoacid_mass position="4" mass="181.014010" variable="79.966331" source="param"/>
+     <mod_aminoacid_mass position="6" mass="166.998359" variable="79.966331" source="param"/>
+    </modification_info>
+    <search_score name="xcorr" value="0.294"/>
+    <search_score name="deltacn" value="0.000"/>
+    <search_score name="deltacnstar" value="0.000"/>
+    <search_score name="spscore" value="4.2"/>
+    <search_score name="sprank" value="1"/>
+    <search_score name="expect" value="9.52E+00"/>
+   </search_hit>
+  </search_result>
+ </spectrum_query>
+ <spectrum_query spectrum="UWPROFL0263.01547.01547.2" start_scan="1547" end_scan="1547" precursor_neutral_mass="824.520725" assumed_charge="2" index="10" retention_time_sec="641.6">
+  <search_result>
+  </search_result>
+ </spectrum_query>
+ <spectrum_query spectrum="UWPROFL0263.01580.01580.2" start_scan="1580" end_scan="1580" precursor_neutral_mass="991.528843" assumed_charge="2" index="11" retention_time_sec="654.5">
+  <search_result>
+   <search_hit hit_rank="1" peptide="GNPIMGR" peptide_prev_aa="K" peptide_next_aa="S" protein="sp|P32660|ATC5_YEAST" num_tot_proteins="1" num_matched_ions="0" tot_num_ions="12" calc_neutral_pep_mass="988.532675" massdiff="2.996168" num_tol_term="2" num_missed_cleavages="0" num_matched_peptides="1228">
+    <modification_info modified_peptide="GNPIM[147]GR" mod_nterm_mass="230.170757">
+     <mod_aminoacid_mass position="5" mass="147.035385" variable="15.994900" source="param"/>
+    </modification_info>
+    <search_score name="xcorr" value="0.071"/>
+    <search_score name="deltacn" value="1.000"/>
+    <search_score name="deltacnstar" value="0.000"/>
+    <search_score name="spscore" value="0.0"/>
+    <search_score name="sprank" value="1"/>
+    <search_score name="expect" value="7.76E+01"/>
+   </search_hit>
+  </search_result>
+ </spectrum_query>
+ <spectrum_query spectrum="UWPROFL0263.01585.01585.3" start_scan="1585" end_scan="1585" precursor_neutral_mass="1373.441031" assumed_charge="3" index="12" retention_time_sec="656.1">
+  <search_result>
+   <search_hit hit_rank="1" peptide="NNGGSSTAR" peptide_prev_aa="K" peptide_next_aa="Y" protein="sp|P21951|DPOE_YEAST" num_tot_proteins="1" num_matched_ions="1" tot_num_ions="32" calc_neutral_pep_mass="1373.461797" massdiff="-0.020767" num_tol_term="2" num_missed_cleavages="0" num_matched_peptides="40">
+    <modification_info modified_peptide="n[272]NNGGS[167]S[167]T[181]AR" mod_nterm_mass="272.181322">
+     <mod_aminoacid_mass position="5" mass="166.998359" variable="79.966331" source="param"/>
+     <mod_aminoacid_mass position="6" mass="166.998359" variable="79.966331" source="param"/>
+     <mod_aminoacid_mass position="7" mass="181.014010" variable="79.966331" source="param"/>
+    </modification_info>
+    <search_score name="xcorr" value="0.154"/>
+    <search_score name="deltacn" value="0.671"/>
+    <search_score name="deltacnstar" value="0.000"/>
+    <search_score name="spscore" value="0.8"/>
+    <search_score name="sprank" value="1"/>
+    <search_score name="expect" value="1.03E+02"/>
+   </search_hit>
+  </search_result>
+ </spectrum_query>
+ <spectrum_query spectrum="UWPROFL0263.01643.01643.2" start_scan="1643" end_scan="1643" precursor_neutral_mass="1011.546726" assumed_charge="2" index="13" retention_time_sec="679.2">
+  <search_result>
+   <search_hit hit_rank="1" peptide="ALESYR" peptide_prev_aa="K" peptide_next_aa="Q" protein="sp|P35177|SPT7_YEAST" num_tot_proteins="1" num_matched_ions="0" tot_num_ions="10" calc_neutral_pep_mass="1008.544301" massdiff="3.002426" num_tol_term="2" num_missed_cleavages="0" num_matched_peptides="1536">
+    <modification_info modified_peptide="n[272]ALESYR" mod_nterm_mass="272.181322">
+    </modification_info>
+    <search_score name="xcorr" value="0.123"/>
+    <search_score name="deltacn" value="0.000"/>
+    <search_score name="deltacnstar" value="0.000"/>
+    <search_score name="spscore" value="0.0"/>
+    <search_score name="sprank" value="1"/>
+    <search_score name="expect" value="2.85E+01"/>
+   </search_hit>
+  </search_result>
+ </spectrum_query>
+ <spectrum_query spectrum="UWPROFL0263.01663.01663.2" start_scan="1663" end_scan="1663" precursor_neutral_mass="824.521153" assumed_charge="2" index="14" retention_time_sec="686.8">
+  <search_result>
+  </search_result>
+ </spectrum_query>
+ <spectrum_query spectrum="UWPROFL0263.01690.01690.2" start_scan="1690" end_scan="1690" precursor_neutral_mass="1231.428440" assumed_charge="2" index="15" retention_time_sec="697.3">
+  <search_result>
+  </search_result>
+ </spectrum_query>
+ <spectrum_query spectrum="UWPROFL0263.01721.01721.2" start_scan="1721" end_scan="1721" precursor_neutral_mass="1079.454807" assumed_charge="2" index="16" retention_time_sec="709.4">
+  <search_result>
+  </search_result>
+ </spectrum_query>
+ <spectrum_query spectrum="UWPROFL0263.01778.01778.2" start_scan="1778" end_scan="1778" precursor_neutral_mass="824.520970" assumed_charge="2" index="17" retention_time_sec="731.9">
+  <search_result>
+  </search_result>
+ </spectrum_query>
+ <spectrum_query spectrum="UWPROFL0263.01797.01797.2" start_scan="1797" end_scan="1797" precursor_neutral_mass="981.617161" assumed_charge="2" index="18" retention_time_sec="739.0">
+  <search_result>
+  </search_result>
+ </spectrum_query>
+ <spectrum_query spectrum="UWPROFL0263.01862.01862.2" start_scan="1862" end_scan="1862" precursor_neutral_mass="909.675022" assumed_charge="2" index="19" retention_time_sec="764.8">
+  <search_result>
+  </search_result>
+ </spectrum_query>
+ <spectrum_query spectrum="UWPROFL0263.01894.01894.2" start_scan="1894" end_scan="1894" precursor_neutral_mass="824.521214" assumed_charge="2" index="20" retention_time_sec="777.2">
+  <search_result>
+  </search_result>
+ </spectrum_query>
+ <spectrum_query spectrum="UWPROFL0263.01912.01912.2" start_scan="1912" end_scan="1912" precursor_neutral_mass="1221.518040" assumed_charge="2" index="21" retention_time_sec="784.0">
+  <search_result>
+  </search_result>
+ </spectrum_query>
+ <spectrum_query spectrum="UWPROFL0263.02007.02007.2" start_scan="2007" end_scan="2007" precursor_neutral_mass="824.521336" assumed_charge="2" index="22" retention_time_sec="822.4">
+  <search_result>
+  </search_result>
+ </spectrum_query>
+ <spectrum_query spectrum="UWPROFL0263.02616.02616.3" start_scan="2616" end_scan="2616" precursor_neutral_mass="2449.838705" assumed_charge="3" index="23" retention_time_sec="1070.3">
+  <search_result>
+   <search_hit hit_rank="1" peptide="MSDTNSQADFPFQMYR" peptide_prev_aa="K" peptide_next_aa="G" protein="DECOY_sp|Q03466|EBS1_YEAST" num_tot_proteins="1" num_matched_ions="0" tot_num_ions="60" calc_neutral_pep_mass="2447.880873" massdiff="1.957832" num_tol_term="2" num_missed_cleavages="0" num_matched_peptides="108">
+    <modification_info modified_peptide="n[272]MSDT[181]NS[167]QADFPFQMY[243]R" mod_nterm_mass="272.181322">
+     <mod_aminoacid_mass position="4" mass="181.014010" variable="79.966331" source="param"/>
+     <mod_aminoacid_mass position="6" mass="166.998359" variable="79.966331" source="param"/>
+     <mod_aminoacid_mass position="15" mass="243.029660" variable="79.966331" source="param"/>
+    </modification_info>
+    <search_score name="xcorr" value="0.110"/>
+    <search_score name="deltacn" value="1.000"/>
+    <search_score name="deltacnstar" value="0.000"/>
+    <search_score name="spscore" value="0.0"/>
+    <search_score name="sprank" value="1"/>
+    <search_score name="expect" value="1.15E+02"/>
+   </search_hit>
+  </search_result>
+ </spectrum_query>
+ <spectrum_query spectrum="UWPROFL0263.02625.02625.3" start_scan="2625" end_scan="2625" precursor_neutral_mass="2471.819967" assumed_charge="3" index="24" retention_time_sec="1073.5">
+  <search_result>
+   <search_hit hit_rank="1" peptide="YGMDYMYDACSTTARR" peptide_prev_aa="K" peptide_next_aa="G" protein="sp|P06168|ILV5_YEAST" num_tot_proteins="1" num_matched_ions="0" tot_num_ions="60" calc_neutral_pep_mass="2470.863843" massdiff="0.956124" num_tol_term="2" num_missed_cleavages="1" num_matched_peptides="50">
+    <modification_info modified_peptide="n[272]Y[243]GMDYMY[243]DACSTT[181]ARR" mod_nterm_mass="272.181322">
+     <mod_aminoacid_mass position="1" mass="243.029660" variable="79.966331" source="param"/>
+     <mod_aminoacid_mass position="7" mass="243.029660" variable="79.966331" source="param"/>
+     <mod_aminoacid_mass position="10" mass="160.030649" static="57.021464"/>
+     <mod_aminoacid_mass position="13" mass="181.014010" variable="79.966331" source="param"/>
+    </modification_info>
+    <search_score name="xcorr" value="0.110"/>
+    <search_score name="deltacn" value="1.000"/>
+    <search_score name="deltacnstar" value="0.000"/>
+    <search_score name="spscore" value="0.0"/>
+    <search_score name="sprank" value="1"/>
+    <search_score name="expect" value="1.44E+02"/>
+   </search_hit>
+  </search_result>
+ </spectrum_query>
+ <spectrum_query spectrum="UWPROFL0263.02710.02710.4" start_scan="2710" end_scan="2710" precursor_neutral_mass="2439.083931" assumed_charge="4" index="25" retention_time_sec="1107.1">
+  <search_result>
+   <search_hit hit_rank="1" peptide="MGDSNSSQEAYSDTTSTNASR" peptide_prev_aa="-" peptide_next_aa="I" protein="sp|Q12516|SRF1_YEAST" num_tot_proteins="1" num_matched_ions="1" tot_num_ions="120" calc_neutral_pep_mass="2437.050230" massdiff="2.033701" num_tol_term="2" num_missed_cleavages="0" num_matched_peptides="12228">
+    <modification_info modified_peptide="MGDSNSSQEAYSDTTSTNASR" mod_nterm_mass="230.170757">
+    </modification_info>
+    <search_score name="xcorr" value="0.315"/>
+    <search_score name="deltacn" value="0.233"/>
+    <search_score name="deltacnstar" value="0.000"/>
+    <search_score name="spscore" value="0.8"/>
+    <search_score name="sprank" value="5"/>
+    <search_score name="expect" value="2.31E+00"/>
+   </search_hit>
+  </search_result>
+ </spectrum_query>
+ <spectrum_query spectrum="UWPROFL0263.02778.02778.4" start_scan="2778" end_scan="2778" precursor_neutral_mass="2538.128365" assumed_charge="4" index="26" retention_time_sec="1133.4">
+  <search_result>
+   <search_hit hit_rank="1" peptide="EMNSFHQGNSTCTTEIK" peptide_prev_aa="R" peptide_next_aa="I" protein="DECOY_sp|Q08964|YP216_YEAST" num_tot_proteins="1" num_matched_ions="2" tot_num_ions="96" calc_neutral_pep_mass="2537.133321" massdiff="0.995044" num_tol_term="2" num_missed_cleavages="0" num_matched_peptides="11692">
+    <modification_info modified_peptide="EM[147]NSFHQGNSTCTT[181]EIK" mod_nterm_mass="230.170757">
+     <mod_aminoacid_mass position="2" mass="147.035385" variable="15.994900" source="param"/>
+     <mod_aminoacid_mass position="12" mass="160.030649" static="57.021464"/>
+     <mod_aminoacid_mass position="14" mass="181.014010" variable="79.966331" source="param"/>
+     <mod_aminoacid_mass position="17" mass="357.257895" static="229.162932"/>
+    </modification_info>
+    <search_score name="xcorr" value="0.393"/>
+    <search_score name="deltacn" value="1.000"/>
+    <search_score name="deltacnstar" value="0.000"/>
+    <search_score name="spscore" value="3.4"/>
+    <search_score name="sprank" value="1"/>
+    <search_score name="expect" value="7.86E+00"/>
+   </search_hit>
+  </search_result>
+ </spectrum_query>
+ <spectrum_query spectrum="UWPROFL0263.02795.02795.3" start_scan="2795" end_scan="2795" precursor_neutral_mass="1412.622122" assumed_charge="3" index="27" retention_time_sec="1139.7">
+  <search_result>
+   <search_hit hit_rank="1" peptide="LESMRLTR" peptide_prev_aa="R" peptide_next_aa="R" protein="sp|P40063|RT105_YEAST" num_tot_proteins="1" num_matched_ions="2" tot_num_ions="28" calc_neutral_pep_mass="1409.634194" massdiff="2.987928" num_tol_term="2" num_missed_cleavages="1" num_matched_peptides="1756">
+    <modification_info modified_peptide="LES[167]M[147]RLT[181]R" mod_nterm_mass="230.170757">
+     <mod_aminoacid_mass position="3" mass="166.998359" variable="79.966331" source="param"/>
+     <mod_aminoacid_mass position="4" mass="147.035385" variable="15.994900" source="param"/>
+     <mod_aminoacid_mass position="7" mass="181.014010" variable="79.966331" source="param"/>
+    </modification_info>
+    <search_score name="xcorr" value="0.399"/>
+    <search_score name="deltacn" value="0.386"/>
+    <search_score name="deltacnstar" value="0.000"/>
+    <search_score name="spscore" value="6.1"/>
+    <search_score name="sprank" value="1"/>
+    <search_score name="expect" value="3.78E+00"/>
+   </search_hit>
+  </search_result>
+ </spectrum_query>
+ <spectrum_query spectrum="UWPROFL0263.02828.02828.4" start_scan="2828" end_scan="2828" precursor_neutral_mass="2509.145699" assumed_charge="4" index="28" retention_time_sec="1151.9">
+  <search_result>
+   <search_hit hit_rank="1" peptide="NPLDTYEEDWDMPSMK" peptide_prev_aa="K" peptide_next_aa="L" protein="DECOY_sp|P38628|AGM1_YEAST" num_tot_proteins="1" num_matched_ions="2" tot_num_ions="90" calc_neutral_pep_mass="2508.099575" massdiff="1.046124" num_tol_term="2" num_missed_cleavages="0" num_matched_peptides="12774">
+    <modification_info modified_peptide="NPLDTY[243]EEDWDMPSMK" mod_nterm_mass="230.170757">
+     <mod_aminoacid_mass position="6" mass="243.029660" variable="79.966331" source="param"/>
+     <mod_aminoacid_mass position="16" mass="357.257895" static="229.162932"/>
+    </modification_info>
+    <search_score name="xcorr" value="0.402"/>
+    <search_score name="deltacn" value="1.000"/>
+    <search_score name="deltacnstar" value="0.000"/>
+    <search_score name="spscore" value="2.9"/>
+    <search_score name="sprank" value="2"/>
+    <search_score name="expect" value="2.91E+00"/>
+   </search_hit>
+  </search_result>
+ </spectrum_query>
+ <spectrum_query spectrum="UWPROFL0263.02834.02834.3" start_scan="2834" end_scan="2834" precursor_neutral_mass="1740.746847" assumed_charge="3" index="29" retention_time_sec="1153.9">
+  <search_result>
+   <search_hit hit_rank="1" peptide="NNSTNQIFQSR" peptide_prev_aa="R" peptide_next_aa="R" protein="sp|P32259|MED16_YEAST" num_tot_proteins="1" num_matched_ions="1" tot_num_ions="40" calc_neutral_pep_mass="1738.727986" massdiff="2.018862" num_tol_term="2" num_missed_cleavages="0" num_matched_peptides="2890">
+    <modification_info modified_peptide="n[272]NNS[167]T[181]NQIFQSR" mod_nterm_mass="272.181322">
+     <mod_aminoacid_mass position="3" mass="166.998359" variable="79.966331" source="param"/>
+     <mod_aminoacid_mass position="4" mass="181.014010" variable="79.966331" source="param"/>
+    </modification_info>
+    <search_score name="xcorr" value="0.362"/>
+    <search_score name="deltacn" value="1.000"/>
+    <search_score name="deltacnstar" value="0.000"/>
+    <search_score name="spscore" value="1.9"/>
+    <search_score name="sprank" value="3"/>
+    <search_score name="expect" value="1.32E+00"/>
+   </search_hit>
+  </search_result>
+ </spectrum_query>
+ <spectrum_query spectrum="UWPROFL0263.02837.02837.4" start_scan="2837" end_scan="2837" precursor_neutral_mass="2422.116402" assumed_charge="4" index="30" retention_time_sec="1154.6">
+  <search_result>
+   <search_hit hit_rank="1" peptide="QSSSVGKSQPFTDK" peptide_prev_aa="K" peptide_next_aa="E" protein="DECOY_sp|P41695|BUB1_YEAST" num_tot_proteins="1" num_matched_ions="2" tot_num_ions="78" calc_neutral_pep_mass="2422.119226" massdiff="-0.002824" num_tol_term="2" num_missed_cleavages="1" num_matched_peptides="11672">
+    <modification_info modified_peptide="QSS[167]S[167]VGKSQPFT[181]DK" mod_nterm_mass="230.170757">
+     <mod_aminoacid_mass position="3" mass="166.998359" variable="79.966331" source="param"/>
+     <mod_aminoacid_mass position="4" mass="166.998359" variable="79.966331" source="param"/>
+     <mod_aminoacid_mass position="7" mass="357.257895" static="229.162932"/>
+     <mod_aminoacid_mass position="12" mass="181.014010" variable="79.966331" source="param"/>
+     <mod_aminoacid_mass position="14" mass="357.257895" static="229.162932"/>
+    </modification_info>
+    <search_score name="xcorr" value="0.391"/>
+    <search_score name="deltacn" value="1.000"/>
+    <search_score name="deltacnstar" value="0.000"/>
+    <search_score name="spscore" value="4.1"/>
+    <search_score name="sprank" value="1"/>
+    <search_score name="expect" value="1.26E+01"/>
+   </search_hit>
+  </search_result>
+ </spectrum_query>
+ <spectrum_query spectrum="UWPROFL0263.02843.02843.3" start_scan="2843" end_scan="2843" precursor_neutral_mass="1541.664145" assumed_charge="3" index="31" retention_time_sec="1156.5">
+  <search_result>
+   <search_hit hit_rank="1" peptide="DTDSVEMK" peptide_prev_aa="R" peptide_next_aa="F" protein="sp|Q05672|RBS1_YEAST" num_tot_proteins="1" num_matched_ions="1" tot_num_ions="28" calc_neutral_pep_mass="1541.649139" massdiff="0.015006" num_tol_term="2" num_missed_cleavages="0" num_matched_peptides="1544">
+    <modification_info modified_peptide="DT[181]DS[167]VEMK" mod_nterm_mass="230.170757">
+     <mod_aminoacid_mass position="2" mass="181.014010" variable="79.966331" source="param"/>
+     <mod_aminoacid_mass position="4" mass="166.998359" variable="79.966331" source="param"/>
+     <mod_aminoacid_mass position="8" mass="357.257895" static="229.162932"/>
+    </modification_info>
+    <search_score name="xcorr" value="0.243"/>
+    <search_score name="deltacn" value="0.007"/>
+    <search_score name="deltacnstar" value="0.000"/>
+    <search_score name="spscore" value="3.6"/>
+    <search_score name="sprank" value="2"/>
+    <search_score name="expect" value="2.58E+01"/>
+   </search_hit>
+  </search_result>
+ </spectrum_query>
+ <spectrum_query spectrum="UWPROFL0263.02851.02851.4" start_scan="2851" end_scan="2851" precursor_neutral_mass="2523.124214" assumed_charge="4" index="32" retention_time_sec="1159.2">
+  <search_result>
+   <search_hit hit_rank="1" peptide="PRNAYQFVHLSEEEGSIR" peptide_prev_aa="K" peptide_next_aa="L" protein="DECOY_sp|P36121|RPC5_YEAST" num_tot_proteins="1" num_matched_ions="2" tot_num_ions="102" calc_neutral_pep_mass="2520.140260" massdiff="2.983955" num_tol_term="1" num_missed_cleavages="1" num_matched_peptides="13480">
+    <modification_info modified_peptide="PRNAY[243]QFVHLSEEEGS[167]IR" mod_nterm_mass="230.170757">
+     <mod_aminoacid_mass position="5" mass="243.029660" variable="79.966331" source="param"/>
+     <mod_aminoacid_mass position="16" mass="166.998359" variable="79.966331" source="param"/>
+    </modification_info>
+    <search_score name="xcorr" value="0.436"/>
+    <search_score name="deltacn" value="1.000"/>
+    <search_score name="deltacnstar" value="0.000"/>
+    <search_score name="spscore" value="3.2"/>
+    <search_score name="sprank" value="1"/>
+    <search_score name="expect" value="2.13E+00"/>
+   </search_hit>
+  </search_result>
+ </spectrum_query>
+ <spectrum_query spectrum="UWPROFL0263.02873.02873.4" start_scan="2873" end_scan="2873" precursor_neutral_mass="1988.941841" assumed_charge="4" index="33" retention_time_sec="1167.5">
+  <search_result>
+   <search_hit hit_rank="1" peptide="VDTMDITANATNK" peptide_prev_aa="K" peptide_next_aa="N" protein="sp|P53923|CTU2_YEAST" num_tot_proteins="1" num_matched_ions="2" tot_num_ions="72" calc_neutral_pep_mass="1988.953155" massdiff="-0.011313" num_tol_term="2" num_missed_cleavages="0" num_matched_peptides="6032">
+    <modification_info modified_peptide="n[272]VDTM[147]DIT[181]ANATNK" mod_nterm_mass="272.181322">
+     <mod_aminoacid_mass position="4" mass="147.035385" variable="15.994900" source="param"/>
+     <mod_aminoacid_mass position="7" mass="181.014010" variable="79.966331" source="param"/>
+     <mod_aminoacid_mass position="13" mass="357.257895" static="229.162932"/>
+    </modification_info>
+    <search_score name="xcorr" value="0.465"/>
+    <search_score name="deltacn" value="0.125"/>
+    <search_score name="deltacnstar" value="0.000"/>
+    <search_score name="spscore" value="4.0"/>
+    <search_score name="sprank" value="1"/>
+    <search_score name="expect" value="1.10E+00"/>
+   </search_hit>
+  </search_result>
+ </spectrum_query>
+ <spectrum_query spectrum="UWPROFL0263.02885.02885.3" start_scan="2885" end_scan="2885" precursor_neutral_mass="1801.825888" assumed_charge="3" index="34" retention_time_sec="1171.8">
+  <search_result>
+   <search_hit hit_rank="1" peptide="CIQSTEQDIQIR" peptide_prev_aa="K" peptide_next_aa="V" protein="sp|P46987|YJS1_YEAST" num_tot_proteins="1" num_matched_ions="1" tot_num_ions="44" calc_neutral_pep_mass="1798.848755" massdiff="2.977133" num_tol_term="2" num_missed_cleavages="0" num_matched_peptides="4260">
+    <modification_info modified_peptide="CIQST[181]EQDIQIR" mod_nterm_mass="230.170757">
+     <mod_aminoacid_mass position="1" mass="160.030649" static="57.021464"/>
+     <mod_aminoacid_mass position="5" mass="181.014010" variable="79.966331" source="param"/>
+    </modification_info>
+    <search_score name="xcorr" value="0.248"/>
+    <search_score name="deltacn" value="1.000"/>
+    <search_score name="deltacnstar" value="0.000"/>
+    <search_score name="spscore" value="1.3"/>
+    <search_score name="sprank" value="4"/>
+    <search_score name="expect" value="1.79E+01"/>
+   </search_hit>
+  </search_result>
+ </spectrum_query>
+ <spectrum_query spectrum="UWPROFL0263.02888.02888.3" start_scan="2888" end_scan="2888" precursor_neutral_mass="1874.851645" assumed_charge="3" index="35" retention_time_sec="1172.5">
+  <search_result>
+   <search_hit hit_rank="1" peptide="FQSTVTLDVQDDR" peptide_prev_aa="K" peptide_next_aa="Q" protein="DECOY_sp|P40017|YAT2_YEAST" num_tot_proteins="1" num_matched_ions="1" tot_num_ions="48" calc_neutral_pep_mass="1873.866179" massdiff="0.985465" num_tol_term="2" num_missed_cleavages="0" num_matched_peptides="4854">
+    <modification_info modified_peptide="n[272]FQST[181]VTLDVQDDR" mod_nterm_mass="272.181322">
+     <mod_aminoacid_mass position="4" mass="181.014010" variable="79.966331" source="param"/>
+    </modification_info>
+    <search_score name="xcorr" value="0.248"/>
+    <search_score name="deltacn" value="1.000"/>
+    <search_score name="deltacnstar" value="0.000"/>
+    <search_score name="spscore" value="1.5"/>
+    <search_score name="sprank" value="1"/>
+    <search_score name="expect" value="4.04E+00"/>
+   </search_hit>
+  </search_result>
+ </spectrum_query>
+ <spectrum_query spectrum="UWPROFL0263.02889.02889.3" start_scan="2889" end_scan="2889" precursor_neutral_mass="2121.959799" assumed_charge="3" index="36" retention_time_sec="1172.8">
+  <search_result>
+   <search_hit hit_rank="1" peptide="DCGLEYAHGTTIFER" peptide_prev_aa="K" peptide_next_aa="W" protein="DECOY_sp|P39083|RGA1_YEAST" num_tot_proteins="1" num_matched_ions="1" tot_num_ions="56" calc_neutral_pep_mass="2118.928462" massdiff="3.031337" num_tol_term="2" num_missed_cleavages="0" num_matched_peptides="6988">
+    <modification_info modified_peptide="n[272]DCGLEYAHGTT[181]IFER" mod_nterm_mass="272.181322">
+     <mod_aminoacid_mass position="2" mass="160.030649" static="57.021464"/>
+     <mod_aminoacid_mass position="11" mass="181.014010" variable="79.966331" source="param"/>
+    </modification_info>
+    <search_score name="xcorr" value="0.248"/>
+    <search_score name="deltacn" value="0.000"/>
+    <search_score name="deltacnstar" value="0.000"/>
+    <search_score name="spscore" value="1.2"/>
+    <search_score name="sprank" value="5"/>
+    <search_score name="expect" value="1.04E+01"/>
+   </search_hit>
+  </search_result>
+ </spectrum_query>
+ <spectrum_query spectrum="UWPROFL0263.02894.02894.3" start_scan="2894" end_scan="2894" precursor_neutral_mass="1796.819784" assumed_charge="3" index="37" retention_time_sec="1173.8">
+  <search_result>
+   <search_hit hit_rank="1" peptide="AERCQYRLVTA" peptide_prev_aa="K" peptide_next_aa="-" protein="sp|P25352|YCR5_YEAST" num_tot_proteins="1" num_matched_ions="1" tot_num_ions="40" calc_neutral_pep_mass="1796.788478" massdiff="0.031307" num_tol_term="2" num_missed_cleavages="2" num_matched_peptides="4062">
+    <modification_info modified_peptide="n[272]AERCQY[243]RLVT[181]A" mod_nterm_mass="272.181322">
+     <mod_aminoacid_mass position="4" mass="160.030649" static="57.021464"/>
+     <mod_aminoacid_mass position="6" mass="243.029660" variable="79.966331" source="param"/>
+     <mod_aminoacid_mass position="10" mass="181.014010" variable="79.966331" source="param"/>
+    </modification_info>
+    <search_score name="xcorr" value="0.307"/>
+    <search_score name="deltacn" value="0.151"/>
+    <search_score name="deltacnstar" value="0.000"/>
+    <search_score name="spscore" value="1.4"/>
+    <search_score name="sprank" value="1"/>
+    <search_score name="expect" value="2.61E+00"/>
+   </search_hit>
+  </search_result>
+ </spectrum_query>
+ <spectrum_query spectrum="UWPROFL0263.02897.02897.3" start_scan="2897" end_scan="2897" precursor_neutral_mass="1482.675986" assumed_charge="3" index="38" retention_time_sec="1174.5">
+  <search_result>
+   <search_hit hit_rank="1" peptide="CGGGTNTLSQGC" peptide_prev_aa="K" peptide_next_aa="-" protein="DECOY_sp|P01123|YPT1_YEAST" num_tot_proteins="1" num_matched_ions="2" tot_num_ions="44" calc_neutral_pep_mass="1481.644168" massdiff="1.031817" num_tol_term="2" num_missed_cleavages="0" num_matched_peptides="2410">
+    <modification_info modified_peptide="n[272]CGGGTNTLSQGC" mod_nterm_mass="272.181322">
+     <mod_aminoacid_mass position="1" mass="160.030649" static="57.021464"/>
+     <mod_aminoacid_mass position="12" mass="160.030649" static="57.021464"/>
+    </modification_info>
+    <search_score name="xcorr" value="0.360"/>
+    <search_score name="deltacn" value="0.016"/>
+    <search_score name="deltacnstar" value="0.000"/>
+    <search_score name="spscore" value="6.0"/>
+    <search_score name="sprank" value="1"/>
+    <search_score name="expect" value="7.88E+00"/>
+   </search_hit>
+  </search_result>
+ </spectrum_query>
+ <spectrum_query spectrum="UWPROFL0263.02901.02901.3" start_scan="2901" end_scan="2901" precursor_neutral_mass="2452.080466" assumed_charge="3" index="39" retention_time_sec="1175.7">
+  <search_result>
+   <search_hit hit_rank="1" peptide="DIANVTANSYVMCADGSAAR" peptide_prev_aa="K" peptide_next_aa="V" protein="sp|P09932|HO_YEAST" num_tot_proteins="1" num_matched_ions="2" tot_num_ions="76" calc_neutral_pep_mass="2452.060267" massdiff="0.020199" num_tol_term="2" num_missed_cleavages="0" num_matched_peptides="10864">
+    <modification_info modified_peptide="n[272]DIANVT[181]ANSYVM[147]CADGSAAR" mod_nterm_mass="272.181322">
+     <mod_aminoacid_mass position="6" mass="181.014010" variable="79.966331" source="param"/>
+     <mod_aminoacid_mass position="12" mass="147.035385" variable="15.994900" source="param"/>
+     <mod_aminoacid_mass position="13" mass="160.030649" static="57.021464"/>
+    </modification_info>
+    <search_score name="xcorr" value="0.420"/>
+    <search_score name="deltacn" value="1.000"/>
+    <search_score name="deltacnstar" value="0.000"/>
+    <search_score name="spscore" value="3.8"/>
+    <search_score name="sprank" value="1"/>
+    <search_score name="expect" value="3.26E+00"/>
+   </search_hit>
+  </search_result>
+ </spectrum_query>
+ <spectrum_query spectrum="UWPROFL0263.02902.02902.3" start_scan="2902" end_scan="2902" precursor_neutral_mass="2539.110495" assumed_charge="3" index="40" retention_time_sec="1175.9">
+  <search_result>
+   <search_hit hit_rank="1" peptide="ERSNITRDVYLDPLDMR" peptide_prev_aa="K" peptide_next_aa="S" protein="DECOY_sp|Q03533|TDA1_YEAST" num_tot_proteins="1" num_matched_ions="1" tot_num_ions="64" calc_neutral_pep_mass="2539.138197" massdiff="-0.027702" num_tol_term="2" num_missed_cleavages="2" num_matched_peptides="9740">
+    <modification_info modified_peptide="n[272]ERS[167]NITRDVY[243]LDPLDM[147]R" mod_nterm_mass="272.181322">
+     <mod_aminoacid_mass position="3" mass="166.998359" variable="79.966331" source="param"/>
+     <mod_aminoacid_mass position="10" mass="243.029660" variable="79.966331" source="param"/>
+     <mod_aminoacid_mass position="16" mass="147.035385" variable="15.994900" source="param"/>
+    </modification_info>
+    <search_score name="xcorr" value="0.362"/>
+    <search_score name="deltacn" value="1.000"/>
+    <search_score name="deltacnstar" value="0.000"/>
+    <search_score name="spscore" value="1.6"/>
+    <search_score name="sprank" value="2"/>
+    <search_score name="expect" value="9.88E-01"/>
+   </search_hit>
+  </search_result>
+ </spectrum_query>
+ <spectrum_query spectrum="UWPROFL0263.02911.02911.4" start_scan="2911" end_scan="2911" precursor_neutral_mass="2092.929879" assumed_charge="4" index="41" retention_time_sec="1178.6">
+  <search_result>
+   <search_hit hit_rank="1" peptide="CAGTVEFIYDEK" peptide_prev_aa="K" peptide_next_aa="K" protein="sp|P32528|DUR1_YEAST" num_tot_proteins="1" num_matched_ions="2" tot_num_ions="66" calc_neutral_pep_mass="2090.907873" massdiff="2.022005" num_tol_term="2" num_missed_cleavages="0" num_matched_peptides="6050">
+    <modification_info modified_peptide="n[272]CAGT[181]VEFIY[243]DEK" mod_nterm_mass="272.181322">
+     <mod_aminoacid_mass position="1" mass="160.030649" static="57.021464"/>
+     <mod_aminoacid_mass position="4" mass="181.014010" variable="79.966331" source="param"/>
+     <mod_aminoacid_mass position="9" mass="243.029660" variable="79.966331" source="param"/>
+     <mod_aminoacid_mass position="12" mass="357.257895" static="229.162932"/>
+    </modification_info>
+    <search_score name="xcorr" value="0.501"/>
+    <search_score name="deltacn" value="0.011"/>
+    <search_score name="deltacnstar" value="0.000"/>
+    <search_score name="spscore" value="4.1"/>
+    <search_score name="sprank" value="1"/>
+    <search_score name="expect" value="6.09E+00"/>
+   </search_hit>
+  </search_result>
+ </spectrum_query>
+ <spectrum_query spectrum="UWPROFL0263.02921.02921.3" start_scan="2921" end_scan="2921" precursor_neutral_mass="1624.771689" assumed_charge="3" index="42" retention_time_sec="1182.1">
+  <search_result>
+   <search_hit hit_rank="1" peptide="ASAPTSSTNTSHR" peptide_prev_aa="R" peptide_next_aa="S" protein="DECOY_sp|P47029|ALY2_YEAST" num_tot_proteins="1" num_matched_ions="1" tot_num_ions="48" calc_neutral_pep_mass="1624.740919" massdiff="0.030770" num_tol_term="2" num_missed_cleavages="0" num_matched_peptides="3908">
+    <modification_info modified_peptide="ASAPTSST[181]NTSHR" mod_nterm_mass="230.170757">
+     <mod_aminoacid_mass position="8" mass="181.014010" variable="79.966331" source="param"/>
+    </modification_info>
+    <search_score name="xcorr" value="0.367"/>
+    <search_score name="deltacn" value="0.008"/>
+    <search_score name="deltacnstar" value="0.000"/>
+    <search_score name="spscore" value="0.6"/>
+    <search_score name="sprank" value="5"/>
+    <search_score name="expect" value="8.94E-01"/>
+   </search_hit>
+  </search_result>
+ </spectrum_query>
+ <spectrum_query spectrum="UWPROFL0263.02928.02928.3" start_scan="2928" end_scan="2928" precursor_neutral_mass="1739.778403" assumed_charge="3" index="43" retention_time_sec="1184.4">
+  <search_result>
+   <search_hit hit_rank="1" peptide="ARDDSELLNENR" peptide_prev_aa="K" peptide_next_aa="S" protein="sp|Q12418|GIS3_YEAST" num_tot_proteins="1" num_matched_ions="1" tot_num_ions="44" calc_neutral_pep_mass="1739.804247" massdiff="-0.025845" num_tol_term="2" num_missed_cleavages="1" num_matched_peptides="3770">
+    <modification_info modified_peptide="ARDDS[167]ELLNENR" mod_nterm_mass="230.170757">
+     <mod_aminoacid_mass position="5" mass="166.998359" variable="79.966331" source="param"/>
+    </modification_info>
+    <search_score name="xcorr" value="0.313"/>
+    <search_score name="deltacn" value="0.005"/>
+    <search_score name="deltacnstar" value="0.000"/>
+    <search_score name="spscore" value="1.4"/>
+    <search_score name="sprank" value="5"/>
+    <search_score name="expect" value="6.18E+00"/>
+   </search_hit>
+  </search_result>
+ </spectrum_query>
+ <spectrum_query spectrum="UWPROFL0263.02932.02932.3" start_scan="2932" end_scan="2932" precursor_neutral_mass="1867.859579" assumed_charge="3" index="44" retention_time_sec="1185.5">
+  <search_result>
+   <search_hit hit_rank="1" peptide="DSIYNCNNASK" peptide_prev_aa="K" peptide_next_aa="V" protein="sp|Q03220|CTL1_YEAST" num_tot_proteins="1" num_matched_ions="1" tot_num_ions="40" calc_neutral_pep_mass="1864.843225" massdiff="3.016354" num_tol_term="2" num_missed_cleavages="0" num_matched_peptides="5414">
+    <modification_info modified_peptide="n[272]DS[167]IYNCNNASK" mod_nterm_mass="272.181322">
+     <mod_aminoacid_mass position="2" mass="166.998359" variable="79.966331" source="param"/>
+     <mod_aminoacid_mass position="6" mass="160.030649" static="57.021464"/>
+     <mod_aminoacid_mass position="11" mass="357.257895" static="229.162932"/>
+    </modification_info>
+    <search_score name="xcorr" value="0.223"/>
+    <search_score name="deltacn" value="0.005"/>
+    <search_score name="deltacnstar" value="0.000"/>
+    <search_score name="spscore" value="1.5"/>
+    <search_score name="sprank" value="1"/>
+    <search_score name="expect" value="4.77E+00"/>
+   </search_hit>
+  </search_result>
+ </spectrum_query>
+ <spectrum_query spectrum="UWPROFL0263.02936.02936.4" start_scan="2936" end_scan="2936" precursor_neutral_mass="1826.810250" assumed_charge="4" index="45" retention_time_sec="1186.6">
+  <search_result>
+   <search_hit hit_rank="1" peptide="TGPMKTSCNR" peptide_prev_aa="R" peptide_next_aa="S" protein="DECOY_sp|P12630|BAR1_YEAST" num_tot_proteins="1" num_matched_ions="2" tot_num_ions="54" calc_neutral_pep_mass="1826.786303" massdiff="0.023946" num_tol_term="2" num_missed_cleavages="1" num_matched_peptides="4262">
+    <modification_info modified_peptide="n[272]TGPM[147]KT[181]S[167]CNR" mod_nterm_mass="272.181322">
+     <mod_aminoacid_mass position="4" mass="147.035385" variable="15.994900" source="param"/>
+     <mod_aminoacid_mass position="5" mass="357.257895" static="229.162932"/>
+     <mod_aminoacid_mass position="6" mass="181.014010" variable="79.966331" source="param"/>
+     <mod_aminoacid_mass position="7" mass="166.998359" variable="79.966331" source="param"/>
+     <mod_aminoacid_mass position="8" mass="160.030649" static="57.021464"/>
+    </modification_info>
+    <search_score name="xcorr" value="0.383"/>
+    <search_score name="deltacn" value="0.037"/>
+    <search_score name="deltacnstar" value="0.000"/>
+    <search_score name="spscore" value="3.7"/>
+    <search_score name="sprank" value="2"/>
+    <search_score name="expect" value="5.59E+00"/>
+   </search_hit>
+  </search_result>
+ </spectrum_query>
+ <spectrum_query spectrum="UWPROFL0263.02945.02945.3" start_scan="2945" end_scan="2945" precursor_neutral_mass="1662.731833" assumed_charge="3" index="46" retention_time_sec="1189.8">
+  <search_result>
+   <search_hit hit_rank="1" peptide="GSEMSLITK" peptide_prev_aa="K" peptide_next_aa="V" protein="DECOY_sp|P53840|TOF1_YEAST" num_tot_proteins="1" num_matched_ions="1" tot_num_ions="32" calc_neutral_pep_mass="1662.714790" massdiff="0.017043" num_tol_term="2" num_missed_cleavages="0" num_matched_peptides="2574">
+    <modification_info modified_peptide="GS[167]EMS[167]LIT[181]K" mod_nterm_mass="230.170757">
+     <mod_aminoacid_mass position="2" mass="166.998359" variable="79.966331" source="param"/>
+     <mod_aminoacid_mass position="5" mass="166.998359" variable="79.966331" source="param"/>
+     <mod_aminoacid_mass position="8" mass="181.014010" variable="79.966331" source="param"/>
+     <mod_aminoacid_mass position="9" mass="357.257895" static="229.162932"/>
+    </modification_info>
+    <search_score name="xcorr" value="0.365"/>
+    <search_score name="deltacn" value="0.158"/>
+    <search_score name="deltacnstar" value="0.000"/>
+    <search_score name="spscore" value="3.1"/>
+    <search_score name="sprank" value="1"/>
+    <search_score name="expect" value="1.63E+00"/>
+   </search_hit>
+  </search_result>
+ </spectrum_query>
+ <spectrum_query spectrum="UWPROFL0263.02951.02951.4" start_scan="2951" end_scan="2951" precursor_neutral_mass="2088.994576" assumed_charge="4" index="47" retention_time_sec="1191.7">
+  <search_result>
+   <search_hit hit_rank="1" peptide="MLISIELWQTMREN" peptide_prev_aa="K" peptide_next_aa="-" protein="DECOY_sp|P87012|YC01A_YEAST" num_tot_proteins="1" num_matched_ions="2" tot_num_ions="78" calc_neutral_pep_mass="2087.998775" massdiff="0.995800" num_tol_term="2" num_missed_cleavages="1" num_matched_peptides="8094">
+    <modification_info modified_peptide="M[147]LISIELWQT[181]MREN" mod_nterm_mass="230.170757">
+     <mod_aminoacid_mass position="1" mass="147.035385" variable="15.994900" source="param"/>
+     <mod_aminoacid_mass position="10" mass="181.014010" variable="79.966331" source="param"/>
+    </modification_info>
+    <search_score name="xcorr" value="0.422"/>
+    <search_score name="deltacn" value="1.000"/>
+    <search_score name="deltacnstar" value="0.000"/>
+    <search_score name="spscore" value="3.1"/>
+    <search_score name="sprank" value="3"/>
+    <search_score name="expect" value="5.45E+00"/>
+   </search_hit>
+  </search_result>
+ </spectrum_query>
+ <spectrum_query spectrum="UWPROFL0263.02957.02957.3" start_scan="2957" end_scan="2957" precursor_neutral_mass="1895.841391" assumed_charge="3" index="48" retention_time_sec="1193.6">
+  <search_result>
+   <search_hit hit_rank="1" peptide="STLRQFWSERR" peptide_prev_aa="K" peptide_next_aa="S" protein="DECOY_sp|P17121|SAC7_YEAST" num_tot_proteins="1" num_matched_ions="2" tot_num_ions="40" calc_neutral_pep_mass="1895.864754" massdiff="-0.023363" num_tol_term="2" num_missed_cleavages="2" num_matched_peptides="4238">
+    <modification_info modified_peptide="n[272]ST[181]LRQFWS[167]ERR" mod_nterm_mass="272.181322">
+     <mod_aminoacid_mass position="2" mass="181.014010" variable="79.966331" source="param"/>
+     <mod_aminoacid_mass position="8" mass="166.998359" variable="79.966331" source="param"/>
+    </modification_info>
+    <search_score name="xcorr" value="0.343"/>
+    <search_score name="deltacn" value="0.010"/>
+    <search_score name="deltacnstar" value="0.000"/>
+    <search_score name="spscore" value="4.8"/>
+    <search_score name="sprank" value="1"/>
+    <search_score name="expect" value="9.09E+01"/>
+   </search_hit>
+  </search_result>
+ </spectrum_query>
+ <spectrum_query spectrum="UWPROFL0263.02958.02958.4" start_scan="2958" end_scan="2958" precursor_neutral_mass="1883.831002" assumed_charge="4" index="49" retention_time_sec="1193.8">
+  <search_result>
+   <search_hit hit_rank="1" peptide="SDNQNHSIIFYR" peptide_prev_aa="K" peptide_next_aa="G" protein="sp|Q04952|FKS3_YEAST" num_tot_proteins="1" num_matched_ions="2" tot_num_ions="66" calc_neutral_pep_mass="1881.801485" massdiff="2.029517" num_tol_term="2" num_missed_cleavages="0" num_matched_peptides="4362">
+    <modification_info modified_peptide="SDNQNHS[167]IIFY[243]R" mod_nterm_mass="230.170757">
+     <mod_aminoacid_mass position="7" mass="166.998359" variable="79.966331" source="param"/>
+     <mod_aminoacid_mass position="11" mass="243.029660" variable="79.966331" source="param"/>
+    </modification_info>
+    <search_score name="xcorr" value="0.475"/>
+    <search_score name="deltacn" value="0.252"/>
+    <search_score name="deltacnstar" value="0.000"/>
+    <search_score name="spscore" value="5.4"/>
+    <search_score name="sprank" value="1"/>
+    <search_score name="expect" value="6.99E-01"/>
+   </search_hit>
+  </search_result>
+ </spectrum_query>
+ <spectrum_query spectrum="UWPROFL0263.02961.02961.3" start_scan="2961" end_scan="2961" precursor_neutral_mass="1982.875998" assumed_charge="3" index="50" retention_time_sec="1194.3">
+  <search_result>
+   <search_hit hit_rank="1" peptide="SCSTMSPSFGTHK" peptide_prev_aa="R" peptide_next_aa="E" protein="DECOY_sp|Q8TGM6|TAR1_YEAST" num_tot_proteins="1" num_matched_ions="1" tot_num_ions="48" calc_neutral_pep_mass="1979.888780" massdiff="2.987218" num_tol_term="2" num_missed_cleavages="0" num_matched_peptides="5232">
+    <modification_info modified_peptide="SCSTM[147]S[167]PSFGTHK" mod_nterm_mass="230.170757">
+     <mod_aminoacid_mass position="2" mass="160.030649" static="57.021464"/>
+     <mod_aminoacid_mass position="5" mass="147.035385" variable="15.994900" source="param"/>
+     <mod_aminoacid_mass position="6" mass="166.998359" variable="79.966331" source="param"/>
+     <mod_aminoacid_mass position="13" mass="357.257895" static="229.162932"/>
+    </modification_info>
+    <search_score name="xcorr" value="0.245"/>
+    <search_score name="deltacn" value="1.000"/>
+    <search_score name="deltacnstar" value="0.000"/>
+    <search_score name="spscore" value="1.2"/>
+    <search_score name="sprank" value="4"/>
+    <search_score name="expect" value="1.10E+01"/>
+   </search_hit>
+  </search_result>
+ </spectrum_query>
+ <spectrum_query spectrum="UWPROFL0263.02964.02964.3" start_scan="2964" end_scan="2964" precursor_neutral_mass="1611.718649" assumed_charge="3" index="51" retention_time_sec="1194.9">
+  <search_result>
+   <search_hit hit_rank="1" peptide="GTVGNNASMK" peptide_prev_aa="-" peptide_next_aa="L" protein="DECOY_sp|P53725|MPP6_YEAST" num_tot_proteins="1" num_matched_ions="2" tot_num_ions="36" calc_neutral_pep_mass="1611.713455" massdiff="0.005194" num_tol_term="2" num_missed_cleavages="0" num_matched_peptides="3602">
+    <modification_info modified_peptide="GT[181]VGNNAS[167]M[147]K" mod_nterm_mass="230.170757">
+     <mod_aminoacid_mass position="2" mass="181.014010" variable="79.966331" source="param"/>
+     <mod_aminoacid_mass position="8" mass="166.998359" variable="79.966331" source="param"/>
+     <mod_aminoacid_mass position="9" mass="147.035385" variable="15.994900" source="param"/>
+     <mod_aminoacid_mass position="10" mass="357.257895" static="229.162932"/>
+    </modification_info>
+    <search_score name="xcorr" value="0.426"/>
+    <search_score name="deltacn" value="0.423"/>
+    <search_score name="deltacnstar" value="0.000"/>
+    <search_score name="spscore" value="5.4"/>
+    <search_score name="sprank" value="1"/>
+    <search_score name="expect" value="1.83E-01"/>
+   </search_hit>
+  </search_result>
+ </spectrum_query>
+ <spectrum_query spectrum="UWPROFL0263.02973.02973.3" start_scan="2973" end_scan="2973" precursor_neutral_mass="2524.111960" assumed_charge="3" index="52" retention_time_sec="1198.0">
+  <search_result>
+   <search_hit hit_rank="1" peptide="DLDDLNFDTVTSNINK" peptide_prev_aa="K" peptide_next_aa="T" protein="sp|Q08236|AVO1_YEAST" num_tot_proteins="1" num_matched_ions="1" tot_num_ions="60" calc_neutral_pep_mass="2521.083345" massdiff="3.028615" num_tol_term="2" num_missed_cleavages="0" num_matched_peptides="12060">
+    <modification_info modified_peptide="DLDDLNFDT[181]VT[181]S[167]NINK" mod_nterm_mass="230.170757">
+     <mod_aminoacid_mass position="9" mass="181.014010" variable="79.966331" source="param"/>
+     <mod_aminoacid_mass position="11" mass="181.014010" variable="79.966331" source="param"/>
+     <mod_aminoacid_mass position="12" mass="166.998359" variable="79.966331" source="param"/>
+     <mod_aminoacid_mass position="16" mass="357.257895" static="229.162932"/>
+    </modification_info>
+    <search_score name="xcorr" value="0.243"/>
+    <search_score name="deltacn" value="0.000"/>
+    <search_score name="deltacnstar" value="0.000"/>
+    <search_score name="spscore" value="1.0"/>
+    <search_score name="sprank" value="1"/>
+    <search_score name="expect" value="2.50E+01"/>
+   </search_hit>
+  </search_result>
+ </spectrum_query>
+ <spectrum_query spectrum="UWPROFL0263.02988.02988.3" start_scan="2988" end_scan="2988" precursor_neutral_mass="2034.901388" assumed_charge="3" index="53" retention_time_sec="1203.5">
+  <search_result>
+   <search_hit hit_rank="1" peptide="NAVGSSFATMSATEHR" peptide_prev_aa="R" peptide_next_aa="G" protein="DECOY_sp|P32288|GLNA_YEAST" num_tot_proteins="1" num_matched_ions="1" tot_num_ions="60" calc_neutral_pep_mass="2031.892396" massdiff="3.008992" num_tol_term="2" num_missed_cleavages="0" num_matched_peptides="5376">
+    <modification_info modified_peptide="n[272]NAVGSSFAT[181]M[147]SATEHR" mod_nterm_mass="272.181322">
+     <mod_aminoacid_mass position="9" mass="181.014010" variable="79.966331" source="param"/>
+     <mod_aminoacid_mass position="10" mass="147.035385" variable="15.994900" source="param"/>
+    </modification_info>
+    <search_score name="xcorr" value="0.459"/>
+    <search_score name="deltacn" value="1.000"/>
+    <search_score name="deltacnstar" value="0.000"/>
+    <search_score name="spscore" value="1.5"/>
+    <search_score name="sprank" value="5"/>
+    <search_score name="expect" value="9.96E-02"/>
+   </search_hit>
+  </search_result>
+ </spectrum_query>
+ <spectrum_query spectrum="UWPROFL0263.02994.02994.3" start_scan="2994" end_scan="2994" precursor_neutral_mass="2012.886618" assumed_charge="3" index="54" retention_time_sec="1205.4">
+  <search_result>
+   <search_hit hit_rank="1" peptide="SSVPHSSLNISTASR" peptide_prev_aa="R" peptide_next_aa="S" protein="DECOY_sp|P47072|YJB6_YEAST" num_tot_proteins="1" num_matched_ions="1" tot_num_ions="56" calc_neutral_pep_mass="2010.841709" massdiff="2.044909" num_tol_term="2" num_missed_cleavages="0" num_matched_peptides="5524">
+    <modification_info modified_peptide="SSVPHSSLNIS[167]T[181]AS[167]R" mod_nterm_mass="230.170757">
+     <mod_aminoacid_mass position="11" mass="166.998359" variable="79.966331" source="param"/>
+     <mod_aminoacid_mass position="12" mass="181.014010" variable="79.966331" source="param"/>
+     <mod_aminoacid_mass position="14" mass="166.998359" variable="79.966331" source="param"/>
+    </modification_info>
+    <search_score name="xcorr" value="0.245"/>
+    <search_score name="deltacn" value="0.024"/>
+    <search_score name="deltacnstar" value="0.000"/>
+    <search_score name="spscore" value="1.1"/>
+    <search_score name="sprank" value="2"/>
+    <search_score name="expect" value="4.27E-01"/>
+   </search_hit>
+  </search_result>
+ </spectrum_query>
+ <spectrum_query spectrum="UWPROFL0263.02998.02998.3" start_scan="2998" end_scan="2998" precursor_neutral_mass="2423.101462" assumed_charge="3" index="55" retention_time_sec="1206.5">
+  <search_result>
+   <search_hit hit_rank="1" peptide="MYLIYYDTADSLLK" peptide_prev_aa="K" peptide_next_aa="V" protein="sp|P40969|CBF3B_YEAST" num_tot_proteins="1" num_matched_ions="1" tot_num_ions="52" calc_neutral_pep_mass="2422.062718" massdiff="1.038744" num_tol_term="2" num_missed_cleavages="0" num_matched_peptides="11060">
+    <modification_info modified_peptide="M[147]Y[243]LIYY[243]DT[181]ADSLLK" mod_nterm_mass="230.170757">
+     <mod_aminoacid_mass position="1" mass="147.035385" variable="15.994900" source="param"/>
+     <mod_aminoacid_mass position="2" mass="243.029660" variable="79.966331" source="param"/>
+     <mod_aminoacid_mass position="6" mass="243.029660" variable="79.966331" source="param"/>
+     <mod_aminoacid_mass position="8" mass="181.014010" variable="79.966331" source="param"/>
+     <mod_aminoacid_mass position="14" mass="357.257895" static="229.162932"/>
+    </modification_info>
+    <search_score name="xcorr" value="0.300"/>
+    <search_score name="deltacn" value="1.000"/>
+    <search_score name="deltacnstar" value="0.000"/>
+    <search_score name="spscore" value="0.7"/>
+    <search_score name="sprank" value="3"/>
+    <search_score name="expect" value="4.34E+00"/>
+   </search_hit>
+  </search_result>
+ </spectrum_query>
+ <spectrum_query spectrum="UWPROFL0263.02999.02999.3" start_scan="2999" end_scan="2999" precursor_neutral_mass="2510.133505" assumed_charge="3" index="56" retention_time_sec="1206.8">
+  <search_result>
+   <search_hit hit_rank="1" peptide="SLAAEESVDPLCWKSR" peptide_prev_aa="K" peptide_next_aa="L" protein="DECOY_sp|P05066|PHR_YEAST" num_tot_proteins="1" num_matched_ions="2" tot_num_ions="60" calc_neutral_pep_mass="2507.157439" massdiff="2.976066" num_tol_term="2" num_missed_cleavages="1" num_matched_peptides="12908">
+    <modification_info modified_peptide="n[272]S[167]LAAEESVDPLCWKS[167]R" mod_nterm_mass="272.181322">
+     <mod_aminoacid_mass position="1" mass="166.998359" variable="79.966331" source="param"/>
+     <mod_aminoacid_mass position="12" mass="160.030649" static="57.021464"/>
+     <mod_aminoacid_mass position="14" mass="357.257895" static="229.162932"/>
+     <mod_aminoacid_mass position="15" mass="166.998359" variable="79.966331" source="param"/>
+    </modification_info>
+    <search_score name="xcorr" value="0.388"/>
+    <search_score name="deltacn" value="0.053"/>
+    <search_score name="deltacnstar" value="0.000"/>
+    <search_score name="spscore" value="5.4"/>
+    <search_score name="sprank" value="1"/>
+    <search_score name="expect" value="3.28E+00"/>
+   </search_hit>
+  </search_result>
+ </spectrum_query>
+ <spectrum_query spectrum="UWPROFL0263.03007.03007.4" start_scan="3007" end_scan="3007" precursor_neutral_mass="1896.862252" assumed_charge="4" index="57" retention_time_sec="1210.2">
+  <search_result>
+   <search_hit hit_rank="1" peptide="NFSDHDFIFYQR" peptide_prev_aa="R" peptide_next_aa="D" protein="sp|Q07878|VPS13_YEAST" num_tot_proteins="1" num_matched_ions="1" tot_num_ions="66" calc_neutral_pep_mass="1896.839905" massdiff="0.022347" num_tol_term="2" num_missed_cleavages="0" num_matched_peptides="4476">
+    <modification_info modified_peptide="NFSDHDFIFY[243]QR" mod_nterm_mass="230.170757">
+     <mod_aminoacid_mass position="10" mass="243.029660" variable="79.966331" source="param"/>
+    </modification_info>
+    <search_score name="xcorr" value="0.364"/>
+    <search_score name="deltacn" value="0.094"/>
+    <search_score name="deltacnstar" value="0.000"/>
+    <search_score name="spscore" value="1.4"/>
+    <search_score name="sprank" value="4"/>
+    <search_score name="expect" value="2.51E+00"/>
+   </search_hit>
+  </search_result>
+ </spectrum_query>
+ <spectrum_query spectrum="UWPROFL0263.03025.03025.3" start_scan="3025" end_scan="3025" precursor_neutral_mass="1802.811911" assumed_charge="3" index="59" retention_time_sec="1216.5">
+  <search_result>
+   <search_hit hit_rank="1" peptide="GAIYVFASGNGGTR" peptide_prev_aa="K" peptide_next_aa="G" protein="sp|P13134|KEX2_YEAST" num_tot_proteins="1" num_matched_ions="1" tot_num_ions="52" calc_neutral_pep_mass="1799.784772" massdiff="3.027139" num_tol_term="2" num_missed_cleavages="0" num_matched_peptides="3968">
+    <modification_info modified_peptide="n[272]GAIY[243]VFAS[167]GNGGTR" mod_nterm_mass="272.181322">
+     <mod_aminoacid_mass position="4" mass="243.029660" variable="79.966331" source="param"/>
+     <mod_aminoacid_mass position="8" mass="166.998359" variable="79.966331" source="param"/>
+    </modification_info>
+    <search_score name="xcorr" value="0.363"/>
+    <search_score name="deltacn" value="0.316"/>
+    <search_score name="deltacnstar" value="0.000"/>
+    <search_score name="spscore" value="1.5"/>
+    <search_score name="sprank" value="4"/>
+    <search_score name="expect" value="1.71E+00"/>
+   </search_hit>
+  </search_result>
+ </spectrum_query>
+ <spectrum_query spectrum="UWPROFL0263.03028.03028.3" start_scan="3028" end_scan="3028" precursor_neutral_mass="1715.777304" assumed_charge="3" index="60" retention_time_sec="1217.2">
+  <search_result>
+   <search_hit hit_rank="1" peptide="ECESISDHMYR" peptide_prev_aa="K" peptide_next_aa="L" protein="sp|P38331|YB92_YEAST" num_tot_proteins="1" num_matched_ions="1" tot_num_ions="40" calc_neutral_pep_mass="1712.733697" massdiff="3.043607" num_tol_term="2" num_missed_cleavages="0" num_matched_peptides="3428">
+    <modification_info modified_peptide="n[272]ECESISDHM[147]YR" mod_nterm_mass="272.181322">
+     <mod_aminoacid_mass position="2" mass="160.030649" static="57.021464"/>
+     <mod_aminoacid_mass position="9" mass="147.035385" variable="15.994900" source="param"/>
+    </modification_info>
+    <search_score name="xcorr" value="0.257"/>
+    <search_score name="deltacn" value="0.034"/>
+    <search_score name="deltacnstar" value="0.000"/>
+    <search_score name="spscore" value="1.5"/>
+    <search_score name="sprank" value="1"/>
+    <search_score name="expect" value="4.44E+00"/>
+   </search_hit>
+  </search_result>
+ </spectrum_query>
+ <spectrum_query spectrum="UWPROFL0263.03037.03037.2" start_scan="3037" end_scan="3037" precursor_neutral_mass="877.182163" assumed_charge="2" index="61" retention_time_sec="1220.4">
+  <search_result>
+  </search_result>
+ </spectrum_query>
+ <spectrum_query spectrum="UWPROFL0263.03043.03043.4" start_scan="3043" end_scan="3043" precursor_neutral_mass="2115.952095" assumed_charge="4" index="62" retention_time_sec="1222.4">
+  <search_result>
+   <search_hit hit_rank="1" peptide="SSLNLNTTSHPHEASGR" peptide_prev_aa="R" peptide_next_aa="G" protein="sp|P34761|WHI3_YEAST" num_tot_proteins="1" num_matched_ions="3" tot_num_ions="96" calc_neutral_pep_mass="2115.990151" massdiff="-0.038055" num_tol_term="2" num_missed_cleavages="0" num_matched_peptides="6948">
+    <modification_info modified_peptide="SSLNLNTTS[167]HPHEASGR" mod_nterm_mass="230.170757">
+     <mod_aminoacid_mass position="9" mass="166.998359" variable="79.966331" source="param"/>
+    </modification_info>
+    <search_score name="xcorr" value="0.575"/>
+    <search_score name="deltacn" value="1.000"/>
+    <search_score name="deltacnstar" value="0.000"/>
+    <search_score name="spscore" value="7.6"/>
+    <search_score name="sprank" value="1"/>
+    <search_score name="expect" value="6.10E-01"/>
+   </search_hit>
+  </search_result>
+ </spectrum_query>
+ <spectrum_query spectrum="UWPROFL0263.03051.03051.4" start_scan="3051" end_scan="3051" precursor_neutral_mass="2718.220406" assumed_charge="4" index="63" retention_time_sec="1225.2">
+  <search_result>
+   <search_hit hit_rank="1" peptide="NSRNARTTITINNTNSGTVGR" peptide_prev_aa="K" peptide_next_aa="R" protein="sp|P35209|SPT21_YEAST" num_tot_proteins="1" num_matched_ions="2" tot_num_ions="120" calc_neutral_pep_mass="2715.209493" massdiff="3.010913" num_tol_term="2" num_missed_cleavages="2" num_matched_peptides="16204">
+    <modification_info modified_peptide="NS[167]RNARTTITINNTNS[167]GT[181]VGR" mod_nterm_mass="230.170757">
+     <mod_aminoacid_mass position="2" mass="166.998359" variable="79.966331" source="param"/>
+     <mod_aminoacid_mass position="16" mass="166.998359" variable="79.966331" source="param"/>
+     <mod_aminoacid_mass position="18" mass="181.014010" variable="79.966331" source="param"/>
+    </modification_info>
+    <search_score name="xcorr" value="0.406"/>
+    <search_score name="deltacn" value="0.135"/>
+    <search_score name="deltacnstar" value="0.000"/>
+    <search_score name="spscore" value="2.1"/>
+    <search_score name="sprank" value="2"/>
+    <search_score name="expect" value="2.11E+00"/>
+   </search_hit>
+  </search_result>
+ </spectrum_query>
+ <spectrum_query spectrum="UWPROFL0263.03100.03100.2" start_scan="3100" end_scan="3100" precursor_neutral_mass="957.148838" assumed_charge="2" index="69" retention_time_sec="1241.8">
+  <search_result>
+  </search_result>
+ </spectrum_query>
+ <spectrum_query spectrum="UWPROFL0263.03112.03112.2" start_scan="3112" end_scan="3112" precursor_neutral_mass="1178.337864" assumed_charge="2" index="71" retention_time_sec="1245.7">
+  <search_result>
+  </search_result>
+ </spectrum_query>
+ <spectrum_query spectrum="UWPROFL0263.03113.03113.2" start_scan="3113" end_scan="3113" precursor_neutral_mass="1173.382420" assumed_charge="2" index="72" retention_time_sec="1245.9">
+  <search_result>
+  </search_result>
+ </spectrum_query>
+ <spectrum_query spectrum="UWPROFL0263.03117.03117.2" start_scan="3117" end_scan="3117" precursor_neutral_mass="981.160679" assumed_charge="2" index="73" retention_time_sec="1246.6">
+  <search_result>
+  </search_result>
+ </spectrum_query>
+ <spectrum_query spectrum="UWPROFL0263.03121.03121.2" start_scan="3121" end_scan="3121" precursor_neutral_mass="1292.270603" assumed_charge="2" index="74" retention_time_sec="1247.7">
+  <search_result>
+  </search_result>
+ </spectrum_query>
+ <spectrum_query spectrum="UWPROFL0263.03122.03122.2" start_scan="3122" end_scan="3122" precursor_neutral_mass="1298.286717" assumed_charge="2" index="75" retention_time_sec="1248.0">
+  <search_result>
+  </search_result>
+ </spectrum_query>
+ <spectrum_query spectrum="UWPROFL0263.03131.03131.3" start_scan="3131" end_scan="3131" precursor_neutral_mass="1476.675528" assumed_charge="3" index="76" retention_time_sec="1250.1">
+  <search_result>
+   <search_hit hit_rank="1" peptide="TSGYVYK" peptide_prev_aa="R" peptide_next_aa="N" protein="sp|P36142|TM184_YEAST" num_tot_proteins="1" num_matched_ions="1" tot_num_ions="24" calc_neutral_pep_mass="1476.670861" massdiff="0.004667" num_tol_term="2" num_missed_cleavages="0" num_matched_peptides="2550">
+    <modification_info modified_peptide="n[272]TSGY[243]VY[243]K" mod_nterm_mass="272.181322">
+     <mod_aminoacid_mass position="4" mass="243.029660" variable="79.966331" source="param"/>
+     <mod_aminoacid_mass position="6" mass="243.029660" variable="79.966331" source="param"/>
+     <mod_aminoacid_mass position="7" mass="357.257895" static="229.162932"/>
+    </modification_info>
+    <search_score name="xcorr" value="0.426"/>
+    <search_score name="deltacn" value="0.113"/>
+    <search_score name="deltacnstar" value="0.000"/>
+    <search_score name="spscore" value="1.7"/>
+    <search_score name="sprank" value="2"/>
+    <search_score name="expect" value="2.17E+00"/>
+   </search_hit>
+  </search_result>
+ </spectrum_query>
+ <spectrum_query spectrum="UWPROFL0263.03132.03132.3" start_scan="3132" end_scan="3132" precursor_neutral_mass="1413.606955" assumed_charge="3" index="77" retention_time_sec="1250.4">
+  <search_result>
+   <search_hit hit_rank="1" peptide="MTSTRTLR" peptide_prev_aa="-" peptide_next_aa="Y" protein="sp|Q04991|FMP42_YEAST" num_tot_proteins="1" num_matched_ions="1" tot_num_ions="28" calc_neutral_pep_mass="1411.613458" massdiff="1.993496" num_tol_term="2" num_missed_cleavages="1" num_matched_peptides="1256">
+    <modification_info modified_peptide="n[272]M[147]TS[167]TRT[181]LR" mod_nterm_mass="272.181322">
+     <mod_aminoacid_mass position="1" mass="147.035385" variable="15.994900" source="param"/>
+     <mod_aminoacid_mass position="3" mass="166.998359" variable="79.966331" source="param"/>
+     <mod_aminoacid_mass position="6" mass="181.014010" variable="79.966331" source="param"/>
+    </modification_info>
+    <search_score name="xcorr" value="0.248"/>
+    <search_score name="deltacn" value="1.000"/>
+    <search_score name="deltacnstar" value="0.000"/>
+    <search_score name="spscore" value="1.8"/>
+    <search_score name="sprank" value="1"/>
+    <search_score name="expect" value="4.62E+01"/>
+   </search_hit>
+  </search_result>
+ </spectrum_query>
+ </msms_run_summary>
+</msms_pipeline_analysis>

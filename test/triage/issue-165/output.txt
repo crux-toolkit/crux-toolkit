@@ -1,0 +1,16 @@
+# issue: #165
+# date: 2026-12-11T08:31:32Z
+# platform: Linux x86_64
+# Crux version 5.0.0-b8166f05d-2026-11-22
+
+peptide.h:135:  vector<unsigned int> peaks_0;   // Single charged b-y ions, in case of exact p-value, this contains only the b-ions
+peptide.h:136:  vector<unsigned int> peaks_1;   // Double charged b-y ions
+peptide.h:137:  vector<unsigned int> peaks_1b;   // Single charged b ions
+peptide.h:138:  vector<unsigned int> peaks_1y;   // Single charged y ions
+peptide.h:139:  vector<unsigned int> peaks_2b;   // Double charged b ions
+peptide.h:140:  vector<unsigned int> peaks_2y;   // Double charged y ions 
+MassConstants used for fragment ions in peptide.cc:  6 MassConstants::B; 6 MassConstants::Y;
+tide-search ion-type options: 0
+comet ion-type options: --use_A_ions --use_B_ions --use_C_ions --use_X_ions --use_Y_ions --use_Z_ions 
+
+# repro.sh exit=0

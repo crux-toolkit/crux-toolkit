@@ -1,0 +1,11 @@
+# issue: #318
+# date: 2026-12-11T09:12:51Z
+# platform: MINGW64_NT-10.0-20348 x86_64
+# Crux version 5.0.0-b8166f0-2026-11-22
+
+source: 327:          if (StringUtils::TryFromString(protein_id.substr(idx_left, idx_right - idx_left), &pep_idx)) {
+tide-search exit=0; protein id example: YGL009C(98)
+psm-convert sqt exit=0 
+  M lines: 26, L lines: 26, first L: L YGL009C
+
+# repro.sh exit=0

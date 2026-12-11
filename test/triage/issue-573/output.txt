@@ -1,0 +1,15 @@
+# issue: #573
+# date: 2026-10-31T04:59:26Z
+# platform: Linux x86_64
+# Crux version 5.0.0-0f57aa531-2026-09-29
+
+target distinct matches:       5 523
+target distinct matches:       1 distinct matches/spectrum
+decoy distinct matches:       5 512
+decoy distinct matches:       1 distinct matches/spectrum
+percolator exit=1
+pin file: make-pin.pin
+      5 Label=-1 lnNumDSP=6.23832464
+      5 Label=1 lnNumDSP=6.25958157
+
+# repro.sh exit=0

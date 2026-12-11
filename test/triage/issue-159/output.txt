@@ -1,0 +1,11 @@
+# issue: #159
+# date: 2026-12-10T19:50:20Z
+# platform: Linux x86_64
+# Crux version 5.0.0-b8166f05d-2026-11-22
+
+source: 101:  protein = new PostProcessProtein();
+source: 147:  protein = new PostProcessProtein();
+psm-convert exit=0
+psm-convert.txt: 88 PSMs, 88 with a sequence from the mzid (87 distinct mzid sequences)
+
+# repro.sh exit=0

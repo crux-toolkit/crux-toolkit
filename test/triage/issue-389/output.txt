@@ -1,0 +1,9 @@
+# issue: #389
+# date: 2026-12-11T08:30:19Z
+# platform: Linux x86_64
+# Crux version 5.0.0-b8166f05d-2026-11-22
+
+PEPTIDE: exit=0 
+PEPT[79.966]IDE: exit=1 FATAL: The peptide sequence 'PEPT[79.966]IDE' is not valid
+
+# repro.sh exit=0

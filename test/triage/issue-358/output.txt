@@ -1,0 +1,16 @@
+# issue: #358
+# date: 2026-12-10T19:47:55Z
+# platform: Linux x86_64
+# Crux version 5.0.0-b8166f05d-2026-11-22
+
+tide-index exit=0
+--- cascade-search (default): exit=0
+  log: INFO: Accepted 458 PSMs at q < 0.01.
+  log: INFO: Accepted 115 PSMs at q < 1.
+  cascade-search.target.txt: file|scan|charge|retention time / row 1: 20100614_Velos1_TaGe_SA_K562_3.mzML|11207|3|79.1219
+  distinct values of column 1: 20100614_Velos1_TaGe_SA_K562_3.mzML 
+--- cascade-search --file-column F: exit=1
+  log: FATAL: Options found that don't match cascade-search application:
+  log: 	-> file-column used in 
+
+# repro.sh exit=0

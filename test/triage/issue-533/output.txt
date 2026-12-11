@@ -1,0 +1,10 @@
+# issue: #533
+# date: 2026-12-11T07:17:55Z
+# platform: Linux x86_64
+# Crux version 5.0.0-b8166f05d-2026-11-22
+
+comet-index exit=0; --output-dir has: comet-index.log.txt comet-index.params.txt ; next to the FASTA: yeast.fasta.idx 
+comet on yeast.fasta: exit=0 ; comet.txt rows: 830, spectra: 150
+comet on yeast.fasta.idx: exit=0 ; comet.txt rows: 761, spectra: 148
+
+# repro.sh exit=0

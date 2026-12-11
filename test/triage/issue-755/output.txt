@@ -1,0 +1,12 @@
+# issue: #755
+# date: 2026-10-31T04:59:25Z
+# platform: Linux x86_64
+# Crux version 5.0.0-0f57aa531-2026-09-29
+
+clone: #define CRUX_VERSION "5.0.0-f191ee5-2026-10-31"
+worktree: #define CRUX_VERSION "5.0.0"
+tarball: #define CRUX_VERSION "5.0.0"
+CRUX_VERSION=5.0.0-0f57aa5-2026-09-29: date="2026-09-29"
+CRUX_VERSION=5.0.0: exception: basic_string::substr: __pos (which is 18446744073709551611) > this->size() (which is 5)
+
+# repro.sh exit=0

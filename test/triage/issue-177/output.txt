@@ -1,0 +1,19 @@
+# issue: #177
+# date: 2026-12-10T19:49:51Z
+# platform: Linux x86_64
+# Crux version 5.0.0-b8166f05d-2026-11-22
+
+bullseye exit=0
+files written: bullseye.log.txt bullseye.no-pid.ms2 bullseye.params.txt bullseye.pid.ms2 hardklor.mono.txt 
+stderr lines: 54; not in bullseye.log.txt: 3
+  missing: Writing results to output directory 'be'.
+  missing: 01234567891011121314151617181920212223
+  missing: 06812202333353746545869727584869598100
+  documented output: bullseye.pid.<format>
+  documented output: bullseye.no-pid.<format>
+  documented output: hardklor.mono.txt
+  documented output: bullseye.params.txt
+  documented output: bullseye.log.txt
+  documented format: Unless otherwise specified (with the 
+
+# repro.sh exit=0
