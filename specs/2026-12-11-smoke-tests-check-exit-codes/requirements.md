@@ -7,7 +7,7 @@
 - Phase 1a is the next unbuilt phase. `test/smoke-tests/features/support/CruxTester.rb` still ends `exec` with `return 0` and a `#TODO return thread.value.exitstatus`, so every "the return value should be 0" step passes whatever crux does.
 - The triage repro `test/triage/issue-754/` shows it: crux exits 1, and `CruxTester#exec` returns 0.
 
-**Branch:** `smoke-tests-check-exit-codes`, cut from upstream `develop` @ `b8166f05d`. It is not stacked on `triage-open-issues`: this phase needs nothing from #769, and fork PRs can't join a stack.
+**Branch:** `smoke-tests-check-exit-codes`, cut from upstream `develop` @ `b8166f05d`. On 2026-12-11, at the user's request, it was stacked on `triage-open-issues` (the Phase 1 PR, which targets `master`): `triage-open-issues` was merged in, and this phase's PR targets that branch. The phase needs nothing from triage; the stack only orders the review.
 
 ## What the real exit codes show today
 

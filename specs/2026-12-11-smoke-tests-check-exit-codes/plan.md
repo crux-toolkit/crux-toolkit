@@ -33,7 +33,7 @@
 
 ## 7. PR
 
-- Open a PR from `smoke-tests-check-exit-codes` into upstream `develop` (from the fork, as for #769).
+- Open a PR from upstream `smoke-tests-check-exit-codes` into `triage-open-issues`, stacked on the Phase 1 PR, which targets `master`. Revised 2026-12-11; first opened from the fork into `develop` as #771.
 - The description says:
   - this is Phase 1a (#754);
   - the one scenario found failing, and its new issue;

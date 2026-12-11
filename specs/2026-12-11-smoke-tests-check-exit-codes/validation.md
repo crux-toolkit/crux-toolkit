@@ -1,6 +1,6 @@
 # Smoke tests check exit codes — Validation
 
-How to know Phase 1a is done and `smoke-tests-check-exit-codes` can merge into `develop`.
+How to know Phase 1a is done and `smoke-tests-check-exit-codes` can merge (into `triage-open-issues` while stacked, then `master`).
 
 ## 1. A failing command turns red (roadmap done-when)
 
@@ -25,7 +25,7 @@ How to know Phase 1a is done and `smoke-tests-check-exit-codes` can merge into `
 
 ## 5. Scope
 
-- `git diff develop...smoke-tests-check-exit-codes --stat` touches only `test/smoke-tests/` (`features/support/CruxTester.rb`, `features/step_definitions/SmokeTestStepDefinitions.rb`, `features/kojak.feature`, `features/harness.feature`, `known-failures/kojak.feature`), `doc/user/release-notes.html` and this spec folder.
+- `git diff triage-open-issues...smoke-tests-check-exit-codes --stat` touches only `test/smoke-tests/` (`features/support/CruxTester.rb`, `features/step_definitions/SmokeTestStepDefinitions.rb`, `features/kojak.feature`, `features/harness.feature`, `known-failures/kojak.feature`), `doc/user/release-notes.html` and this spec folder.
 - No golden file changed. Nothing under `src/`, `ext/` or `.github/`.
 
 ## Merge criteria
