@@ -1,0 +1,24 @@
+# issue: #335
+# date: 2026-12-11T07:32:26Z
+# platform: Linux x86_64
+# Crux version 5.0.0-b8166f05d-2026-11-22
+
+input columns: scan|charge|xcorr score|sequence|protein id
+assign-confidence exit=0
+  file                       min.txt
+  scan                       85
+  charge                     3
+  retention time             0.0000
+  spectrum precursor m/z     -1.0000
+  spectrum neutral mass      0.0000
+  peptide mass               1488.8188
+  xcorr score                5.2075658
+  xcorr rank                 -1
+  tdc q-value                0.018867925
+  total matches/spectrum     1
+  sequence                   NFLETVELQVGLK
+  unmodified sequence        NFLETVELQVGLK
+  protein id                 YGL135W(27)
+  flanking aa                -X
+
+# repro.sh exit=0

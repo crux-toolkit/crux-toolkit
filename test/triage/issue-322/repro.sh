@@ -17,7 +17,7 @@ filter=""
 while IFS='' read -r l || [[ -n $l ]]; do filter+="+$l,"; done < "$lint/include_lax_rules.txt"
 while IFS='' read -r l || [[ -n $l ]]; do filter+="+$l,"; done < "$lint/include_rules.txt"
 while IFS='' read -r l || [[ -n $l ]]; do filter+="-$l,"; done < "$lint/exclude_rules.txt"
-echo "$("$CPPLINT" --version | grep -m1 -o 'cpplint [0-9.]*') with the harness filter over src/ (excluding src/app/tide and third-party code is not done):"
+echo "$("$CPPLINT" --version | grep -m1 -o 'cpplint [0-9.]*') with the harness filter over every file in src/ (no exclusions):"
 find "$root/src" -name '*.cpp' -o -name '*.h' -o -name '*.cc' | sort > files.txt
 "$CPPLINT" --quiet "--filter=$filter" $(cat files.txt) > lint.txt 2>&1
 echo "  files: $(wc -l < files.txt), errors: $(grep -c '\[[a-z/_]*\] \[[0-9]\]$' lint.txt)"

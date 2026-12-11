@@ -7,4 +7,15 @@ cruxlint.sh calls: python2 cpplint/cpplint.py
 python2 available: no
 bundled cpplint.py under python3: NameError("name 'xrange' is not defined")
 CI workflows mentioning lint/cpplint: 
-cpplint 2.0.2 with the harness filter over src/ (excluding src/app/tide and third-party code is not done):
+cpplint 2.0.2 with the harness filter over every file in src/ (no exclusions):
+  files: 331, errors: 12214
+     4602 [whitespace/tab]
+     3150 [whitespace/operators]
+     1817 [whitespace/braces]
+     1030 [whitespace/comma]
+      536 [whitespace/newline]
+      406 [whitespace/indent]
+      295 [readability/braces]
+      157 [runtime/printf]
+
+# repro.sh exit=0
