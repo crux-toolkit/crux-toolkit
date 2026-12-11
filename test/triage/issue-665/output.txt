@@ -1,10 +1,9 @@
 # issue: #665
-# date: 2026-12-11T08:34:29Z
+# date: 2026-12-11T09:16:40Z
 # platform: Linux x86_64
 # Crux version 5.0.0-b8166f05d-2026-11-22
 
 diameter option: [--output-dir <string>]
-diameter --pepxml-output T: exit=0 
-  pepXML files written: 0
+diameter --pepxml-output T: exit=1 FATAL: Options found that don't match diameter application: -> pepxml-output used in tide-search, pipeline, cascade-search 
 
 # repro.sh exit=0
