@@ -82,6 +82,11 @@
     </ul>
     <h4>Minor changes</h4>
     <ul>
+      <li>11 December 2026: Fixed a crash in <code>tide-search</code> (and other
+      commands that convert spectra for Tide) when Crux was built outside a git
+      clone, such as from the source package or a git worktree (issue #755).
+      Builds from a git worktree now also report the commit hash and date in
+      their version, like builds from a clone. No changes to search results.</li>
       <li>11 December 2026: The smoke tests now check Crux's exit status
       (previously the test harness always reported 0), including for setup
       steps. One test that fails because of this, <code>kojak</code> with an
