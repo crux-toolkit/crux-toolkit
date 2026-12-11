@@ -1,0 +1,16 @@
+# issue: #5
+# date: 2026-12-11T08:33:30Z
+# platform: Linux x86_64
+# Crux version 5.0.0-b8166f05d-2026-11-22
+
+SpectrumCollection.h:27:  std::deque<Crux::Spectrum*> spectra_;  ///< spectra from the file
+SpectrumCollection.h:31:  int num_charged_spectra_;  ///< sum of all charge states from all spectra
+SpectrumCollection.cpp:126: bool SpectrumCollection::getSpectrum(
+SpectrumCollection.cpp:131:   if (i != spectraByScan_.end()) {
+SpectrumCollection.cpp:133:     return true;
+SpectrumCollection.cpp:135:   for (SpectrumIterator spectrum_iterator = this->begin();
+SpectrumCollection.cpp:138:     if ((*spectrum_iterator)->getFirstScan() == first_scan) {
+SpectrumCollection.cpp:140:       return true;
+SpectrumCollection.cpp:143:   return false;
+
+# repro.sh exit=0

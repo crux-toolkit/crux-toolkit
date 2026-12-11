@@ -1,0 +1,8 @@
+# issue: #311
+# date: 2026-12-11T08:30:21Z
+# platform: Linux x86_64
+# Crux version 5.0.0-b8166f05d-2026-11-22
+
+crux tide-index: 34 options; matching /use-[a-z]-ions|ion-type/: 0
+
+# repro.sh exit=0

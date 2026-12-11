@@ -1,0 +1,14 @@
+# issue: #566
+# date: 2026-12-11T08:27:19Z
+# platform: Linux x86_64
+# Crux version 5.0.0-b8166f05d-2026-11-22
+
+docs from b8166f05d
+binary (src/util/crux-utils.cpp): measurement_id=G-V7XKGGFPYX
+measurement_id=G-V7XKGGFPYX
+tracked files with a GA4 id: 21
+tracked files with the UA id: src/app/CreateDocs.cpp 
+  CreateDocs.cpp:474:  "  _gaq.push(['_setAccount', 'UA-26136956-1']);\n"
+generated command pages using UA (if built): 26
+
+# repro.sh exit=0

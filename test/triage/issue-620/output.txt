@@ -1,0 +1,10 @@
+# issue: #620
+# date: 2026-12-11T09:16:40Z
+# platform: Linux x86_64
+# Crux version 5.0.0-b8166f05d-2026-11-22
+
+DIAmeterApplication.cpp:1106:  Params::Set("num-threads", 1);
+--num-threads in diameter usage: 0
+diameter --num-threads 4: exit=1 FATAL: Options found that don't match diameter application: -> num-threads used in tide-search, spectrum-converter, pipeline, cascade-search, lfq 
+
+# repro.sh exit=0

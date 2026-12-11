@@ -1,0 +1,10 @@
+# issue: #209
+# date: 2026-12-09T23:17:08Z
+# platform: Linux x86_64
+# Crux version 5.0.0-0f57aa531-2026-09-29
+
+tide-index exit=0
+xcorr     tide exit=0 percolator exit=0 | q<=0.01 targets: tide alone (xcorr score) 398, + percolator 448 | pin: XCorr
+pvalue    tide exit=0 percolator exit=0 | q<=0.01 targets: tide alone (combined p-value) 448, + percolator 472 | pin: RefactoredXCorr,NegLog10PValue,NegLog10ResEvPValue,NegLog10CombinePValue
+
+# repro.sh exit=0

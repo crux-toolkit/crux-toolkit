@@ -1,0 +1,13 @@
+# issue: #488
+# date: 2026-12-11T07:21:59Z
+# platform: Linux x86_64
+# Crux version 5.0.0-b8166f05d-2026-11-22
+
+setup exit=0
+spectral-counts --find-peptides F exit=0
+  log: INFO: Elapsed time: 0.0791 s
+  log: INFO: Finished crux spectral-counts.
+  log: INFO: Return Code:0
+  proteins quantified: 339
+
+# repro.sh exit=0

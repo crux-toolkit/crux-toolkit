@@ -1,0 +1,17 @@
+# issue: #432
+# date: 2026-12-11T07:16:38Z
+# platform: Linux x86_64
+# Crux version 5.0.0-b8166f05d-2026-11-22
+
+tide-index exit=0
+num-threads 1 run a: exit=0, cascade-search.target.txt rows=573 
+num-threads 1 run b: exit=0, cascade-search.target.txt rows=573 
+num-threads 1 run c: exit=0, cascade-search.target.txt rows=573 
+num-threads 8 run a: exit=0, cascade-search.target.txt rows=573 
+num-threads 8 run b: exit=0, cascade-search.target.txt rows=573 
+num-threads 8 run c: exit=0, cascade-search.target.txt rows=573 
+num-threads 24 run a: exit=0, cascade-search.target.txt rows=573 
+num-threads 24 run b: exit=0, cascade-search.target.txt rows=573 
+num-threads 24 run c: exit=0, cascade-search.target.txt rows=573 
+
+# repro.sh exit=0
