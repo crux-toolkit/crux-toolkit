@@ -82,6 +82,11 @@
     </ul>
     <h4>Minor changes</h4>
     <ul>
+      <li>11 December 2026: The smoke tests now check Crux's exit status
+      (previously the test harness always reported 0), including for setup
+      steps. One test that fails because of this, <code>kojak</code> with an
+      N-terminal cross-linker (issue #770), is kept in
+      <code>test/smoke-tests/known-failures/</code> and skipped by default. No changes to Crux behavior or outputs.</li>
       <li>11 December 2026: Triaged all 100 open GitHub issues against current
       <code>master</code>. Each issue has a status (confirmed, already fixed or
       cannot reproduce) and a reproduction script under
