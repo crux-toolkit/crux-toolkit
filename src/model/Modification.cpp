@@ -782,8 +782,8 @@ void ModificationDefinitionContainer::Add(ModificationDefinition* def) {
   } else {
     varMods_.insert(def);
   }
-  carp(CARP_DEBUG, "Added new modification [%x]: aa[%s] dM[%f] static[%d] symbol[%c]",
-       def, StringUtils::Join(def->AminoAcids()).c_str(), def->DeltaMass(),
+  carp(CARP_DEBUG, "Registered Crux modification [%p]: aa[%s] dM[%f] static[%d] symbol[%c]",
+       static_cast<void*>(def), StringUtils::Join(def->AminoAcids()).c_str(), def->DeltaMass(),
        def->Static(), !def->Static() ? def->Symbol() : ' ');
 }
 
