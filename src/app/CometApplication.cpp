@@ -8,6 +8,7 @@
 #include "util/Params.h"
 #include "util/StringUtils.h"
 #include "CometApplication.h"
+#include "CometSearch/CometDataInternal.h"
 #include "ParamMedicApplication.h"
 #include "io/DelimitedFileWriter.h"
 #include "io/DelimitedFile.h"
@@ -58,6 +59,12 @@ int CometApplication::main(const vector<string>& input_files) {
 
   /* Recover stderr */
   std::cerr.rdbuf(old);
+
+  if (success) {
+    // An indexed database can supply its own static modifications during the search.
+    carp(CARP_INFO, "Comet applied a static cysteine mass shift of %.15g Da.",
+         g_staticParams.staticModifications.pdStaticMods['C']);
+  }
 
   return success ? 0 : 1;
 }
