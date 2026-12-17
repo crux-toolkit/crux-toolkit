@@ -126,6 +126,8 @@ endif(${CMAKE_SYSTEM_NAME} MATCHES "Windows")
 
 # For Windows: Prevent overriding the parent project's compiler/linker settings
 set(gtest_force_shared_crt ON CACHE BOOL "" FORCE)
+# Keep GoogleTest out of `make install` and the CPack package
+set(INSTALL_GTEST OFF CACHE BOOL "" FORCE)
 FetchContent_MakeAvailable(googletest)
 
 add_executable(crux_lfq_test crux_lfq_test.cpp crux_version_test.cpp)

@@ -44,6 +44,15 @@ if (EXISTS "${CMAKE_SOURCE_DIR}/test/smoke-tests/runall")
   add_subdirectory(test/smoke-tests)
 endif (EXISTS "${CMAKE_SOURCE_DIR}/test/smoke-tests/runall")
 
+# Unit tests (GoogleTest, fetched at configure time). Off by default, so
+# normal and package builds don't need the network or build the tests.
+# The source package leaves out test/, so the option does nothing there.
+option(CRUX_BUILD_TESTS "Build the unit tests in test/unit-tests and run them with ctest" OFF)
+if (CRUX_BUILD_TESTS AND EXISTS "${CMAKE_SOURCE_DIR}/test/unit-tests/CMakeLists.txt")
+  enable_testing()
+  add_subdirectory(test/unit-tests)
+endif ()
+
 # Only process performance tests directory if it exiists
 if (EXISTS "${CMAKE_SOURCE_DIR}/test/performance-tests/runall")
   add_subdirectory(test/performance-tests)
@@ -133,6 +142,10 @@ add_dependencies(tide-support protobuf-3.19.4)
 add_dependencies(crux-lfq-support MSToolkit)
 add_dependencies(crux-lfq-support protobuf-3.19.4)
 add_dependencies(crux crux-lfq-support)
+if (TARGET crux_lfq_test)
+  # The tests link the same libraries as crux, so build them after crux.
+  add_dependencies(crux_lfq_test crux)
+endif ()
 
 # build a CPack driven installer package
 include (InstallRequiredSystemLibraries)
