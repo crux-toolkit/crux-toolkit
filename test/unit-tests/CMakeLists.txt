@@ -5,11 +5,6 @@ cmake_minimum_required(VERSION 3.15)
 
 project("crux")
 
-set(TEST_DATA_SOURCE_DIR ${CMAKE_SOURCE_DIR}/test/unit-tests/test-data)
-set(TEST_DATA_DESTINATION_DIR "${CMAKE_BINARY_DIR}/test/unit-tests")
-file(COPY ${TEST_DATA_SOURCE_DIR} DESTINATION ${TEST_DATA_DESTINATION_DIR})
-add_definitions(-DTEST_DATA_PATH="${TEST_DATA_DESTINATION_DIR}")
-
 if (NOT APPLE AND NOT WIN32)
   set(
     SSL_SUPPORT
@@ -321,3 +316,16 @@ endif(WIN32 AND NOT CYGWIN)
 
 include(GoogleTest)
 gtest_discover_tests(crux_lfq_test)
+
+# Every committed indexed mzML must have an index that matches its bytes,
+# or Comet can't read it (#756). Found by glob, so new files are covered.
+find_package(Python3 COMPONENTS Interpreter)
+if(Python3_Interpreter_FOUND)
+  file(GLOB_RECURSE COMMITTED_MZML CONFIGURE_DEPENDS
+    ${CMAKE_SOURCE_DIR}/test/*.mzML ${CMAKE_SOURCE_DIR}/test/*.mzml)
+  add_test(NAME mzml_index_check
+    COMMAND ${Python3_EXECUTABLE} -I
+      ${CMAKE_SOURCE_DIR}/test/tools/mzml_index.py check ${COMMITTED_MZML})
+else()
+  message(STATUS "Python 3 not found: skipping the mzml_index_check test")
+endif()
