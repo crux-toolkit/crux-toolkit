@@ -615,6 +615,10 @@ double toMass(double massToChargeRatio, int charge) {
 }
 
 int binarySearchForIndexedPeak(const vector<IndexedMassSpectralPeak>* indexedPeaks, int zeroBasedScanIndex) {
+    // An empty bin has no peak to read below (#777).
+    if (indexedPeaks->empty()) {
+        return 0;
+    }
     int m = 0;
     int l = 0;
     int r = static_cast<int>(indexedPeaks->size()) - 1;
