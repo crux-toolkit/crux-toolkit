@@ -1,6 +1,6 @@
 # Golden-output harness skeleton — Validation
 
-How to know Phase 3 is done and `golden-output-harness` can merge into `master`.
+How to know Phase 3 is done and `golden-output-harness` can merge (into `test-mzml-files-comet-can-read` while stacked, then `master`).
 
 ## 1. The harness passes locally (roadmap done-when)
 
@@ -34,7 +34,7 @@ How to know Phase 3 is done and `golden-output-harness` can merge into `master`.
 
 ## 5. Scope
 
-- The diff against `upstream/master` touches only:
+- The diff against the base branch touches only:
   - `test/golden/`;
   - `.github/workflows/test.yml`;
   - `doc/user/release-notes.html`;
@@ -85,3 +85,11 @@ Deviation from the spec: the option has to be written `--crux=<path>`. With a sp
      - `doc/user/release-notes.html`;
      - this folder.
    - No C++ or CMake file changes, and no smoke test changes.
+
+### After stacking (2026-12-19)
+
+At the user's request, the branch was rebased from `upstream/master` onto `test-mzml-files-comet-can-read` (#779). The old tip is kept locally as `backup/golden-output-harness-master` (`984624fd1`).
+- The rebase hit conflicts in `test.yml` and the release notes. In `test.yml`, the golden steps now come after #778's "Unit tests" step. In the release notes, the Phase 3 note comes first and the stack's notes are kept.
+- The golden tests pass unchanged against the stack's build (`Crux version 5.0.0-72fd89e89-2026-12-19`): 18 passed.
+- The scope check in item 5 still holds against `test-mzml-files-comet-can-read`: only `test/golden/`, `test.yml`, the release notes and this folder.
+- The fork `test.yml` run on the stacked branch is recorded below.

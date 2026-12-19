@@ -7,10 +7,7 @@
 - Today, expected outputs are checked only by the Cucumber smoke tests. They compare files line by line, or to N digits, with no written rule for which columns must match exactly. That's tech-stack.md's current-state gap 3, "No tolerance policy".
 - Every Stage B fix needs this harness. Those phases fix silent wrong results (#573, #716, #435 and others). Their done-when checks are "values match a reference within tolerance", and Phase 4's invariant checks run inside this harness.
 
-**Branch:** `golden-output-harness`, from `upstream/master` (b8166f05d). It doesn't stack: nothing in it builds on the open stack, which is already five PRs deep. The PR targets `master`. Expected overlap with the stack:
-- `.github/workflows/test.yml`, which #778 also edits;
-- `doc/user/release-notes.html`.
-Whichever merges second resolves the conflict.
+**Branch:** `golden-output-harness`, stacked on `test-mzml-files-comet-can-read` (#779). That puts it on top of #779 → #778 → #776 → #773 → #772 → `master`. The PR targets `test-mzml-files-comet-can-read`. Its `test.yml` step comes after #778's `ctest` step. (It was first cut from `upstream/master` and rebased onto the stack at PR time, at the user's request; see Decisions.)
 
 ## Scope
 
@@ -61,7 +58,7 @@ In scope, per roadmap Phase 3 and tech-stack.md §1 "Golden-output oracle":
 ## Decisions (confirmed with the user before this directory was written)
 
 - **First test: target and decoy tsv** from `tide-index` + `tide-search` on `demo.ms2` + `small-yeast.fasta`, with the mass precision raised, a fixed seed and one thread. Other formats wait for later phases.
-- **Branch from `master`, and run with plain pytest** (`pytest test/golden --crux=<path>`), plus a step in the manual `test.yml`. No stacking and no ctest wrapper for now.
+- **Run with plain pytest** (`pytest test/golden --crux=<path>`), plus a step in the manual `test.yml`. No ctest wrapper for now. The branch was first planned off `master`, unstacked. At PR time the user asked to stack it as usual, so it was rebased onto #779. The golden files were made by the `master` build, and they pass unchanged with the stack's build.
 - **Prove the failure case with committed self-tests**, one perturbation per tolerance class, plus one perturbation of a golden file by hand and a fork `test.yml` run.
 
 ## Guardrails from mission.md / tech-stack.md

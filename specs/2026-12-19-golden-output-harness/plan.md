@@ -52,12 +52,11 @@
 
 ## 7. PR
 
-- Push `golden-output-harness` to upstream, and open a PR into `master`. It isn't stacked.
+- Push `golden-output-harness` to upstream, and open a PR into `test-mzml-files-comet-can-read`, stacked on #779.
 - The description says:
   - this is Phase 3;
   - how to run the harness;
   - the tolerance classes, linking `TOLERANCES.md`;
   - how the golden files were made;
   - the evidence, and the fork runs;
-  - the expected small conflicts with #778 (`test.yml`) and the release notes;
   - what is not included: other formats, invariants, platforms, ctest.
