@@ -26,3 +26,19 @@ Examples:
   |comet_term-mod2   |params/comet_noenzyme    |sh_1617_JX_070209p_KO410_run1.ms2  |comet_term-mod.fasta  |comet_term-mod2.txt   |
   |comet_tryptic     |params/comet_tryptic     |sh_1617_JX_070209p_KO410_run1.ms2  |comet_tryptic.fasta   |comet_tryptic.txt     |
 
+
+# Issue #756: Comet's mzML reader (MSToolkit) uses the file's index, so it
+# fails with "parseOffset() ... Syntax error parsing XML" when the index
+# doesn't match the bytes. One example per committed mzML file.
+Scenario Outline: User runs comet on a committed mzML file
+  Given the path to Crux is ../../src/crux
+  And I want to run a test named <test_name>
+  And I pass the arguments --overwrite T --output-dir <test_name> <spectra> <fasta>
+  When I run comet
+  Then the return value should be 0
+
+Examples:
+  |test_name          |spectra                            |fasta                   |
+  |comet_mzml_sliced  |sliced-mzml.mzML                   |small-yeast.fasta       |
+  |comet_mzml_k562_3  |20100614_Velos1_TaGe_SA_K562_3.mzML|lfq-pipeline-human.fasta|
+  |comet_mzml_k562_4  |20100614_Velos1_TaGe_SA_K562_4.mzML|lfq-pipeline-human.fasta|
