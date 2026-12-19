@@ -47,3 +47,33 @@ All checks above pass together:
 - the diff is limited to the files above.
 
 If one fails, fix it on the branch and re-check; don't merge with a follow-up promise. Once merged, the next phase is Phase 2a (test mzML files Comet can read, #756).
+
+## Results (2026-12-19)
+
+Branch at `3d2389c13`. Release build on Linux (gcc 13.3, CMake 3.28), from a clean build directory in a normal clone of that commit. Locally only, `ext/CMakeLists.txt` pointed pwiz at a cached tarball; that change is not committed. Deviation: Ninja isn't installed locally, so the local build used Unix Makefiles. The CI run in check 4 uses Ninja.
+
+1. **Pass.**
+   - `cmake -DCMAKE_BUILD_TYPE=Release -DCRUX_BUILD_TESTS=ON <src>`, then `cmake --build . -j8` from an empty directory: exit 0 (14 min 54 s), with no link-order failure for `crux_lfq_test`.
+   - `ctest`: 62 tests, 62 passed. That covers the crux-lfq tests and the 7 `CruxVersionDateTest` cases. Nothing was edited or copied by hand.
+2. **Pass.**
+   - Before: with `Utils.cpp` temporarily set back to its state before `cdc8761bc`, `crux_lfq_test --gtest_filter='BinarySearchTest.*'` exits 139 at `BinarySearchTest.EmptyVectorReturnsZero`.
+   - After: with the fix restored, `ctest` passes 62 of 62 again.
+   - The issue is #777. It is linked from the fix commit, the release note and the PR.
+   - The crux-lfq smoke scenarios pass as part of the full suite in check 3.
+3. **Pass.**
+   - `OFF` configure: no `_deps/` directory and no `crux_lfq_test` target in the Makefile.
+   - Packages: `cmake --build . --target package` with `ON`, then the same build directory reconfigured with `OFF` and packaged again. The two zips have the same 183 paths (`diff` of `unzip -Z1` lists is empty). Neither contains a GoogleTest file.
+   - Default smoke suite (`cucumber` from a copy of `test/smoke-tests`, with the `ON` build's `crux`): 132 scenarios (132 passed), 1012 steps (1012 passed), as after Phase 1a.
+4. **Pass.**
+   - Green: fork dispatch of `test.yml` on this branch, run https://github.com/acquayefrank/crux-toolkit/actions/runs/50448320918. "Unit tests" step: `100% tests passed, 0 tests failed out of 62`. The smoke-test job is also green.
+   - Red: throwaway fork-only branch `p2-red-check` with one expectation in `CruxVersionDateTest.DatedVersion` flipped, run https://github.com/acquayefrank/crux-toolkit/actions/runs/50448398357. "Unit tests" fails with `1 FAILED TEST` (`CruxVersionDateTest.DatedVersion`), and the job fails at that step. The branch was not pushed upstream and was deleted afterwards.
+5. **Pass.**
+   - `test/unit-tests/README.md` doesn't mention PXD005590, and it gives the configure/build/ctest commands used in check 1.
+   - The diff against `builds-outside-git-checkout` touches only:
+     - `.github/workflows/test.yml`;
+     - `CMakeLists.txt`;
+     - `doc/user/release-notes.html`;
+     - `specs/tech-stack.md`;
+     - `src/app/crux-lfq/Utils.cpp`;
+     - `test/unit-tests/` (`CMakeLists.txt`, `README.md`);
+     - this folder.
