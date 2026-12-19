@@ -38,7 +38,7 @@
 
 ## 5. CI and docs
 
-- `.github/workflows/test.yml`: in the build job, after the build, add a step that sets up Python, runs `pip install -r test/golden/requirements.txt`, then `pytest test/golden --crux <build>/src/crux -v`. The step fails the job if a test fails.
+- `.github/workflows/test.yml`: in the build job, after the build, add a step that sets up Python, runs `pip install -r test/golden/requirements.txt`, then `pytest test/golden --crux=<build>/src/crux -v` (`--crux=` with `=`: pytest reads a space-separated value as a test path). The step fails the job if a test fails.
 - `test/golden/README.md`: how to run, add a test, update golden files, and where the policy lives.
 - `doc/user/release-notes.html`, Minor changes: a new golden-output test harness for developers.
 

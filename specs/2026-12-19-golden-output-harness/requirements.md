@@ -17,7 +17,7 @@ Whichever merges second resolves the conflict.
 In scope, per roadmap Phase 3 and tech-stack.md §1 "Golden-output oracle":
 
 1. **The harness** under `test/golden/`:
-   - Run it with `pytest test/golden --crux <path-to-crux>`. If `--crux` is missing, it also reads `CRUX`, and fails clearly if neither is set.
+   - Run it with `pytest test/golden --crux=<path-to-crux>`. If `--crux` is missing, it also reads `CRUX`, and fails clearly if neither is set.
    - Python 3 and pytest only. pytest is pinned in `test/golden/requirements.txt`. The comparator uses the standard library.
    - Each test runs Crux in a fresh temporary directory, with inputs given as relative paths so that output paths don't depend on the machine.
 2. **The comparator.** It compares a tab-delimited output with its golden file, column by column, using a column-to-class map:
@@ -61,7 +61,7 @@ In scope, per roadmap Phase 3 and tech-stack.md §1 "Golden-output oracle":
 ## Decisions (confirmed with the user before this directory was written)
 
 - **First test: target and decoy tsv** from `tide-index` + `tide-search` on `demo.ms2` + `small-yeast.fasta`, with the mass precision raised, a fixed seed and one thread. Other formats wait for later phases.
-- **Branch from `master`, and run with plain pytest** (`pytest test/golden --crux <path>`), plus a step in the manual `test.yml`. No stacking and no ctest wrapper for now.
+- **Branch from `master`, and run with plain pytest** (`pytest test/golden --crux=<path>`), plus a step in the manual `test.yml`. No stacking and no ctest wrapper for now.
 - **Prove the failure case with committed self-tests**, one perturbation per tolerance class, plus one perturbation of a golden file by hand and a fork `test.yml` run.
 
 ## Guardrails from mission.md / tech-stack.md

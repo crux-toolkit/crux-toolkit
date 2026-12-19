@@ -4,7 +4,7 @@ How to know Phase 3 is done and `golden-output-harness` can merge into `master`.
 
 ## 1. The harness passes locally (roadmap done-when)
 
-- With the master build: `pip install -r test/golden/requirements.txt`, then `pytest test/golden --crux <crux> -v`. All tests pass: the golden test and the comparator self-tests.
+- With the master build: `pip install -r test/golden/requirements.txt`, then `pytest test/golden --crux=<crux> -v`. All tests pass: the golden test and the comparator self-tests.
 - With no `--crux` and no `CRUX`, the run stops with a clear message, not a traceback from deep inside a test.
 - The golden test runs in a temporary directory and leaves nothing in the source tree (`git status` is clean afterwards).
 
