@@ -82,6 +82,12 @@
     </ul>
     <h4>Minor changes</h4>
     <ul>
+      <li>19 December 2026: Added golden-output tests for developers in
+      <code>test/golden</code>. They run Crux commands on small inputs and
+      compare each output column with a committed expected file, using the
+      tolerances written in <code>test/golden/TOLERANCES.md</code>. The first
+      test covers <code>tide-index</code> and <code>tide-search</code>. Run them
+      with <code>pytest test/golden --crux=&lt;path-to-crux&gt;</code>.</li>
       <li>19 December 2026: <code>comet</code> can now read the mzML files in
       <code>test/smoke-tests</code> (issue #756). Two of them had been saved
       with Windows line endings, which broke their byte-offset index, and

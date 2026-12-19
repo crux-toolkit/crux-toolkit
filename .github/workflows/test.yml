@@ -43,6 +43,17 @@ jobs:
               cd "${{runner.workspace}}/build"
               ctest --output-on-failure
 
+      - name: Set up Python for the golden-output tests
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Golden-output tests
+        shell: bash
+        run: |
+              pip install -r test/golden/requirements.txt
+              pytest test/golden -v -p no:cacheprovider --crux="${{runner.workspace}}/build/src/crux"
+
       - name: Archive package
         uses: actions/upload-artifact@v6
         with:
