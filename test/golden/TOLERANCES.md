@@ -62,3 +62,65 @@ The row order is the order Crux writes. Golden runs pin anything that changes it
 | `target/decoy` | `exact` | Label. |
 | `original target sequence` | `exact` | Peptide sequence. |
 | `decoy index` | `exact` | Integer index. |
+
+### assign-confidence tsv
+
+`assign-confidence.target.txt`. `assign-confidence` doesn't accept `--mass-precision`, so masses are written with 4 decimals, and the rounded-output rule allows ±5e-5.
+
+| Column | Class | Reason |
+|---|---|---|
+| `file` | `exact` | Input file name. |
+| `scan` | `exact` | Scan number. |
+| `charge` | `exact` | Integer charge state. |
+| `retention time` | `rel` | Real value. |
+| `spectrum precursor m/z` | `abs_da` | Mass (m/z). |
+| `spectrum neutral mass` | `abs_da` | Mass (Da). |
+| `peptide mass` | `abs_da` | Mass (Da). |
+| `delta_cn` | `rel` | Score difference. |
+| `xcorr score` | `rel` | Score. |
+| `xcorr rank` | `exact` | Rank. |
+| `tailor score` | `rel` | Score. |
+| `tdc q-value` | `qvalue` | q-value. |
+| `b/y ions matched` | `exact` | Count. |
+| `b/y ions total` | `exact` | Count. |
+| `b/y ions fraction` | `rel` | Ratio of two counts. |
+| `b/y ion repeat match` | `exact` | Count. |
+| `distinct matches/spectrum` | `exact` | Count. |
+| `sequence` | `exact` | Peptide sequence. |
+| `unmodified sequence` | `exact` | Peptide sequence. |
+| `protein id` | `exact` | Protein identifiers and positions. |
+| `flanking aa` | `exact` | Residues. |
+
+### make-pin pin
+
+`make-pin.pin`, the Percolator input. `make-pin` doesn't accept `--mass-precision`, so masses are written with 4 decimals.
+
+| Column | Class | Reason |
+|---|---|---|
+| `SpecId` | `exact` | Identifier: label, file index, scan, charge, rank. |
+| `Label` | `exact` | 1 for target, -1 for decoy. |
+| `filename` | `exact` | Input file name. |
+| `ScanNr` | `exact` | Scan number. |
+| `rt` | `rel` | Real value. |
+| `ExpMass` | `abs_da` | Mass (Da, M+H). |
+| `CalcMass` | `abs_da` | Mass (Da, M+H). |
+| `deltLCn` | `rel` | Score difference. |
+| `deltCn` | `rel` | Score difference. |
+| `XCorr` | `rel` | Score. |
+| `TailorScore` | `rel` | Score. |
+| `byIonsMatched` | `exact` | Count. |
+| `byIonsTotal` | `exact` | Count. |
+| `byIonsFraction` | `rel` | Ratio of two counts. |
+| `byIonsRepeatMatch` | `exact` | Count. |
+| `PepLen` | `exact` | Count. |
+| `Charge1` | `exact` | 0/1 indicator. |
+| `Charge2` | `exact` | 0/1 indicator. |
+| `Charge3` | `exact` | 0/1 indicator. |
+| `enzN` | `exact` | 0/1 indicator. |
+| `enzC` | `exact` | 0/1 indicator. |
+| `enzInt` | `exact` | Count. |
+| `lnNumDSP` | `rel` | Log of a count. |
+| `dM` | `abs_da` | Mass difference (Da). |
+| `absdM` | `abs_da` | Mass difference (Da). |
+| `Peptide` | `exact` | Peptide with flanking residues. |
+| `Proteins` | `exact` | Protein identifiers. |

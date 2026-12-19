@@ -21,6 +21,25 @@ space) as a test path. Or set `CRUX=<path>` instead.
 Each golden test runs in its own temporary directory and leaves nothing in
 the source tree.
 
+## Scientific invariants
+
+The run also checks scientific invariants on each output it produces:
+- no NaN/Inf;
+- target/decoy symmetry;
+- monotone q-values;
+- peptide mass;
+- precursor m/z.
+
+[`INVARIANTS.md`](INVARIANTS.md) defines each check and has a matrix of
+which checks apply to which output. The checks are in `invariants.py`, and
+`test_invariants.py` tests the checks themselves.
+
+A check that fails today because of a known bug is a strict expected
+failure, `xfail #N` in the matrix. When the bug is fixed, the run fails
+until the marker is removed from both `INVARIANTS.md` and `MATRIX` in
+`test_invariants_on_golden.py`. To add an output, add its row to both
+places and wire its checks in `run_check()`.
+
 ## Update golden files
 
 ```sh
@@ -37,6 +56,8 @@ every difference.
    - `smoke_input` copies inputs from `test/smoke-tests` into the temporary
      directory;
    - `run_crux` runs Crux there and fails the test if Crux exits non-zero;
+   - `tide_pipeline` runs the shared tide-search pipeline once a session,
+     and returns its outputs;
    - `golden` compares an output with `expected/<name>`.
 2. Pin anything that changes the output: seeds, `--num-threads 1`, and
    `--mass-precision 8` for masses.

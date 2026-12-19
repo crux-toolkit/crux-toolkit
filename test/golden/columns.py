@@ -9,6 +9,7 @@ from compare import Column
 EXACT = Column("exact")
 ABS_DA = Column("abs_da")
 REL = Column("rel")
+QVALUE = Column("qvalue")
 
 # tide-search.target.txt and tide-search.decoy.txt
 TIDE_SEARCH_TSV = {
@@ -39,7 +40,65 @@ TIDE_SEARCH_TSV = {
     "decoy index": EXACT,
 }
 
+# assign-confidence.target.txt (masses written with 4 decimals)
+ASSIGN_CONFIDENCE_TSV = {
+    "file": EXACT,
+    "scan": EXACT,
+    "charge": EXACT,
+    "retention time": REL,
+    "spectrum precursor m/z": ABS_DA,
+    "spectrum neutral mass": ABS_DA,
+    "peptide mass": ABS_DA,
+    "delta_cn": REL,
+    "xcorr score": REL,
+    "xcorr rank": EXACT,
+    "tailor score": REL,
+    "tdc q-value": QVALUE,
+    "b/y ions matched": EXACT,
+    "b/y ions total": EXACT,
+    "b/y ions fraction": REL,
+    "b/y ion repeat match": EXACT,
+    "distinct matches/spectrum": EXACT,
+    "sequence": EXACT,
+    "unmodified sequence": EXACT,
+    "protein id": EXACT,
+    "flanking aa": EXACT,
+}
+
+# make-pin.pin (Percolator input; masses written with 4 decimals)
+MAKE_PIN = {
+    "SpecId": EXACT,
+    "Label": EXACT,
+    "filename": EXACT,
+    "ScanNr": EXACT,
+    "rt": REL,
+    "ExpMass": ABS_DA,
+    "CalcMass": ABS_DA,
+    "deltLCn": REL,
+    "deltCn": REL,
+    "XCorr": REL,
+    "TailorScore": REL,
+    "byIonsMatched": EXACT,
+    "byIonsTotal": EXACT,
+    "byIonsFraction": REL,
+    "byIonsRepeatMatch": EXACT,
+    "PepLen": EXACT,
+    "Charge1": EXACT,
+    "Charge2": EXACT,
+    "Charge3": EXACT,
+    "enzN": EXACT,
+    "enzC": EXACT,
+    "enzInt": EXACT,
+    "lnNumDSP": REL,
+    "dM": ABS_DA,
+    "absdM": ABS_DA,
+    "Peptide": EXACT,
+    "Proteins": EXACT,
+}
+
 # Section headings in TOLERANCES.md, mapped to the tables above.
 TABLES = {
     "tide-search tsv": TIDE_SEARCH_TSV,
+    "assign-confidence tsv": ASSIGN_CONFIDENCE_TSV,
+    "make-pin pin": MAKE_PIN,
 }
