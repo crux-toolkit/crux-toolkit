@@ -12,13 +12,14 @@ How to know Phase 2a is done and `test-mzml-files-comet-can-read` can merge (int
 
 - `python3 -I test/tools/mzml_index.py check` on the three files:
   - before: exit 1, with the 5/802, 7/672 and 1/101 counts from triage;
-  - after: exit 0, all offsets correct, and the `indexListOffset` and checksum correct.
-- `.gitattributes` holds `*.mzML -text`. `git ls-files --eol '*.mzML'` shows `attr/-text`. A fresh clone with `core.autocrlf=true` checks the files out byte-identical to the committed blobs (same SHA-1), so the index check still passes.
+  - after: exit 0, all offsets correct, and the `indexListOffset` and checksum correct;
+  - the K562 `<fileChecksum>` values are the original ones, unchanged.
+- `.gitattributes` holds `*.mzML -text`. `git ls-files --eol '*.mzML'` shows `i/lf` and `attr/-text`. A fresh clone with `core.autocrlf=true` checks the files out byte-identical to the committed blobs (same SHA-1), so the index check still passes.
 - The ctest `mzml_index_check` passes with `CRUX_BUILD_TESTS=ON`. It fails when one offset in a copy of a file is changed by hand: show this once, locally.
 
 ## 3. The spectra and the outputs didn't change (Invariant 1)
 
-- For each file, the bytes up to and including `</mzML>` are identical before and after (`cmp` of the prefixes). The diff touches only the index lines.
+- For each file, the old bytes with CRs stripped are identical to the new bytes up to and including `</mzML>` (`cmp` of the prefixes). The K562 files are identical in full. `git diff --ignore-cr-at-eol --stat` shows only `sliced-mzml.mzML` index lines.
 - The full smoke suite is green, with the existing LFQ (`lfq-no-norm`, `lfq-with-norm`) and `pipeline-lfq` goldens unchanged. The scenario count is 132 plus the new Comet scenarios.
 
 ## 4. CI runs it
@@ -33,12 +34,13 @@ How to know Phase 2a is done and `test-mzml-files-comet-can-read` can merge (int
 
 - The diff against `unit-tests-build-and-run` touches only:
   - `.gitattributes`;
-  - the three `test/smoke-tests/*.mzML` files (index lines only);
+  - the three `test/smoke-tests/*.mzML` files (line endings, plus the sliced index);
   - the deleted `test/unit-tests/test-data/`;
   - `test/smoke-tests/CMakeLists.txt` and `test/smoke-tests/features/comet.feature`;
   - `test/unit-tests/CMakeLists.txt` and `test/unit-tests/README.md`;
   - `test/tools/mzml_index.py`;
   - `specs/roadmap.md` (Phase 2a bullet only);
+  - `specs/2026-10-31-triage-open-issues/triage.md` (row #756 only);
   - `doc/user/release-notes.html`;
   - this spec folder.
 - No file under `src/` or `ext/` changes.
@@ -51,6 +53,6 @@ All checks above pass together:
 - `.gitattributes` keeps the files byte-exact;
 - the spectrum bytes and all existing goldens are unchanged, and the smoke suite is green;
 - the fork `test.yml` run is green, and the red run has been shown;
-- the diff is limited to the files above, and the #756 title and roadmap name the stale index.
+- the diff is limited to the files above, and the roadmap, `triage.md` and the #756 title name both causes.
 
 If one fails, fix it on the branch and re-check. Don't merge on the promise of a follow-up. Once merged, the next phase is Phase 3 (golden-output harness skeleton).

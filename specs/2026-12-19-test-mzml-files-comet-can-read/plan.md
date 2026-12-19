@@ -9,7 +9,7 @@
     - whether the SHA-1 `<fileChecksum>` matches.
     It exits 1 if anything is wrong.
   - `reindex IN OUT` keeps the file's line endings and rewrites only the part after `</mzML>`.
-- Run `check` on the six committed files and record the "before": wrong offsets, exit 1.
+- Run `check` on the six committed files and record the "before": wrong offsets, exit 1. Also run it on LF copies: the K562 files pass, and `sliced-mzml.mzML` still fails.
 
 ## 2. Reproduce the Comet failure
 
@@ -20,17 +20,19 @@
   Time the K562 runs. If one takes more than about a minute, use a smaller FASTA or a parameter that limits the search, and note it in the scenario.
 - Run it on the current files and record the "before": all three exit 249 with the `parseOffset` error.
 
-## 3. Re-index and de-duplicate
+## 3. Fix and de-duplicate
 
-- Re-index the three `test/smoke-tests/*.mzML` files in place with `mzml_index.py reindex` (CRLF kept).
+- Add `.gitattributes` first: `*.mzML -text` and `*.mzml -text`, so git stores the next commit's bytes as they are.
+- Strip the CRs from the three `test/smoke-tests/*.mzML` files. Then re-index `sliced-mzml.mzML` with `mzml_index.py reindex`.
 - Check:
   - `mzml_index.py check` passes on all three;
-  - everything before `</mzML>` is byte-identical to the old file (compare those prefixes with `cmp`).
+  - the K562 files keep their original `<fileChecksum>` value, unchanged;
+  - with CRs stripped from the old file, everything up to `</mzML>` is byte-identical to the new file (compare those prefixes with `cmp`).
 - Delete `test/unit-tests/test-data/`:
   - `test/smoke-tests/CMakeLists.txt`: copy the mzML files from `test/smoke-tests/`;
   - `test/unit-tests/CMakeLists.txt`: remove the `test-data` copy and `TEST_DATA_PATH`;
   - `test/unit-tests/README.md`: remove the `test-data/` sentence.
-- Add `.gitattributes`: `*.mzML -text` and `*.mzml -text`. Check `git ls-files --eol '*.mzML'` shows `attr/-text`.
+- Check `git ls-files --eol '*.mzML'` shows `i/lf` and `attr/-text`.
 
 ## 4. The ctest check
 
@@ -41,9 +43,10 @@
 
 ## 5. Wording and docs
 
-- `specs/roadmap.md` Phase 2a: say the committed index was stale, so Comet couldn't parse the files. Say `.gitattributes` keeps the bytes exact because any line-ending change breaks the offsets.
-- Retitle #756 to name the stale index. Done with the user's go-ahead, at PR time.
-- `doc/user/release-notes.html`, Minor changes: the test mzML files are re-indexed (#756), duplicate copies are removed, and there is a new index check.
+- `specs/roadmap.md` Phase 2a: add that `sliced-mzml.mzML` also had a stale index. Say `.gitattributes` keeps the bytes exact because any line-ending change breaks the offsets.
+- `triage.md` row #756: correct the cause, and link the correction comment.
+- Add the stale index to the #756 title. Done with the user's go-ahead, at PR time.
+- `doc/user/release-notes.html`, Minor changes: the test mzML files are restored to LF and `sliced-mzml.mzML` is re-indexed (#756). Also note the removed duplicate copies and the new index check.
 
 ## 6. Validation pass
 
@@ -58,8 +61,8 @@
 - Push `test-mzml-files-comet-can-read` to upstream. Open a PR into `unit-tests-build-and-run`, stacked on #778.
 - The description says:
   - this is Phase 2a and fixes #756;
-  - the real cause is a stale index;
-  - the mzML diffs touch only the index, with the command to check that;
+  - the two causes: the CRLF conversion (K562) and a stale index (sliced);
+  - the mzML diffs are line endings plus the sliced index, with the command to check that;
   - which duplicates were removed;
   - the before/after evidence and the fork CI run;
-  - what is not included: LF conversion, reader changes, golden values.
+  - what is not included: reader changes, golden values.
