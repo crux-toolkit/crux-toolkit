@@ -71,7 +71,7 @@ Deviation from the spec: the option has to be written `--crux=<path>`. With a sp
    - Dropping `--mass-precision 8` from the search makes the golden test fail with 51 differences, from the rounded masses.
 3. **Pass**, with a finding.
    - The golden command, run three times (twice in one directory, once in another), gave byte-identical target and decoy files. The harness's own output is byte-identical to them too.
-   - Finding: with `--num-threads 4`, tide-search writes the same rows in a different order. That is why the golden run pins one thread. It touches invariant 1 ("regardless of thread count"). Not filed yet; it's up to the user.
+   - Finding: with `--num-threads 4`, tide-search writes the same rows in a different order. That is why the golden run pins one thread. It touches invariant 1 ("regardless of thread count"). Filed as #780: the order also varies between 4-thread runs.
    - The golden files hold no NaN/Inf and no absolute paths. They have 26 target rows and 26 decoy rows, and `file` is `demo.ms2`.
    - `--update-golden` on a clean tree leaves `git status` clean.
    - `test_tolerances_md_matches_columns_py` passes, so every one of the 25 `tide-search` columns has a class and a reason.
@@ -93,3 +93,4 @@ At the user's request, the branch was rebased from `upstream/master` onto `test-
 - The golden tests pass unchanged against the stack's build (`Crux version 5.0.0-72fd89e89-2026-12-19`): 18 passed.
 - The scope check in item 5 still holds against `test-mzml-files-comet-can-read`: only `test/golden/`, `test.yml`, the release notes and this folder.
 - The fork `test.yml` run on the stacked branch is recorded below.
+- Fork `test.yml` on the stacked branch (pushed to the fork as `golden-output-harness-stacked`): https://github.com/acquayefrank/crux-toolkit/actions/runs/50549394711. It is green: "Unit tests" shows `100% tests passed, 0 tests failed out of 63`, and "Golden-output tests" shows `18 passed`. The smoke job is green too.
