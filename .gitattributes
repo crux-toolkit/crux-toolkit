@@ -1,0 +1,4 @@
+# An indexed mzML stores byte offsets, so any line-ending conversion
+# breaks its index (#756). Keep these files byte-exact.
+*.mzML -text
+*.mzml -text

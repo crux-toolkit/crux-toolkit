@@ -82,6 +82,14 @@
     </ul>
     <h4>Minor changes</h4>
     <ul>
+      <li>19 December 2026: <code>comet</code> can now read the mzML files in
+      <code>test/smoke-tests</code> (issue #756). Two of them had been saved
+      with Windows line endings, which broke their byte-offset index, and
+      <code>sliced-mzml.mzML</code> had an out-of-date index. The files are
+      restored and re-indexed, kept byte-exact by <code>.gitattributes</code>,
+      and checked by a new <code>ctest</code> test and new <code>comet</code>
+      smoke tests. Duplicate copies in <code>test/unit-tests/test-data</code>
+      were removed.</li>
       <li>17 December 2026: The unit tests in <code>test/unit-tests</code>
       can now be built with the CMake option <code>-DCRUX_BUILD_TESTS=ON</code>
       (off by default) and run with <code>ctest</code>. Fixed a read past the
