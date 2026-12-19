@@ -1,0 +1,2 @@
+# Golden files are compared cell by cell; keep their bytes as committed.
+expected/** -text
