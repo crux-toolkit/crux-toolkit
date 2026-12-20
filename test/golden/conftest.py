@@ -7,8 +7,10 @@
 self-tests (test_compare.py) don't need Crux.
 """
 import os
+import platform
 import shutil
 import subprocess
+import sys
 from pathlib import Path
 
 import pytest
@@ -19,6 +21,47 @@ GOLDEN_DIR = Path(__file__).resolve().parent
 REPO = GOLDEN_DIR.parent.parent
 SMOKE_DATA = REPO / "test" / "smoke-tests"
 EXPECTED = GOLDEN_DIR / "expected"
+
+
+def platform_id():
+  """linux, darwin-arm64, darwin-x86_64 or win32 (see PLATFORMS.md).
+
+  CRUX_GOLDEN_PLATFORM overrides it, to check a platform's expected
+  failures from another machine.
+  """
+  if os.environ.get("CRUX_GOLDEN_PLATFORM"):
+    return os.environ["CRUX_GOLDEN_PLATFORM"]
+  if sys.platform == "darwin":
+    machine = platform.machine().lower()
+    return "darwin-arm64" if machine in ("arm64", "aarch64") else \
+        "darwin-x86_64"
+  if sys.platform.startswith("win"):
+    return "win32"
+  return sys.platform
+
+
+PLATFORMS = ("linux", "darwin-arm64", "darwin-x86_64", "win32")
+
+# Known platform differences: (platform, test id) -> issue. Each is a strict
+# expected failure on that platform only; every other platform must pass.
+# Mirrors the table in PLATFORMS.md (test_platforms.py checks they agree).
+PLATFORM_XFAIL = {
+}
+
+
+def pytest_collection_modifyitems(config, items):
+  here = platform_id()
+  for item in items:
+    test_id = item.nodeid.split("::", 1)[1] if "::" in item.nodeid else \
+        item.nodeid
+    issue = PLATFORM_XFAIL.get((here, test_id))
+    if issue:
+      item.add_marker(pytest.mark.xfail(
+          strict=True, reason=f"{issue} (known difference on {here})"))
+
+
+def pytest_report_header(config):
+  return f"golden platform: {platform_id()}"
 
 
 def pytest_addoption(parser):

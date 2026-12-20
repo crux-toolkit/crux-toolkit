@@ -5,6 +5,12 @@ cmake_minimum_required(VERSION 3.15)
 
 project("crux")
 
+# crux-support uses Foundation for its usage reports on macOS
+# (src/util/AsyncPost.mm), so anything that links it needs Foundation.
+if (APPLE)
+  find_library(FOUNDATION Foundation)
+endif (APPLE)
+
 if (NOT APPLE AND NOT WIN32)
   set(
     SSL_SUPPORT
@@ -311,6 +317,7 @@ else()
     SHA1
     zlib
     ${SSL_SUPPORT}
+    ${FOUNDATION}
   )
 endif(WIN32 AND NOT CYGWIN)
 

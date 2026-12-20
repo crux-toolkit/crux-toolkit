@@ -52,6 +52,12 @@ jobs:
           cmake "${{ github.workspace }}" -G Ninja \
             -DCMAKE_BUILD_TYPE=$BUILD_TYPE -DCRUX_BUILD_TESTS=ON
 
+      - name: Install unzip (Windows)
+        # ext/CMakeLists.txt unpacks the MSToolkit patch with unzip, which
+        # the Visual Studio build's shell doesn't have on the runner.
+        if: runner.os == 'Windows'
+        run: choco install unzip -y
+
       - name: Configure (Windows)
         if: runner.os == 'Windows'
         shell: bash
