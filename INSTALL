@@ -32,3 +32,16 @@ By default CMake will hide most of the processing messages from the compiler
 and linker.  To turn on 'verbose' messages use:
 
 cmake -DCMAKE_VERBOSE_MAKEFILE=ON .
+
+The first build downloads and builds the external dependencies in ext/
+(ProteoWizard, Percolator, Comet, protobuf and others), which takes most of
+the build time. To reuse an ext/ tree that an earlier build of the same
+dependency versions produced, copy it into the new build directory as ext/
+and use:
+
+cmake -DCRUX_PREBUILT_EXT=ON .
+
+CMake then builds only Crux, and stops with an error if a required part of
+ext/ is missing. The tree must come from the same ext/ sources, platform,
+compiler and build type. The pull-request CI uses this with a cache keyed on
+all of those (.github/workflows/pr.yml); release builds never do.
