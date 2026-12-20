@@ -22,7 +22,7 @@ import pytest
 import handpin
 from columns import MAKE_PIN, PERCOLATOR_PSMS, TIDE_SEARCH_TSV
 from compare import compare_files, fold_trailing, read_table
-from conftest import run_crux_in
+from conftest import platform_id, run_crux_in
 
 # make-pin handles masses in single precision (#782): ExpMass and CalcMass
 # are 1 off in the 4th decimal on many rows, and dM/absdM differ from the
@@ -90,7 +90,11 @@ def test_make_pin_mass_features_match_hand_pin(k562_pipeline, hand_pin,
                          MAKE_PIN, name="make-pin.pin vs hand-built pin"))
 
 
-@pytest.mark.xfail(strict=True, reason=MASS_ISSUE)
+# On macOS the shuffled decoys differ (#784), and with those decoys the mass
+# differences happen not to move any q-value, so the test passes there. See
+# PLATFORMS.md.
+@pytest.mark.xfail(not platform_id().startswith("darwin"), strict=True,
+                   reason=MASS_ISSUE)
 def test_percolator_on_hand_pin_matches(crux, k562_pipeline, hand_pin,
                                         tmp_path):
   """Same seed: the same q-values from the tide files and the hand pin."""
@@ -112,7 +116,9 @@ def test_make_pin_fails_without_target_for_decoy(crux, k562_pipeline,
   target = k562_pipeline["tide-search.target.txt"].read_text().splitlines()
   scan_col = target[0].split("\t").index("scan")
   dropped = target[1].split("\t")[scan_col]
-  (tmp_path / "t.txt").write_text("\n".join([target[0]] + target[2:]) + "\n")
+  # newline="\n": Crux can't read a CRLF tsv, and Windows writes CRLF.
+  (tmp_path / "t.txt").write_text("\n".join([target[0]] + target[2:]) + "\n",
+                                  newline="\n")
   shutil.copyfile(k562_pipeline["tide-search.decoy.txt"], tmp_path / "d.txt")
   proc = subprocess.run([str(crux), "make-pin", "--output-dir", "out",
                          "t.txt", "d.txt"], cwd=tmp_path,
