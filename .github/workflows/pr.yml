@@ -65,7 +65,10 @@ jobs:
         if: runner.os == 'Windows'
         shell: powershell
         run: |
-          # Hosted runners run as administrator, so no gsudo is needed.
+          # The MSFileReader DLLs need old Visual C++ runtimes (regsvr32
+          # exits 3, "can't load", without them). Hosted runners run as
+          # administrator, so no gsudo is needed.
+          choco install vcredist-all -y --no-progress
           cmake -E make_directory "${{ runner.workspace }}/thermo"
           cd "${{ runner.workspace }}/thermo"
           C:\msys64\usr\bin\wget.exe -q http://noble.gs.washington.edu/crux-downloads/Thermo.zip
