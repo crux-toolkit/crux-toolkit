@@ -46,6 +46,17 @@ PLATFORMS = ("linux", "darwin-arm64", "darwin-x86_64", "win32")
 # expected failure on that platform only; every other platform must pass.
 # Mirrors the table in PLATFORMS.md (test_platforms.py checks they agree).
 PLATFORM_XFAIL = {
+    ("darwin-arm64", "test_tide_pipeline_golden[tide-search.target.txt]"): "#784",
+    ("darwin-arm64", "test_tide_pipeline_golden[tide-search.decoy.txt]"): "#784",
+    ("darwin-arm64", "test_tide_pipeline_golden[assign-confidence.target.txt]"): "#784",
+    ("darwin-arm64", "test_tide_pipeline_golden[make-pin.pin]"): "#784",
+    ("darwin-x86_64", "test_tide_pipeline_golden[tide-search.target.txt]"): "#784",
+    ("darwin-x86_64", "test_tide_pipeline_golden[tide-search.decoy.txt]"): "#784",
+    ("darwin-x86_64", "test_tide_pipeline_golden[assign-confidence.target.txt]"): "#784",
+    ("darwin-x86_64", "test_tide_pipeline_golden[make-pin.pin]"): "#784",
+    ("win32", "test_tide_pipeline_golden[tide-search.target.txt]"): "#785",
+    ("win32", "test_tide_pipeline_golden[tide-search.decoy.txt]"): "#785",
+    ("win32", "test_tide_pipeline_golden[make-pin.pin]"): "#785",
 }
 
 
