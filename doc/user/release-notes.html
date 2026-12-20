@@ -82,6 +82,12 @@
     </ul>
     <h4>Minor changes</h4>
     <ul>
+      <li>19 December 2026: The golden-output tests also check scientific
+      invariants on every output: no NaN/Inf, target/decoy symmetry, monotone
+      q-values, peptide mass and precursor m/z (see
+      <code>test/golden/INVARIANTS.md</code>). They add golden outputs for
+      <code>assign-confidence</code> and <code>make-pin</code>. The peptide mass
+      check fails today, and is recorded as an expected failure (issue #782).</li>
       <li>19 December 2026: Added golden-output tests for developers in
       <code>test/golden</code>. They run Crux commands on small inputs and
       compare each output column with a committed expected file, using the

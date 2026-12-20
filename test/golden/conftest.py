@@ -40,34 +40,72 @@ def crux(request):
   return path
 
 
+def run_crux_in(crux, workdir, *args):
+  """Run one crux command in workdir; fail the test if it exits non-zero."""
+  proc = subprocess.run([str(crux), *map(str, args)], cwd=workdir,
+                        capture_output=True, text=True)
+  if proc.returncode != 0:
+    tail = "\n".join(proc.stderr.splitlines()[-20:])
+    pytest.fail(f"crux {' '.join(map(str, args))} exited "
+                f"{proc.returncode}:\n{tail}", pytrace=False)
+  return proc
+
+
+def copy_smoke_input(workdir, name):
+  """Copy a file from test/smoke-tests into workdir; return its name.
+
+  Inputs are passed by relative name, so no output holds a machine path.
+  """
+  shutil.copyfile(SMOKE_DATA / name, Path(workdir) / name)
+  return name
+
+
 @pytest.fixture
 def run_crux(crux, tmp_path):
-  """Run one crux command in tmp_path; fail the test if it exits non-zero."""
-
-  def run(*args):
-    proc = subprocess.run([str(crux), *map(str, args)], cwd=tmp_path,
-                          capture_output=True, text=True)
-    if proc.returncode != 0:
-      tail = "\n".join(proc.stderr.splitlines()[-20:])
-      pytest.fail(f"crux {' '.join(map(str, args))} exited "
-                  f"{proc.returncode}:\n{tail}", pytrace=False)
-    return proc
-
-  return run
+  """Run one crux command in tmp_path."""
+  return lambda *args: run_crux_in(crux, tmp_path, *args)
 
 
 @pytest.fixture
 def smoke_input(tmp_path):
-  """Copy a file from test/smoke-tests into tmp_path; return its name.
+  """Copy a file from test/smoke-tests into tmp_path."""
+  return lambda name: copy_smoke_input(tmp_path, name)
 
-  Inputs are passed by relative name, so no output holds a machine path.
-  """
 
-  def copy(name):
-    shutil.copyfile(SMOKE_DATA / name, tmp_path / name)
-    return name
+# The tide-search pipeline that the golden and invariant tests share. Its
+# parameters are pinned so the output is reproducible: with more than one
+# thread, tide-search writes the same rows in a different order (#780), and
+# --mass-precision 8 writes masses finely enough for the 1e-6 Da tolerance.
+# assign-confidence and make-pin don't accept --mass-precision.
+TIDE_STATIC_MODS = {"C": 57.02146}  # tide-index's default mods-spec
+TIDE_PIPELINE = [
+    ("tide-index", "--seed", "1", "--output-dir", "index-out",
+     "small-yeast.fasta", "small-yeast-index"),
+    ("tide-search", "--num-threads", "1", "--mass-precision", "8",
+     "--output-dir", "search-out", "demo.ms2", "small-yeast-index"),
+    ("assign-confidence", "--output-dir", "ac-out",
+     "search-out/tide-search.target.txt"),
+    ("make-pin", "--output-dir", "pin-out",
+     "search-out/tide-search.target.txt",
+     "search-out/tide-search.decoy.txt"),
+]
+TIDE_OUTPUTS = {
+    "tide-search.target.txt": "search-out/tide-search.target.txt",
+    "tide-search.decoy.txt": "search-out/tide-search.decoy.txt",
+    "assign-confidence.target.txt": "ac-out/assign-confidence.target.txt",
+    "make-pin.pin": "pin-out/make-pin.pin",
+}
 
-  return copy
+
+@pytest.fixture(scope="session")
+def tide_pipeline(crux, tmp_path_factory):
+  """Run the pipeline once per session; return {output name: path}."""
+  workdir = tmp_path_factory.mktemp("tide-pipeline")
+  for name in ("small-yeast.fasta", "demo.ms2"):
+    copy_smoke_input(workdir, name)
+  for args in TIDE_PIPELINE:
+    run_crux_in(crux, workdir, *args)
+  return {name: workdir / rel for name, rel in TIDE_OUTPUTS.items()}
 
 
 @pytest.fixture
