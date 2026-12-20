@@ -27,6 +27,41 @@ if (WIN32 AND NOT CYGWIN)
   endif (INCLUDE_VENDOR_LIBRARIES)
 endif (WIN32 AND NOT CYGWIN)
 
+# CRUX_PREBUILT_EXT reuses an ext/ tree that an earlier build of the same
+# dependency pins already produced (CI restores one from its cache, see
+# .github/workflows/pr.yml). Nothing here is downloaded or rebuilt: each
+# dependency becomes an empty target, so the dependency edges in the top-level
+# CMakeLists.txt still hold. Off by default; release builds never use it.
+option(CRUX_PREBUILT_EXT "Reuse an already-built ext/ tree instead of building the dependencies" OFF)
+if (CRUX_PREBUILT_EXT)
+  set(PREBUILT_EXT_REQUIRED
+    include/boost
+    include/MSToolkit
+    include/CometSearch
+    include/google/protobuf
+    build/src/ProteoWizard/pwiz
+    build/src/ProteoWizard/libraries/boost_aux
+    build/src/percolator/src
+    build/src/percolator-build/src
+    build/src/neopepxmlparser
+  )
+  foreach (path ${PREBUILT_EXT_REQUIRED})
+    if (NOT EXISTS ${CMAKE_CURRENT_BINARY_DIR}/${path})
+      message(FATAL_ERROR
+        "CRUX_PREBUILT_EXT is ON, but ${CMAKE_CURRENT_BINARY_DIR}/${path} "
+        "is missing. Restore a complete ext/ tree built from the same "
+        "dependency pins, or configure with -DCRUX_PREBUILT_EXT=OFF.")
+    endif ()
+  endforeach ()
+  message(STATUS "Using the prebuilt ext/ tree in ${CMAKE_CURRENT_BINARY_DIR}")
+  foreach (dep MSToolkit ProteoWizard percolator protobuf-3.19.4 gflags-2.2.2
+               comet neopepxmlparser kojak)
+    add_custom_target(${dep})
+  endforeach ()
+  install(FILES license.txt DESTINATION .)
+  return()
+endif (CRUX_PREBUILT_EXT)
+
 # Set up which source to use for ProteoWizard
 if (USE_LATEST_PWIZ)
   # Use the ProteoWizard TeamCity repository.
