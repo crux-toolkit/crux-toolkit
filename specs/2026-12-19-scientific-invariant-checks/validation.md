@@ -74,7 +74,7 @@ Findings that changed the plan while building:
      - with the marker removed from tide-search `peptide_mass`, that case fails (`1 failed, 8 passed, 2 xfailed`);
      - with an `applies` cell (tide-search `precursor_mz`) marked xfail, the run fails with `[XPASS(strict)]`.
 3. **Pass.**
-   - Self-tests: 15 in `test_invariants.py`, covering every check passing and failing, ties, direction, rounding, unknown residues, missing columns and the matrix agreement.
+   - Self-tests: 14 in `test_invariants.py`, covering every check passing and failing, ties, direction, rounding, unknown residues, missing columns and the matrix agreement.
    - Residue masses by hand (NIST compositions): T 101.04767847, L 113.08406398, E 129.04259309, N 114.04292744, V 99.06841391, K 128.09496302, C 103.00918496, H₂O 18.01056468.
      - TLENNVK: reference 816.43413203, reported 816.43412000 (−1.20e-5).
      - LAVCGIAAICQK with 2 × C+57.02146: reference 1302.67880605, reported 1302.67876000 (−4.60e-5).
