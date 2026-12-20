@@ -1,0 +1,97 @@
+name: PR checks on all platforms
+
+# Builds Crux with the unit tests on every supported platform and runs
+# ctest and the golden-output tests (test/golden). Any platform whose
+# outputs differ from the golden files beyond TOLERANCES.md fails the PR,
+# except for known differences recorded in test/golden/PLATFORMS.md.
+# Releases are still built by main.yml.
+
+on:
+  pull_request:
+  workflow_dispatch:
+
+concurrency:
+  group: pr-checks-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  BUILD_TYPE: Release
+
+jobs:
+  build-and-test:
+    name: Build and test (${{ matrix.os }})
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-22.04, macos-15, macos-15-intel, windows-2022]
+    runs-on: ${{ matrix.os }}
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v6
+
+      - name: Set up Python
+        uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+
+      - name: Install Ninja (Ubuntu)
+        if: runner.os == 'Linux'
+        run: sudo apt-get install -y ninja-build
+
+      - name: Install Ninja (macOS)
+        if: runner.os == 'macOS'
+        run: brew install ninja
+
+      - name: Configure (Ubuntu, macOS)
+        if: runner.os != 'Windows'
+        shell: bash
+        run: |
+          cmake -E make_directory "${{ runner.workspace }}/build"
+          cd "${{ runner.workspace }}/build"
+          cmake "${{ github.workspace }}" -G Ninja \
+            -DCMAKE_BUILD_TYPE=$BUILD_TYPE -DCRUX_BUILD_TESTS=ON
+
+      - name: Configure (Windows)
+        if: runner.os == 'Windows'
+        shell: bash
+        run: |
+          cmake -E make_directory "${{ runner.workspace }}/build"
+          cd "${{ runner.workspace }}/build"
+          cmake "${{ github.workspace }}" -G "Visual Studio 17 2022" -A x64 \
+            -DCRUX_BUILD_TESTS=ON -DINCLUDE_VENDOR_LIBRARIES=OFF
+
+      - name: Build
+        shell: bash
+        run: |
+          cd "${{ runner.workspace }}/build"
+          cmake --build . --config $BUILD_TYPE
+
+      - name: Unit tests (ctest)
+        shell: bash
+        run: |
+          cd "${{ runner.workspace }}/build"
+          ctest --output-on-failure -C $BUILD_TYPE
+
+      - name: Golden-output tests
+        if: success() || failure()
+        shell: bash
+        run: |
+          build="${{ runner.workspace }}/build"
+          crux="$build/src/crux"
+          [ -f "$build/src/$BUILD_TYPE/crux.exe" ] && crux="$build/src/$BUILD_TYPE/crux.exe"
+          pip install -r test/golden/requirements.txt
+          pytest test/golden -v -p no:cacheprovider --crux="$crux" \
+            --basetemp="${{ runner.workspace }}/golden-tmp" \
+            --junitxml="${{ runner.workspace }}/golden-junit.xml"
+
+      - name: Upload test outputs on failure
+        if: failure()
+        uses: actions/upload-artifact@v6
+        with:
+          name: test-outputs-${{ matrix.os }}
+          path: |
+            ${{ runner.workspace }}/golden-tmp
+            ${{ runner.workspace }}/golden-junit.xml
+            ${{ runner.workspace }}/build/Testing/Temporary/LastTest.log
+          if-no-files-found: ignore
