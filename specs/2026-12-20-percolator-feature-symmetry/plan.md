@@ -2,6 +2,8 @@
 
 Numbered task groups. Each can be its own commit.
 
+**Amended 2026-12-20:** the "two-decoys pipeline" below is now the K562 pipeline. The hand-pin q-value check is now a strict xfail for #782, and the done-check is feature equality plus scores. See Amendments in `requirements.md`.
+
 ## 1. Show the bug in the harness first
 
 - Add the two-decoys pipeline to `test/golden/conftest.py`:

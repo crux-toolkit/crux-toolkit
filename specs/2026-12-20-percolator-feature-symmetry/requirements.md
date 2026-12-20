@@ -19,7 +19,7 @@
 1. **`make-pin` gives each decoy PSM the `lnNumDSP` (or `lnNumSP`) of its spectrum's target count.** The spectrum is identified by (file, scan, charge). Targets keep their own count. `crux percolator` goes through `make-pin`, so it's fixed too.
 2. **If a decoy PSM's spectrum has no target PSM to take the count from, `make-pin` stops** with an error naming the spectrum (invariant 9). Before the fix, it silently used the decoy count.
 3. **Tighter `target_decoy_symmetry` invariant** for `make-pin.pin`: a decoy's `lnNumDSP` must equal ln(the target `distinct matches/spectrum` of the same spectrum). Update `INVARIANTS.md` and its derivation table to match.
-4. **New golden-test case** where the counts really differ: the tide pipeline with `--num-decoys-per-target 2` on the demo inputs. It adds golden outputs for `make-pin` and `percolator`.
+4. **New golden-test case** where the counts really differ. This was the tide pipeline with `--num-decoys-per-target 2` on the demo inputs; it is now the K562 search (see Amendments). It adds golden outputs for `make-pin` and `percolator`.
 5. **A hand-built pin and a Percolator comparison:**
    - a Python script in `test/golden` builds the pin straight from the tide-search tsv files, independent of Crux, with `lnNumDSP` from the target count;
    - `crux percolator` on the tide-search files and `crux percolator` on the hand-built pin give the same PSM q-values.
@@ -43,6 +43,28 @@
 - **Done when:**
   - the tightened symmetry invariant is a strict xfail before the fix, and passes after it;
   - `crux percolator` on the tide files and on a hand-built pin give identical q-values (the `qvalue` tolerance class: same rank order, relative 1e-6).
+
+## Amendments during implementation (2026-12-20)
+
+Two findings changed the test data and the done-check. The user chose the revised done-check.
+
+- **Test data: the K562 search, not two decoys per target.**
+  - With `--num-decoys-per-target 2`, `make-pin` writes duplicate `SpecId`s: there are 2 decoy rows per spectrum and the decoy index isn't in the id. That's a separate problem, so it can't serve as test data here.
+  - The K562 search instead uses the existing smoke inputs `20100614_Velos1_TaGe_SA_K562_3.mzML` and `lfq-pipeline-human.fasta`, with `--top-match 1` and one decoy per target.
+  - tide-index can't make decoys for 17 low-complexity human peptides. So scan 11602 (charge 2) has 7 target candidates and 6 decoy candidates: a real search, unedited, where the counts differ.
+  - The pipeline runs in about 30 s.
+- **Done-check: feature equality plus scores.** Percolator on the hand-built pin can't match Percolator on the tide files yet.
+  - `make-pin` handles masses in single precision (#782): `ExpMass`/`CalcMass` are 1e-4 off on many rows, and `dM`/`absdM` by up to ~3e-5.
+  - Percolator is sensitive enough that this alone changes 151 q-values.
+  - With only the decoy `lnNumDSP` corrected in `make-pin`'s own pin, the q-values are identical to the fixed build's.
+  - So the check is now:
+    - every `make-pin` feature but the four mass columns equals the hand-built pin within `TOLERANCES.md`: strict xfail #573 before the fix, then a pass;
+    - the mass columns and the hand-pin Percolator q-values are strict xfails for #782;
+    - a K562 Percolator golden file records the fixed scores, which move at the 1e-5 level when the bug is put back.
+- **Concatenated searches are left alone.**
+  - The fix applies only to decoys read from input files that hold no target PSMs, i.e. separate decoy files.
+  - In a concatenated search (e.g. `crux pipeline --search-engine comet --decoy_search 1`), one count covers both labels. There, a spectrum can legitimately have only decoys among its top matches: 98 in the pipeline smoke test.
+  - Failing on those broke two smoke scenarios, so the error applies only to separate decoy files. A test covers decoy-only spectra in a concatenated tide-search.
 
 ## Guardrails from mission.md / tech-stack.md
 

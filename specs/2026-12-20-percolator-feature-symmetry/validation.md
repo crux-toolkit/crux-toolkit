@@ -1,5 +1,7 @@
 # Percolator target/decoy feature symmetry — Validation
 
+**Amended 2026-12-20:** the test pipeline is K562 (see Amendments in `requirements.md`), and section 2's q-value check is replaced by feature equality plus scores.
+
 How to know Phase 7 is done and `percolator-feature-symmetry` can merge (into `ci-build-caching` while stacked, then `master`).
 
 ## 1. The symmetry invariant passes (roadmap done-when)
@@ -14,7 +16,10 @@ How to know Phase 7 is done and `percolator-feature-symmetry` can merge (into `c
 ## 2. Percolator q-values match a hand-built pin (roadmap done-when)
 
 - `handpin.py` builds the pin from the tsv files only; it imports nothing from Crux.
-- `crux percolator --seed 1` on the tide-search files and on the hand-built pin give identical PSM q-values under the `qvalue` class: same rank order, relative 1e-6. The test was a strict xfail before the fix and passes after.
+- ~~`crux percolator --seed 1` on the tide-search files and on the hand-built pin give identical PSM q-values.~~ Replaced:
+  - every `make-pin` feature except `ExpMass`, `CalcMass`, `dM` and `absdM` matches the hand-built pin within `TOLERANCES.md`. It was a strict xfail (#573) before the fix, failing only on `lnNumDSP` of `decoy_0_11602_2_1`, and passes after;
+  - the mass columns, and the q-value comparison, stay strict xfails for #782;
+  - the K562 `percolator.target.psms.txt` golden file records the fixed scores. The pre-fix build fails it on `score`.
 - On the issue's own files (`test/triage/issue-573`), `make-pin` now writes lnNumDSP 6.2596 for all 10 PSMs. Run `repro.sh` against the new build.
 
 ## 3. Fail loudly
