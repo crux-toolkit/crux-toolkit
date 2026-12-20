@@ -58,7 +58,6 @@ if (CRUX_PREBUILT_EXT)
                comet neopepxmlparser kojak)
     add_custom_target(${dep})
   endforeach ()
-  install(FILES license.txt DESTINATION .)
   return()
 endif (CRUX_PREBUILT_EXT)
 
