@@ -82,6 +82,11 @@
     </ul>
     <h4>Minor changes</h4>
     <ul>
+      <li>20 December 2026: The pull-request and Ubuntu test builds cache the
+      external dependencies in <code>ext/</code>, keyed on their versions, so
+      later runs build only Crux. A new CMake option,
+      <code>CRUX_PREBUILT_EXT</code>, reuses an already-built <code>ext/</code>
+      tree (see <code>INSTALL</code>). Release builds are unchanged.</li>
       <li>20 December 2026: Every pull request now builds Crux and runs the
       unit tests and golden-output tests on Linux, macOS (Apple silicon and
       Intel) and Windows (<code>.github/workflows/pr.yml</code>). A known

@@ -55,6 +55,12 @@ from another machine, set `CRUX_GOLDEN_PLATFORM` (for example
 `darwin-arm64`). When a test fails, the job uploads its outputs as
 `test-outputs-<os>`.
 
+To save time, the jobs cache the built `ext/` dependencies. The cache is
+keyed on everything under `ext/`, the runner image, the build type and the
+Windows vendor setting, and a hit configures with `-DCRUX_PREBUILT_EXT=ON`
+(see `INSTALL`). Any change under `ext/` rebuilds from scratch, and so does
+bumping `EXT_CACHE_VERSION` in `pr.yml`. The tests themselves always run.
+
 ## Update golden files
 
 ```sh
