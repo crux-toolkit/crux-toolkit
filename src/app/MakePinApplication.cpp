@@ -12,6 +12,9 @@
 #include <sstream>
 #include <iomanip>
 #include <ios>
+#include <map>
+#include <set>
+#include <tuple>
 
 using namespace std;
 
@@ -51,6 +54,9 @@ int MakePinApplication::main(const vector<string>& paths) {
   MatchCollection* decoy_collection = new MatchCollection();
 
   int max_charge = 0;
+  // Decoy matches from input files that hold no target matches, i.e. the
+  // decoy files of separate target and decoy searches.
+  vector<Crux::Match*> separate_decoys;
   for (vector<string>::const_iterator iter = paths.begin(); iter != paths.end(); ++iter) {
     carp(CARP_INFO, "Parsing %s", iter->c_str());
     if (StringUtils::IEndsWith(*iter, ".sqt")) {
@@ -69,17 +75,25 @@ int MakePinApplication::main(const vector<string>& paths) {
       decoy_collection->setScoredType(cur_type, scored);
     }
     MatchIterator match_iter(current_collection);
+    bool has_targets = false;
+    vector<Crux::Match*> current_decoys;
     while (match_iter.hasNext()) {
       Crux::Match* match = match_iter.next();
       if (match->getNullPeptide()) {
         decoy_collection->addMatch(match);
+        current_decoys.push_back(match);
       } else {
         target_collection->addMatch(match);
+        has_targets = true;
       }
       int charge = match->getCharge();
       if (charge > max_charge) {
         max_charge = charge;
       }
+    }
+    if (!has_targets) {
+      separate_decoys.insert(separate_decoys.end(), current_decoys.begin(),
+                             current_decoys.end());
     }
     delete current_collection;
   }
@@ -87,6 +101,8 @@ int MakePinApplication::main(const vector<string>& paths) {
   carp(CARP_INFO, "There are %d target matches and %d decoys",
        target_collection->getMatchTotal(), decoy_collection->getMatchTotal());
   carp(CARP_INFO, "Maximum observed charge is %d.", max_charge);
+
+  useTargetExperimentSizeForDecoys(target_collection, separate_decoys);
   if (Params::GetInt("max-charge-feature") != 0) {
     max_charge = Params::GetInt("max-charge-feature");
     carp(CARP_INFO, "Maximum charge feature set to %d.", max_charge);
@@ -177,6 +193,73 @@ int MakePinApplication::main(const vector<string>& paths) {
   delete decoy_collection;
 
   return 0;
+}
+
+/**
+ * Give each decoy match from a separate decoy search the lnNumSP/lnNumDSP
+ * feature of its spectrum's target matches (#573). With separate target
+ * and decoy searches, the decoy file reports how many decoy candidates the
+ * spectrum had, which can differ from the target count (e.g. when
+ * tide-index can't make a decoy for a low-complexity peptide). A feature
+ * that differs by label lets Percolator learn the label, so both labels
+ * use the target count. A decoy whose spectrum has no target match is an
+ * error.
+ *
+ * Decoys from a concatenated search (an input file holding both labels)
+ * are not passed here: there one count covers the spectrum's targets and
+ * decoys, and a spectrum can have only decoys among its top matches.
+ *
+ * A spectrum is identified by its spectrum file, scan and charge. Results
+ * files without a spectrum-file column report the results file itself as
+ * each match's file, so target and decoy matches then never share a file
+ * name. In that case the file is left out, and scan and charge identify
+ * the spectrum.
+ */
+void MakePinApplication::useTargetExperimentSizeForDecoys(
+  MatchCollection* targets,
+  const vector<Crux::Match*>& decoys
+) {
+  if (decoys.empty()) {
+    return;
+  }
+  typedef std::tuple<std::string, int, int> SpectrumKey;  // file, scan, z
+  std::map<SpectrumKey, FLOAT_T> target_size;
+  std::set<std::string> target_files;
+  {
+    MatchIterator iter(targets);
+    while (iter.hasNext()) {
+      target_files.insert(iter.next()->getFilePath());
+    }
+  }
+  bool use_file = false;
+  for (vector<Crux::Match*>::const_iterator i = decoys.begin();
+       i != decoys.end() && !use_file; ++i) {
+    use_file = target_files.count((*i)->getFilePath()) > 0;
+  }
+  {
+    MatchIterator iter(targets);
+    while (iter.hasNext()) {
+      Crux::Match* match = iter.next();
+      SpectrumKey key(use_file ? match->getFilePath() : std::string(),
+                      match->getSpectrum()->getFirstScan(), match->getCharge());
+      target_size[key] = match->getLnExperimentSize();
+    }
+  }
+  for (vector<Crux::Match*>::const_iterator i = decoys.begin();
+       i != decoys.end(); ++i) {
+    Crux::Match* match = *i;
+    SpectrumKey key(use_file ? match->getFilePath() : std::string(),
+                    match->getSpectrum()->getFirstScan(), match->getCharge());
+    std::map<SpectrumKey, FLOAT_T>::const_iterator found = target_size.find(key);
+    if (found == target_size.end()) {
+      carp(CARP_FATAL, "Decoy match for file %s, scan %d, charge %d has no "
+           "target match for the same spectrum, so make-pin can't give it "
+           "the target candidate count (lnNumSP/lnNumDSP). Provide the "
+           "target and decoy results of the same search.",
+           match->getFilePath().c_str(), std::get<1>(key), std::get<2>(key));
+    }
+    match->setLnExperimentSize(found->second);
+  }
 }
 
 /**
