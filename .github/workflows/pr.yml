@@ -65,15 +65,16 @@ jobs:
         if: runner.os == 'Windows'
         shell: powershell
         run: |
-          choco install gsudo -y
+          # Hosted runners run as administrator, so no gsudo is needed.
           cmake -E make_directory "${{ runner.workspace }}/thermo"
           cd "${{ runner.workspace }}/thermo"
           C:\msys64\usr\bin\wget.exe -q http://noble.gs.washington.edu/crux-downloads/Thermo.zip
           unzip -q -P iacceptthelicense Thermo.zip -d dlls
           foreach ($dll in "XRawfile2_x64.dll", "fregistry_x64.dll", "Fileio_x64.dll") {
-            gsudo regsvr32 /S "dlls\Thermo\MSFileReader\$dll"
-            if ($LASTEXITCODE -ne 0) {
-              Write-Error "regsvr32 $dll failed with exit code $LASTEXITCODE"
+            $p = Start-Process regsvr32 -Wait -PassThru `
+              -ArgumentList "/s", (Resolve-Path "dlls\Thermo\MSFileReader\$dll").Path
+            if ($p.ExitCode -ne 0) {
+              Write-Error "regsvr32 $dll failed with exit code $($p.ExitCode)"
               exit 1
             }
           }
