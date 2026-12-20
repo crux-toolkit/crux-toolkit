@@ -405,6 +405,17 @@ if (WIN32 AND NOT CYGWIN)
   else(INCLUDE_VENDOR_LIBRARIES)
     set(
       PWIZ_LIBRARIES
+      # Without vendor readers crux still needs these (it didn't link
+      # on Windows before they were added; found by PR CI).
+      libpwiz_data_identdata
+      libpwiz_data_msdata_mz5
+      libpwiz_data_msdata_mzmlb
+      libpwiz_data_proteome
+      libpwiz_utility_misc
+      libhdf5
+      libhdf5pp
+      libsqlite3
+      libsqlite3pp
       libpwiz_data_identdata_examples
       libpwiz_data_identdata_version
       libpwiz_data_misc

@@ -82,6 +82,11 @@
     </ul>
     <h4>Minor changes</h4>
     <ul>
+      <li>20 December 2026: Every pull request now builds Crux and runs the
+      unit tests and golden-output tests on Linux, macOS (Apple silicon and
+      Intel) and Windows (<code>.github/workflows/pr.yml</code>). A known
+      difference on one platform is an expected failure on that platform only,
+      listed in <code>test/golden/PLATFORMS.md</code>.</li>
       <li>19 December 2026: The golden-output tests also check scientific
       invariants on every output: no NaN/Inf, target/decoy symmetry, monotone
       q-values, peptide mass and precursor m/z (see

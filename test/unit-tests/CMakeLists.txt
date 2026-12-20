@@ -5,6 +5,12 @@ cmake_minimum_required(VERSION 3.15)
 
 project("crux")
 
+# crux-support uses Foundation for its usage reports on macOS
+# (src/util/AsyncPost.mm), so anything that links it needs Foundation.
+if (APPLE)
+  find_library(FOUNDATION Foundation)
+endif (APPLE)
+
 if (NOT APPLE AND NOT WIN32)
   set(
     SSL_SUPPORT
@@ -193,6 +199,17 @@ if(WIN32 AND NOT CYGWIN)
   else(INCLUDE_VENDOR_LIBRARIES)
     set(
       PWIZ_LIBRARIES
+      # Without vendor readers crux still needs these (it didn't link
+      # on Windows before they were added; found by PR CI).
+      libpwiz_data_identdata
+      libpwiz_data_msdata_mz5
+      libpwiz_data_msdata_mzmlb
+      libpwiz_data_proteome
+      libpwiz_utility_misc
+      libhdf5
+      libhdf5pp
+      libsqlite3
+      libsqlite3pp
       libpwiz_data_identdata_examples
       libpwiz_data_identdata_version
       libpwiz_data_misc
@@ -204,7 +221,6 @@ if(WIN32 AND NOT CYGWIN)
       libpwiz_data_proteome_version
       libpwiz_data_common
       libpwiz_utility_chemistry
-      libpwiz_utility_image
       libpwiz_utility_math
       libpwiz_utility_minimxml
       libpwiz_version
@@ -215,20 +231,20 @@ if(WIN32 AND NOT CYGWIN)
 
   SET(
     BOOST_LIBRARIES
-    optimized libboost_chrono-vc142-mt
-    debug libboost_chrono-vc142-mt-gd
-    optimized libboost_filesystem-vc142-mt
-    debug libboost_filesystem-vc142-mt-gd
-    optimized libboost_iostreams-vc142-mt
-    debug libboost_iostreams-vc142-mt-gd
-    optimized libboost_nowide-vc142-mt
-    debug libboost_nowide-vc142-mt-gd
-    optimized libboost_serialization-vc142-mt
-    debug libboost_serialization-vc142-mt-gd
-    optimized libboost_system-vc142-mt
-    debug libboost_system-vc142-mt-gd
-    optimized libboost_thread-vc142-mt
-    debug libboost_thread-vc142-mt-gd
+    optimized libboost_chrono-mt
+    debug libboost_chrono-mt-gd
+    optimized libboost_filesystem-mt
+    debug libboost_filesystem-mt-gd
+    optimized libboost_iostreams-mt
+    debug libboost_iostreams-mt-gd
+    optimized libboost_nowide-mt
+    debug libboost_nowide-mt-gd
+    optimized libboost_serialization-mt
+    debug libboost_serialization-mt-gd
+    optimized libboost_system-mt
+    debug libboost_system-mt-gd
+    optimized libboost_thread-mt
+    debug libboost_thread-mt-gd
   )
   target_link_libraries(
     crux_lfq_test
@@ -254,11 +270,6 @@ if(WIN32 AND NOT CYGWIN)
     ws2_32
     shlwapi
     ${BOOST_LIBRARIES}
-    optimized libfreetype-vc142-mt-2_4
-    debug libfreetype-vc142-mt-gd-2_4
-    optimized libgd-vc142-mt-2_1
-    debug libgd-vc142-mt-gd-2_1
-    libpng
   )
 else()
   # UNIX SYSTEMS
@@ -311,6 +322,7 @@ else()
     SHA1
     zlib
     ${SSL_SUPPORT}
+    ${FOUNDATION}
   )
 endif(WIN32 AND NOT CYGWIN)
 
