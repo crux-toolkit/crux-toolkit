@@ -221,7 +221,6 @@ if(WIN32 AND NOT CYGWIN)
       libpwiz_data_proteome_version
       libpwiz_data_common
       libpwiz_utility_chemistry
-      libpwiz_utility_image
       libpwiz_utility_math
       libpwiz_utility_minimxml
       libpwiz_version
@@ -232,20 +231,20 @@ if(WIN32 AND NOT CYGWIN)
 
   SET(
     BOOST_LIBRARIES
-    optimized libboost_chrono-vc142-mt
-    debug libboost_chrono-vc142-mt-gd
-    optimized libboost_filesystem-vc142-mt
-    debug libboost_filesystem-vc142-mt-gd
-    optimized libboost_iostreams-vc142-mt
-    debug libboost_iostreams-vc142-mt-gd
-    optimized libboost_nowide-vc142-mt
-    debug libboost_nowide-vc142-mt-gd
-    optimized libboost_serialization-vc142-mt
-    debug libboost_serialization-vc142-mt-gd
-    optimized libboost_system-vc142-mt
-    debug libboost_system-vc142-mt-gd
-    optimized libboost_thread-vc142-mt
-    debug libboost_thread-vc142-mt-gd
+    optimized libboost_chrono-mt
+    debug libboost_chrono-mt-gd
+    optimized libboost_filesystem-mt
+    debug libboost_filesystem-mt-gd
+    optimized libboost_iostreams-mt
+    debug libboost_iostreams-mt-gd
+    optimized libboost_nowide-mt
+    debug libboost_nowide-mt-gd
+    optimized libboost_serialization-mt
+    debug libboost_serialization-mt-gd
+    optimized libboost_system-mt
+    debug libboost_system-mt-gd
+    optimized libboost_thread-mt
+    debug libboost_thread-mt-gd
   )
   target_link_libraries(
     crux_lfq_test
@@ -271,11 +270,6 @@ if(WIN32 AND NOT CYGWIN)
     ws2_32
     shlwapi
     ${BOOST_LIBRARIES}
-    optimized libfreetype-vc142-mt-2_4
-    debug libfreetype-vc142-mt-gd-2_4
-    optimized libgd-vc142-mt-2_1
-    debug libgd-vc142-mt-gd-2_1
-    libpng
   )
 else()
   # UNIX SYSTEMS
