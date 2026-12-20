@@ -58,6 +58,26 @@ jobs:
         if: runner.os == 'Windows'
         run: choco install unzip -y
 
+      - name: Register Thermo MSFileReader (Windows)
+        # MSToolkit's MSReader.h #imports the MSFileReader type library, so
+        # it must be registered to compile even without vendor libraries.
+        # Same download and DLLs as the release build in main.yml.
+        if: runner.os == 'Windows'
+        shell: powershell
+        run: |
+          choco install gsudo -y
+          cmake -E make_directory "${{ runner.workspace }}/thermo"
+          cd "${{ runner.workspace }}/thermo"
+          C:\msys64\usr\bin\wget.exe -q http://noble.gs.washington.edu/crux-downloads/Thermo.zip
+          unzip -q -P iacceptthelicense Thermo.zip -d dlls
+          foreach ($dll in "XRawfile2_x64.dll", "fregistry_x64.dll", "Fileio_x64.dll") {
+            gsudo regsvr32 /S "dlls\Thermo\MSFileReader\$dll"
+            if ($LASTEXITCODE -ne 0) {
+              Write-Error "regsvr32 $dll failed with exit code $LASTEXITCODE"
+              exit 1
+            }
+          }
+
       - name: Configure (Windows)
         if: runner.os == 'Windows'
         shell: bash
