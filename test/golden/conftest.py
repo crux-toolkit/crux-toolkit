@@ -65,6 +65,10 @@ PLATFORM_XFAIL = {
     ("win32", "test_tide_pipeline_golden[tide-search.target.txt]"): "#785",
     ("win32", "test_tide_pipeline_golden[tide-search.decoy.txt]"): "#785",
     ("win32", "test_tide_pipeline_golden[make-pin.pin]"): "#785",
+    ("win32", "test_k562_pipeline_golden[tide-search.target.txt]"): "#788",
+    ("win32", "test_k562_pipeline_golden[tide-search.decoy.txt]"): "#788",
+    ("win32", "test_k562_pipeline_golden[make-pin.pin]"): "#788",
+    ("win32", "test_k562_pipeline_golden[percolator.target.psms.txt]"): "#788",
 }
 
 

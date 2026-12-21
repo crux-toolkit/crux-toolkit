@@ -36,6 +36,10 @@ Never add a per-platform golden file or loosen a tolerance to make a platform pa
 | `win32` | `test_tide_pipeline_golden[tide-search.target.txt]` | #785 | Spectra with the same precursor mass in another order |
 | `win32` | `test_tide_pipeline_golden[tide-search.decoy.txt]` | #785 | Spectra with the same precursor mass in another order |
 | `win32` | `test_tide_pipeline_golden[make-pin.pin]` | #785 | Spectra with the same precursor mass in another order |
+| `win32` | `test_k562_pipeline_golden[tide-search.target.txt]` | #788 | Proteins of a shared peptide in another order (and its flanking residues) |
+| `win32` | `test_k562_pipeline_golden[tide-search.decoy.txt]` | #788 | Proteins of a shared peptide in another order (and its flanking residues) |
+| `win32` | `test_k562_pipeline_golden[make-pin.pin]` | #788 | Proteins of a shared peptide in another order (and its flanking residues) |
+| `win32` | `test_k562_pipeline_golden[percolator.target.psms.txt]` | #788 | Proteins of a shared peptide in another order (and its flanking residues) |
 
 ## Expected passes
 
