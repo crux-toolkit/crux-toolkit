@@ -54,9 +54,21 @@ PLATFORM_XFAIL = {
     ("darwin-x86_64", "test_tide_pipeline_golden[tide-search.decoy.txt]"): "#784",
     ("darwin-x86_64", "test_tide_pipeline_golden[assign-confidence.target.txt]"): "#784",
     ("darwin-x86_64", "test_tide_pipeline_golden[make-pin.pin]"): "#784",
+    ("darwin-arm64", "test_k562_pipeline_golden[tide-search.target.txt]"): "#784",
+    ("darwin-arm64", "test_k562_pipeline_golden[tide-search.decoy.txt]"): "#784",
+    ("darwin-arm64", "test_k562_pipeline_golden[make-pin.pin]"): "#784",
+    ("darwin-arm64", "test_k562_pipeline_golden[percolator.target.psms.txt]"): "#784",
+    ("darwin-x86_64", "test_k562_pipeline_golden[tide-search.target.txt]"): "#784",
+    ("darwin-x86_64", "test_k562_pipeline_golden[tide-search.decoy.txt]"): "#784",
+    ("darwin-x86_64", "test_k562_pipeline_golden[make-pin.pin]"): "#784",
+    ("darwin-x86_64", "test_k562_pipeline_golden[percolator.target.psms.txt]"): "#784",
     ("win32", "test_tide_pipeline_golden[tide-search.target.txt]"): "#785",
     ("win32", "test_tide_pipeline_golden[tide-search.decoy.txt]"): "#785",
     ("win32", "test_tide_pipeline_golden[make-pin.pin]"): "#785",
+    ("win32", "test_k562_pipeline_golden[tide-search.target.txt]"): "#788",
+    ("win32", "test_k562_pipeline_golden[tide-search.decoy.txt]"): "#788",
+    ("win32", "test_k562_pipeline_golden[make-pin.pin]"): "#788",
+    ("win32", "test_k562_pipeline_golden[percolator.target.psms.txt]"): "#788",
 }
 
 
@@ -160,6 +172,46 @@ def tide_pipeline(crux, tmp_path_factory):
   for args in TIDE_PIPELINE:
     run_crux_in(crux, workdir, *args)
   return {name: workdir / rel for name, rel in TIDE_OUTPUTS.items()}
+
+
+# A second pipeline whose target and decoy candidate counts really differ
+# (#573): the full K562 mzML against the human FASTA. tide-index can't make
+# decoys for 17 low-complexity peptides, so at least one spectrum has one
+# fewer decoy candidate than target candidates. --top-match 1 keeps the
+# outputs small; crux percolator runs make-pin itself, with a fixed seed.
+K562_INPUTS = ("lfq-pipeline-human.fasta",
+               "20100614_Velos1_TaGe_SA_K562_3.mzML")
+K562_PIPELINE = [
+    ("tide-index", "--seed", "1", "--output-dir", "index-out",
+     "lfq-pipeline-human.fasta", "human-index"),
+    ("tide-search", "--num-threads", "1", "--mass-precision", "8",
+     "--top-match", "1", "--output-dir", "search-out",
+     "20100614_Velos1_TaGe_SA_K562_3.mzML", "human-index"),
+    ("make-pin", "--output-dir", "pin-out",
+     "search-out/tide-search.target.txt",
+     "search-out/tide-search.decoy.txt"),
+    ("percolator", "--seed", "1", "--output-dir", "percolator-out",
+     "search-out/tide-search.target.txt"),
+]
+K562_OUTPUTS = {
+    "tide-search.target.txt": "search-out/tide-search.target.txt",
+    "tide-search.decoy.txt": "search-out/tide-search.decoy.txt",
+    "make-pin.pin": "pin-out/make-pin.pin",
+    "percolator.target.psms.txt": "percolator-out/percolator.target.psms.txt",
+}
+
+
+@pytest.fixture(scope="session")
+def k562_pipeline(crux, tmp_path_factory):
+  """Run the K562 pipeline once per session; return {output name: path}."""
+  workdir = tmp_path_factory.mktemp("k562-pipeline")
+  for name in K562_INPUTS:
+    copy_smoke_input(workdir, name)
+  for args in K562_PIPELINE:
+    run_crux_in(crux, workdir, *args)
+  outputs = {name: workdir / rel for name, rel in K562_OUTPUTS.items()}
+  outputs["workdir"] = workdir
+  return outputs
 
 
 @pytest.fixture

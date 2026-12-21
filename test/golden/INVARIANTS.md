@@ -22,6 +22,8 @@ A check that applies to an output but can't find a column it needs fails; it doe
 
 For `make-pin.pin`, each feature is compared with the tide-search row it came from. The row is matched on label, scan, charge and rank from `SpecId`.
 
+`lnNumDSP` is the exception: a decoy's value comes from its spectrum's target row (same file, scan and charge), not its own. The decoy file reports the decoy candidate count, which can differ from the target count; a feature that differs by label lets Percolator learn the label (#573). A decoy whose spectrum has no target row fails the check.
+
 | Feature | Derived from |
 |---|---|
 | `ScanNr` | `scan` |
@@ -32,7 +34,7 @@ For `make-pin.pin`, each feature is compared with the tide-search row it came fr
 | `byIonsMatched`, `byIonsTotal`, `byIonsFraction` | the `b/y ions …` columns |
 | `PepLen` | length of `sequence` |
 | `Charge1`–`Charge3` | 1 if `charge` is that value, else 0 |
-| `lnNumDSP` | ln(`distinct matches/spectrum`) |
+| `lnNumDSP` | ln(`distinct matches/spectrum` of the spectrum's **target** row), for both labels (#573) |
 | `dM`, `absdM` | (`ExpMass` − `CalcMass`) / z, and its absolute value |
 
 Tolerances:
@@ -54,6 +56,8 @@ Each cell is one of:
 | `tide-search tsv` | applies | applies | n/a: no q-values | xfail #782 | applies |
 | `assign-confidence tsv` | applies | n/a: targets only | applies | xfail #782 | applies |
 | `make-pin pin` | applies | applies | n/a: no q-values | xfail #782 | n/a: no m/z column |
+| `make-pin pin (K562)` | applies | applies | n/a: no q-values | xfail #782 | n/a: no m/z column |
+| `percolator psms tsv (K562)` | applies | n/a: targets only | applies | n/a: no peptide mass column | n/a: no m/z column |
 
 `test_invariants.py` checks that this table matches `MATRIX` in `test_invariants_on_golden.py`.
 
@@ -64,6 +68,8 @@ Each cell is one of:
   - make-pin also recomputes `CalcMass` in single precision (`FLOAT_T` is `float` unless `USE_DOUBLES` is defined), which differs from tide-search's `peptide mass` by up to about 1.2e-4 Da.
 
 ## Notes on the outputs
+
+- **Two pipelines** (see `conftest.py`): the demo one (`demo.ms2`, `small-yeast.fasta`) and a K562 one (`20100614_Velos1_TaGe_SA_K562_3.mzML`, `lfq-pipeline-human.fasta`). In the K562 one, tide-index can't make decoys for 17 low-complexity human peptides, so scan 11602 (charge 2) has 7 target candidates and 6 decoy candidates. Before the #573 fix, make-pin wrote ln 7 for the target and ln 6 for the decoy, and `target_decoy_symmetry` failed there. In the demo pipeline the counts are equal on every spectrum, which is why the check couldn't see the bug.
 
 - **assign-confidence's score.** For tide-search input, assign-confidence computes q-values from `tailor score`, not XCorr. Its log says "Automatically detected score type: tailor score". So `monotone_qvalues` sorts by `tailor score`. Sorted by XCorr, the q-values aren't monotone, which is expected.
 - **Retention time.** assign-confidence writes `retention time` as `0.0000` even though tide-search wrote it (#716, #752). None of these checks covers that; the golden file records it.

@@ -260,8 +260,10 @@ PIN_DERIVATIONS = {
     "Charge1": (lambda t, p: float(int(t["charge"]) == 1), "exact"),
     "Charge2": (lambda t, p: float(int(t["charge"]) == 2), "exact"),
     "Charge3": (lambda t, p: float(int(t["charge"]) == 3), "exact"),
-    "lnNumDSP": (lambda t, p: math.log(float(t["distinct matches/spectrum"])),
-                 "rel"),
+    # Both labels use the spectrum's *target* candidate count (#573): the
+    # decoy file's own count can differ, and a feature that differs by
+    # label lets Percolator learn the label. Filled in by pin_symmetry.
+    "lnNumDSP": (lambda t, p: math.log(p["_target_count"]), "rel"),
     "dM": (lambda t, p: (float(p["ExpMass"]) - float(p["CalcMass"]))
            / _charge(p), "mass"),
     "absdM": (lambda t, p: abs(float(p["ExpMass"]) - float(p["CalcMass"]))
@@ -271,7 +273,8 @@ PIN_DERIVATIONS = {
 
 def pin_symmetry(pin, tide_target, tide_decoy):
   """make-pin features: finite for both labels, and each derived from its
-  tide-search row in the same way for targets and decoys."""
+  tide-search row in the same way for targets and decoys. lnNumDSP must
+  come from the target candidate count of the spectrum for both labels."""
   header, rows = pin
   missing = [c for c in ("SpecId", "Label", *PIN_DERIVATIONS)
              if c not in header]
@@ -282,6 +285,13 @@ def pin_symmetry(pin, tide_target, tide_decoy):
     for row in t_rows:
       d = dict(zip(t_head, row))
       tide[(label, d["scan"], d["charge"], d["xcorr rank"])] = d
+  # The target candidate count of each spectrum (file, scan, charge).
+  t_head, t_rows = tide_target
+  target_count = {}
+  for row in t_rows:
+    d = dict(zip(t_head, row))
+    target_count[(d.get("file", ""), d["scan"], d["charge"])] = float(
+        d["distinct matches/spectrum"])
   out = no_nan_inf(pin)
   counts = {"1": 0, "-1": 0}
   for r, row in enumerate(rows, start=2):
@@ -294,6 +304,13 @@ def pin_symmetry(pin, tide_target, tide_decoy):
     if t is None:
       out.append(f"{name} line {r}: no tide-search row for {p['SpecId']}")
       continue
+    count = target_count.get((p.get("filename", t.get("file", "")), scan,
+                              charge))
+    if count is None:
+      out.append(f"{name} line {r} ({p['SpecId']}): no target row for its "
+                 f"spectrum, so no target candidate count")
+      continue
+    p["_target_count"] = count
     for feature, (derive, kind) in PIN_DERIVATIONS.items():
       cell = p[feature]
       expected = derive(t, p)

@@ -82,6 +82,18 @@
     </ul>
     <h4>Minor changes</h4>
     <ul>
+      <li>20 December 2026: <code>make-pin</code> and <code>crux
+      percolator</code> now give each decoy PSM the
+      <code>lnNumDSP</code>/<code>lnNumSP</code> feature of its spectrum's
+      target PSMs (issue #573). With separate target and decoy search files,
+      the decoy file reports the decoy candidate count, which can differ from
+      the target count, for example when tide-index can't make a decoy for a
+      low-complexity peptide. The feature then differed by label, which lets
+      Percolator learn the label. Decoy rows of pin files, and Percolator
+      scores, can change slightly when the counts differ. A decoy PSM whose
+      spectrum has no target PSM is now an error. Concatenated searches,
+      where one count already covers both labels, are unchanged, and so is
+      tide-search output.</li>
       <li>20 December 2026: The pull-request and Ubuntu test builds cache the
       external dependencies in <code>ext/</code>, keyed on their versions, so
       later runs build only Crux. A new CMake option,
