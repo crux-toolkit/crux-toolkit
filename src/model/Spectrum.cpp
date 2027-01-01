@@ -24,6 +24,7 @@
 #include "io/MatchFileReader.h"
 #include "MSToolkit/Spectrum.h"
 #include "util/FileUtils.h"
+#include "util/RetentionTime.h"
 #include "util/StringUtils.h"
 
 using namespace std;
@@ -51,7 +52,7 @@ Spectrum::Spectrum() :
    iso_window_lower_mz_(0),
    iso_window_upper_mz_(0),
    ms1_scan_(0),
-   retention_time_(0.0)
+   retention_time_(RetentionTime::Unknown())
 {
   mz_peak_array_ = NULL;
 }
@@ -81,7 +82,7 @@ Spectrum::Spectrum (
    sorted_by_intensity_(false),
    has_mz_peak_array_(false),
    charge_state_assigned_(false),
-   retention_time_(0.0)
+   retention_time_(RetentionTime::Unknown())
  {
   mz_peak_array_ = NULL;
 
@@ -167,7 +168,8 @@ void Spectrum::print(FILE* file) ///< output file to print at -out
   for (size_t ez_idx = 0; ez_idx < ezstates_.size(); ez_idx++) {
     fprintf(file, "I\tEZ\t%d\t%.4f\t%.4f\t%.4f\n", ezstates_[ez_idx].getCharge(),
       ezstates_[ez_idx].getSinglyChargedMass(),
-      ezstates_[ez_idx].getRTime(),
+      // Readers of EZ lines split on whitespace, so the field needs a number.
+      RetentionTime::IsKnown(ezstates_[ez_idx].getRTime()) ? ezstates_[ez_idx].getRTime() : 0.0,
       ezstates_[ez_idx].getArea());
   }
 
@@ -366,7 +368,9 @@ bool Spectrum::parseMstoolkitSpectrum
   last_scan_ = mst_real_spectrum->getScanNumber();
   precursor_mz_ = mst_real_spectrum->getMZ();
 
-  retention_time_ = mst_real_spectrum->getRTime();
+  // MSToolkit returns 0 for a spectrum without a retention time.
+  const double rtime = mst_real_spectrum->getRTime();
+  retention_time_ = rtime != 0 ? rtime : RetentionTime::Unknown();
 
   // setfilename of empty spectrum
   filename_ = filename;
@@ -415,7 +419,8 @@ bool Spectrum::parsePwizSpecInfo(
   first_scan_ = firstScan;
   last_scan_ = lastScan;
 
-  // Get the retention time
+  // Get the retention time, if there is one
+  retention_time_ = RetentionTime::Unknown();
   //  MS_retention_time = 1000894,
   /// retention time: A time interval from the start of chromatography when an analyte exits a chromatographic column.
   if (pwiz_spectrum->hasCVParam(pwiz::msdata::MS_retention_time)) {   
@@ -1063,6 +1068,10 @@ const char* Spectrum::getFullFilename(){
 FLOAT_T Spectrum::getRTime() const {
 
   return retention_time_;
+}
+
+bool Spectrum::hasRTime() const {
+  return RetentionTime::IsKnown(retention_time_);
 }
 
   void Spectrum::setRTime(double retention_time){

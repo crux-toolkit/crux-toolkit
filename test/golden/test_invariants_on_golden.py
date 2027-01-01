@@ -118,7 +118,7 @@ def run_check(output, invariant, t):
       return inv.monotone_qvalues(perc, "q-value", "score")
   if output == "make-pin pin":
     if invariant == "no_nan_inf":
-      return inv.no_nan_inf(pin)
+      return inv.no_nan_inf(pin, allowed=inv.PIN_NAN_ALLOWED)
     if invariant == "target_decoy_symmetry":
       return inv.pin_symmetry(pin, target, decoy)
     if invariant == "peptide_mass":

@@ -79,6 +79,13 @@ class PercolatorApplication: public CruxApplication {
     const std::string& output_dir_to_overwrite = "", // added by Yang
     const std::string& app_name = "" // added by Andy
   );
+
+  /**
+   * Warn if no PSM in a pin file has a retention time. make-pin gives the
+   * same warning for the files it reads, so this is for pin files that
+   * come straight from the user or from Comet.
+   */
+  static void warnIfNoRetentionTimes(const std::string& pin);
   
 };
 

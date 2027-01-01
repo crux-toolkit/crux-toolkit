@@ -24,7 +24,7 @@ The row order is the order Crux writes. Golden runs pin anything that changes it
 
 - **Rounded output.** A number can't be compared more finely than it is written. For `abs_da`, `rel` and `qvalue`, the tolerance is never less than half a unit in the last decimal written in the golden value. With 8 decimals, that's 5e-9. Example: a `rel` value of `0.00000012` allows ±5e-9, not ±1.2e-13.
 - **Masses need precision.** Golden runs set `--mass-precision` high enough that the rounding is below 1e-6 Da: 7 or more, and the tests use 8. Otherwise the rounded-output rule would loosen `abs_da` to the default 4 decimals (±5e-5).
-- **NaN/Inf.** A NaN or Inf in any cell fails the comparison, unless that column's class is marked "NaN allowed" in the tables below. Then the other file must hold the same value. No column allows it yet. Each one that does needs a reason (mission invariant 4).
+- **NaN/Inf.** A NaN or Inf in any cell fails the comparison, unless that column's class is marked "NaN allowed" in the tables below. Then the other file must hold the same value. Only `rt` in the pin allows it. Each column that does needs a reason (mission invariant 4).
 - **Looser tolerances** need a written reason for that column in the tables below. "It differed on my machine" is not a reason.
 - **Unknown columns** fail the comparison. A new output column needs a class here and in `columns.py` before its golden file can pass.
 - **Updating golden files.** Only `pytest test/golden --crux <crux> --update-golden` changes them, and the PR that does it must explain the diff.
@@ -40,7 +40,7 @@ The row order is the order Crux writes. Golden runs pin anything that changes it
 | `file` | `exact` | Input file name, passed by relative name. |
 | `scan` | `exact` | Scan number from the spectrum file. |
 | `charge` | `exact` | Integer charge state. |
-| `retention time` | `rel` | Real value carried over from the spectrum file. |
+| `retention time` | `rel` | Real value carried over from the spectrum file; empty if the scan has none. |
 | `spectrum precursor m/z` | `abs_da` | Mass (m/z). |
 | `spectrum neutral mass` | `abs_da` | Mass (Da). |
 | `peptide mass` | `abs_da` | Mass (Da). |
@@ -72,7 +72,7 @@ The row order is the order Crux writes. Golden runs pin anything that changes it
 | `file` | `exact` | Input file name. |
 | `scan` | `exact` | Scan number. |
 | `charge` | `exact` | Integer charge state. |
-| `retention time` | `rel` | Real value. |
+| `retention time` | `rel` | Real value; empty if the scan has none. |
 | `spectrum precursor m/z` | `abs_da` | Mass (m/z). |
 | `spectrum neutral mass` | `abs_da` | Mass (Da). |
 | `peptide mass` | `abs_da` | Mass (Da). |
@@ -101,7 +101,7 @@ The row order is the order Crux writes. Golden runs pin anything that changes it
 | `Label` | `exact` | 1 for target, -1 for decoy. |
 | `filename` | `exact` | Input file name. |
 | `ScanNr` | `exact` | Scan number. |
-| `rt` | `rel` | Real value. |
+| `rt` | `rel` (NaN allowed) | Real value; `nan` if the scan has none, because Percolator stops on an empty field here. |
 | `ExpMass` | `abs_da` | Mass (Da, M+H). |
 | `CalcMass` | `abs_da` | Mass (Da, M+H). |
 | `deltLCn` | `rel` | Score difference. |
@@ -140,4 +140,4 @@ The row order is the order Crux writes. Golden runs pin anything that changes it
 | `posterior_error_prob` | `qvalue` | Posterior error probability; its rank order must hold, as for q-values. |
 | `peptide` | `exact` | Peptide with flanking residues. |
 | `proteinIds` | `exact` | Protein identifiers. |
-| `rt` | `rel` | Retention time. |
+| `rt` | `rel` | Retention time; empty if the scan has none. |

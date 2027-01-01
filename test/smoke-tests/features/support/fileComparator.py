@@ -10,8 +10,9 @@ def assertAndDie(condition, message):
         print ( PROG_NAME + ":" + message )
         sys.exit(1)
 
+# An empty or nan field only equals another empty or nan field.
 def diffFilter(d):
-    return (d["expected"] != d["actual"]) & ((pan.isna(d["expected"]) | pan.isna(d["actual"]))^True)
+    return (d["expected"] != d["actual"]) & ((pan.isna(d["expected"]) & pan.isna(d["actual"]))^True)
 
 def roundColumnToDecDigits(col, digits):
     exp = numpy.zeros(len(col))
@@ -24,6 +25,10 @@ def roundColumnToDecDigits(col, digits):
 def compareSorted(dataExpected, dataActual, precision):
     for colName in dataExpected.columns:
         assertAndDie(dataExpected[colName].dtype == dataActual[colName].dtype, "data types do not match for column {0}".format(colName))
+
+        missing = pan.isna(dataExpected[colName]) != pan.isna(dataActual[colName])
+        msg = "column {0} is missing a value in only one file at the line {1}"
+        assertAndDie(not missing.any(), msg.format(colName, missing.idxmax() if len(missing) > 0 else 0))
 
         if dataExpected[colName].dtype == float:
             roundExpected = roundColumnToDecDigits(dataExpected[colName], precision)
@@ -43,7 +48,9 @@ class ComparableRow(object):
         self.row_data = row
         comp_data = []
         for val in row:
-            if "dtype" in dir(val) and val.dtype == float:
+            if pan.isna(val):
+                comp_data.append(None) # nan != nan, and its hash can vary
+            elif "dtype" in dir(val) and val.dtype == float:
                 comp_data.append(self.roundToDecDigit(val, precision))
             else:
                 comp_data.append(val)

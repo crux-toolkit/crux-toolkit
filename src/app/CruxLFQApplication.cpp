@@ -19,6 +19,8 @@
 #include "model/Peptide.h"
 #include "util/FileUtils.h"
 #include "util/Params.h"
+#include "util/RetentionTime.h"
+#include "util/StringUtils.h"
 #include "util/crux-utils.h"
 
 using std::list;
@@ -325,7 +327,8 @@ IndexedSpectralResults CruxLFQApplication::indexedMassSpectralPeaks(Crux::Spectr
     int scanIndex = 0;
     for (auto spectrum = spectrum_collection->begin(); spectrum != spectrum_collection->end(); ++spectrum) {
         if (*spectrum != nullptr) {
-            double retentionTime = (*spectrum)->getRTime();
+            // 0 if unknown: MSToolkit can't tell that from a first scan at 0.
+            double retentionTime = (*spectrum)->hasRTime() ? (*spectrum)->getRTime() : 0;
             int nativeScanNumber = (*spectrum)->getFirstScan();  // Native scan number from mzML
             for (auto peak = (*spectrum)->begin(); peak != (*spectrum)->end(); ++peak) {
                 if (*peak != nullptr) {
@@ -585,14 +588,9 @@ vector<PSM> CruxLFQApplication::create_percolator_psm(const string& psm_file) {
     int line_number = 1;
     while (std::getline(file, line)) {
         line_number++;
-        std::istringstream iss(line);
-        std::vector<std::string> tokens;
-        std::string token;
-
-        // Split line by tabs
-        while (std::getline(iss, token, '\t')) {
-            tokens.push_back(token);
-        }
+        // Split line by tabs, keeping an empty last field: the retention time
+        // is last, and it is empty if unknown.
+        std::vector<std::string> tokens = StringUtils::Split(line, '\t');
 
         // Debug output for the failing line
         if (tokens.size() != 8) {
@@ -615,7 +613,10 @@ vector<PSM> CruxLFQApplication::create_percolator_psm(const string& psm_file) {
         q_value = std::stod(tokens[3]);
         sequence_col = tokens[5];
         protein_id = tokens[6];
-        retention_time = std::stod(tokens.back());
+        if (!RetentionTime::TryParse(tokens.back(), &retention_time)) {
+            carp(CARP_FATAL, "Invalid retention time '%s' on line %d of the PSM file.",
+                 tokens.back().c_str(), line_number);
+        }
 
         // const char* booleanText = filtered ? "true" : "false";
 

@@ -27,7 +27,7 @@ using google::protobuf::uint64;
 Spectrum::Spectrum(const pb::Spectrum& spec) {
   spectrum_number_ = spec.scan_id();
   precursor_m_z_ = spec.precursor_m_z();
-  rtime_ = spec.rtime();
+  rtime_ = spec.has_rtime() ? spec.rtime() : RetentionTime::Unknown();
   for (int i = 0; i < spec.charge_state_size(); ++i)
     charge_states_.push_back(spec.charge_state(i));
   int size = spec.peak_m_z_size();
@@ -108,7 +108,8 @@ void Spectrum::FillPB(pb::Spectrum* spec) {
   spec->set_scan_id(spectrum_number_);
   if (precursor_m_z_ > 0)
     spec->set_precursor_m_z(precursor_m_z_);
-  spec->set_rtime(rtime_);
+  if (HasRTime())
+    spec->set_rtime(rtime_);
   for (int i = 0; i < NumChargeStates(); ++i)
     spec->add_charge_state(ChargeState(i));
   int size = peak_m_z_.size();

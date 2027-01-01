@@ -24,6 +24,7 @@
 #include "ChromatographicPeak.h"
 #include "Results.h"
 #include "csv.h"
+#include "util/RetentionTime.h"
 
 using std::pair;
 using std::string;
@@ -44,7 +45,7 @@ vector<PSM> create_psm(const string& psm_file) {
 
     vector<PSM> psm_data;
 
-    string sequence_col, modifications_col, unmodified_sequence, protein_id, psm_id, file_col;
+    string sequence_col, modifications_col, unmodified_sequence, protein_id, psm_id, file_col, retention_time_text;
     int scan_col, charge_col;
     double peptide_mass_col, spectrum_precursor_mz_col, spectrum_neutral_mass_col, q_value, retention_time;
 
@@ -70,12 +71,16 @@ vector<PSM> create_psm(const string& psm_file) {
                                         sequence_col,
                                         unmodified_sequence,
                                         spectrum_neutral_mass_col,
-                                        retention_time,
+                                        retention_time_text,
                                         q_value,
                                         protein_id,
                                         file_col)) {
             if (!filtered && q_value > q_value_threshold) {
                 continue;
+            }
+            if (!RetentionTime::TryParse(retention_time_text, &retention_time)) {
+                carp(CARP_FATAL, "Invalid retention time '%s' for scan %d in the PSM file.",
+                     retention_time_text.c_str(), scan_col);
             }
             if (is_rt_seconds) {
                 retention_time = retention_time / 60.0;

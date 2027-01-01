@@ -21,6 +21,7 @@
 #include <boost/filesystem.hpp>
 #include "util/Params.h"
 #include "util/FileUtils.h"
+#include "util/RetentionTime.h"
 #include "util/StringUtils.h"
 #include "util/MathUtil.h"
 #include "MassHandler.h"
@@ -277,7 +278,8 @@ void PinWriter::printPSM(
       else { fields.push_back(StringUtils::ToString(spectrum->getFirstScan()));  }
 
     }else if (feature == "rt") {
-      fields.push_back(StringUtils::ToString(spectrum->getRTime(), precision_));
+      // Percolator stops on an empty rt field, but accepts nan.
+      fields.push_back(RetentionTime::ToString(spectrum->getRTime(), precision_, "nan"));
     }else if (feature == "ExpMass") {
       fields.push_back(StringUtils::ToString(obsMass, mass_precision_));
     } else if (feature == "CalcMass") {
