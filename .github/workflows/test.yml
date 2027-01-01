@@ -16,12 +16,28 @@ jobs:
       - name: checkout-repository    
         uses: actions/checkout@v6
       
-      - name: Set up cache for build directory
-        uses: actions/cache@v4
+      # The built ext/ dependencies are cached the same way as in pr.yml:
+      # an exact key on everything under ext/, the runner image and the
+      # build type, reused with -DCRUX_PREBUILT_EXT=ON. (This replaces a
+      # cache of the whole build directory keyed by branch name, which
+      # could reuse dependencies built from different pins.)
+      - name: ext/ cache key
+        id: ext-key
+        shell: bash
+        run: |
+          echo "key=ext-v1-ubuntu-22.04-$ImageVersion-$BUILD_TYPE-na-${{ hashFiles('ext/**') }}" >> "$GITHUB_OUTPUT"
+
+      - name: Restore ext/ cache
+        id: ext-cache
+        uses: actions/cache/restore@v5
         with:
+          key: ${{ steps.ext-key.outputs.key }}
           path: |
-            ${{runner.workspace}}/build
-          key: build-artifacts-${{ runner.os }}-${{ github.ref_name }}
+            ${{ runner.workspace }}/build/ext
+            !${{ runner.workspace }}/build/ext/**/*.o
+            !${{ runner.workspace }}/build/ext/**/*.tar.gz
+            !${{ runner.workspace }}/build/ext/**/*.tar.bz2
+            !${{ runner.workspace }}/build/ext/downloads
 
       - name: Get short git sha
         shell: bash
@@ -34,8 +50,21 @@ jobs:
               cmake -E make_directory "${{runner.workspace}}/build"
               cd "${{runner.workspace}}/build"
               echo Configuring in $(pwd)
-              cmake -G "Ninja" "${{github.workspace}}" -DCMAKE_BUILD_TYPE=$BUILD_TYPE -DCRUX_BUILD_TESTS=ON
+              cmake -G "Ninja" "${{github.workspace}}" -DCMAKE_BUILD_TYPE=$BUILD_TYPE -DCRUX_BUILD_TESTS=ON \
+                -DCRUX_PREBUILT_EXT=${{ steps.ext-cache.outputs.cache-hit == 'true' && 'ON' || 'OFF' }}
               cmake --build . --target package
+
+      - name: Save ext/ cache
+        if: steps.ext-cache.outputs.cache-hit != 'true'
+        uses: actions/cache/save@v5
+        with:
+          key: ${{ steps.ext-key.outputs.key }}
+          path: |
+            ${{ runner.workspace }}/build/ext
+            !${{ runner.workspace }}/build/ext/**/*.o
+            !${{ runner.workspace }}/build/ext/**/*.tar.gz
+            !${{ runner.workspace }}/build/ext/**/*.tar.bz2
+            !${{ runner.workspace }}/build/ext/downloads
 
       - name: Unit tests
         shell: bash

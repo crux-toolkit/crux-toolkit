@@ -5,9 +5,18 @@ name: PR checks on all platforms
 # outputs differ from the golden files beyond TOLERANCES.md fails the PR,
 # except for known differences recorded in test/golden/PLATFORMS.md.
 # Releases are still built by main.yml.
+#
+# The built ext/ dependencies are cached, keyed by everything under ext/
+# (the dependency pins and patches), the runner OS and image, the build type
+# and the vendor-library setting. On an exact hit, configure passes
+# -DCRUX_PREBUILT_EXT=ON and nothing in ext/ is rebuilt. Caches written by a
+# PR are only visible to that PR; the push to master seeds the cache that
+# every new PR starts from. To force a cold build, bump EXT_CACHE_VERSION.
 
 on:
   pull_request:
+  push:
+    branches: [master]
   workflow_dispatch:
 
 concurrency:
@@ -16,6 +25,7 @@ concurrency:
 
 env:
   BUILD_TYPE: Release
+  EXT_CACHE_VERSION: v1
 
 jobs:
   build-and-test:
@@ -35,6 +45,29 @@ jobs:
         with:
           python-version: '3.12'
 
+      - name: ext/ cache key
+        id: ext-key
+        shell: bash
+        run: |
+          # ImageVersion changes when the runner image (and its compilers)
+          # is updated, so a new image never reuses old object code.
+          vendor=$([ "$RUNNER_OS" = Windows ] && echo novendor || echo na)
+          echo "key=ext-$EXT_CACHE_VERSION-${{ matrix.os }}-$ImageVersion-$BUILD_TYPE-$vendor-${{ hashFiles('ext/**') }}" >> "$GITHUB_OUTPUT"
+
+      - name: Restore ext/ cache
+        id: ext-cache
+        uses: actions/cache/restore@v5
+        with:
+          # No restore-keys: only an exact match of the pins may be reused.
+          key: ${{ steps.ext-key.outputs.key }}
+          path: |
+            ${{ runner.workspace }}/build/ext
+            !${{ runner.workspace }}/build/ext/**/*.o
+            !${{ runner.workspace }}/build/ext/**/*.obj
+            !${{ runner.workspace }}/build/ext/**/*.tar.gz
+            !${{ runner.workspace }}/build/ext/**/*.tar.bz2
+            !${{ runner.workspace }}/build/ext/downloads
+
       - name: Install Ninja (Ubuntu)
         if: runner.os == 'Linux'
         run: sudo apt-get install -y ninja-build
@@ -50,7 +83,8 @@ jobs:
           cmake -E make_directory "${{ runner.workspace }}/build"
           cd "${{ runner.workspace }}/build"
           cmake "${{ github.workspace }}" -G Ninja \
-            -DCMAKE_BUILD_TYPE=$BUILD_TYPE -DCRUX_BUILD_TESTS=ON
+            -DCMAKE_BUILD_TYPE=$BUILD_TYPE -DCRUX_BUILD_TESTS=ON \
+            -DCRUX_PREBUILT_EXT=${{ steps.ext-cache.outputs.cache-hit == 'true' && 'ON' || 'OFF' }}
 
       - name: Install unzip (Windows)
         # ext/CMakeLists.txt unpacks the MSToolkit patch with unzip, which
@@ -93,13 +127,28 @@ jobs:
           cmake -E make_directory "${{ runner.workspace }}/build"
           cd "${{ runner.workspace }}/build"
           cmake "${{ github.workspace }}" -G "Visual Studio 17 2022" -A x64 \
-            -DCRUX_BUILD_TESTS=ON -DINCLUDE_VENDOR_LIBRARIES=OFF
+            -DCRUX_BUILD_TESTS=ON -DINCLUDE_VENDOR_LIBRARIES=OFF \
+            -DCRUX_PREBUILT_EXT=${{ steps.ext-cache.outputs.cache-hit == 'true' && 'ON' || 'OFF' }}
 
       - name: Build
         shell: bash
         run: |
           cd "${{ runner.workspace }}/build"
           cmake --build . --config $BUILD_TYPE
+
+      - name: Save ext/ cache
+        # Only after a complete build, so a half-built ext/ is never saved.
+        if: steps.ext-cache.outputs.cache-hit != 'true'
+        uses: actions/cache/save@v5
+        with:
+          key: ${{ steps.ext-key.outputs.key }}
+          path: |
+            ${{ runner.workspace }}/build/ext
+            !${{ runner.workspace }}/build/ext/**/*.o
+            !${{ runner.workspace }}/build/ext/**/*.obj
+            !${{ runner.workspace }}/build/ext/**/*.tar.gz
+            !${{ runner.workspace }}/build/ext/**/*.tar.bz2
+            !${{ runner.workspace }}/build/ext/downloads
 
       - name: Unit tests (ctest)
         shell: bash
