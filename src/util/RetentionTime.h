@@ -8,8 +8,9 @@
 #include "StringUtils.h"
 
 /**
- * Retention times that may be unknown. Spectra hold an unknown retention time
- * as NaN. This class is the one place that makes, tests, reads and writes it,
+ * Retention times that may be unknown. Inside Crux they are in minutes: readers
+ * convert to minutes, and writers of formats that define another unit convert
+ * back (#753). Spectra hold an unknown retention time as NaN. This class is the one place that makes, tests, reads and writes it,
  * so that it never reaches an output as 0 or as whatever text the platform
  * uses for NaN.
  */
@@ -18,6 +19,10 @@ class RetentionTime {
   static double Unknown() {
     return std::numeric_limits<double>::quiet_NaN();
   }
+
+  // Both keep an unknown retention time unknown.
+  static double FromSeconds(double seconds) { return seconds / 60; }
+  static double ToSeconds(double rt) { return rt * 60; }
 
   static bool IsKnown(double rt) { return !std::isnan(rt); }
 

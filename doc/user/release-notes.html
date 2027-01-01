@@ -83,6 +83,22 @@
     <h4>Minor changes</h4>
     <ul>
 	  <li>29 December 2026: Updated to Comet 2026.03.1. </li>
+      <li>1 January 2027: Retention times are now in minutes in all
+      tab-delimited and pin files, whatever the input format (issue #753).
+      Before, <code>tide-search</code> and the commands that read its output
+      gave seconds for ms2, MGF and mzXML input, and the file's own unit for
+      mzML. <strong>Values from ms2, MGF and mzXML input, from mzML files
+      that use seconds, and from <code>.pep.xml</code> input to
+      <code>make-pin</code> and <code>crux percolator</code> are now 60 times
+      smaller.</strong> Values from mzML files in minutes are unchanged. mzTab
+      and Percolator's pepXML define the field in seconds, and now have
+      seconds for every input. <code>crux lfq</code> now works with mzML files
+      that use seconds. An mzML retention time whose unit is not a unit of
+      time is an error. Column names are unchanged, so results and
+      <code>.spectrumrecords</code> files that an older version made with
+      seconds are read as minutes: rerun the search, or use
+      <code>--is-rt-seconds T</code> in <code>crux lfq</code>. Scores and
+      q-values are unchanged.</li>
       <li>1 January 2027: An unknown retention time is now written as an empty
       field instead of 0 or <code>nan</code> (issues #716 and #752). This
       changes the <code>retention time</code> column of

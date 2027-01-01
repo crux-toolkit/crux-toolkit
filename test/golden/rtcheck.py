@@ -4,14 +4,12 @@ The spectrum file is read here with the standard library only, so the check
 doesn't depend on any of Crux's readers. A scan without a retention time
 must be reported as unknown, never as 0 or another number (#716, #752).
 
-Units: Crux reports seconds for ms2 input (the file has minutes) and
-minutes for mzML input. That is #753; here it is only recorded, as SCALE.
+Retention times are in minutes here, as in Crux's tab-delimited and pin
+files (#753). Compare mzTab and pepXML, which use seconds, with in_seconds().
 """
 import xml.etree.ElementTree as ET
 
 from compare import REL, _float
-
-SCALE = {"ms2": 60.0, "mzML": 1.0}
 
 # How each kind of output writes an unknown retention time. Percolator
 # stops on an empty field in a pin.
@@ -25,7 +23,7 @@ class Mismatch(AssertionError):
 
 
 def read_ms2(path):
-  """Return {scan: retention time in Crux's unit, or None if absent}."""
+  """Return {scan: retention time in minutes, or None if absent}."""
   times, scan = {}, None
   with open(path) as f:
     for line in f:
@@ -33,7 +31,7 @@ def read_ms2(path):
         scan = int(line.split("\t")[1])
         times[scan] = None
       elif line.startswith("I\tRTime\t"):
-        times[scan] = float(line.split("\t")[2]) * SCALE["ms2"]
+        times[scan] = float(line.split("\t")[2])
   return times
 
 
@@ -51,9 +49,22 @@ def read_mzml(path):
       if cv.get("accession") == "MS:1000016":
         if cv.get("unitName") != "minute":
           raise ValueError(f"scan {scan}: unit {cv.get('unitName')!r}")
-        times[scan] = float(cv.get("value")) * SCALE["mzML"]
+        times[scan] = float(cv.get("value"))
     spectrum.clear()
   return times
+
+
+def in_seconds(times):
+  return {scan: t if t is None else t * 60 for scan, t in times.items()}
+
+
+def read_mztab(outdir):
+  """(scan, retention time) pairs of the target mzTab file in outdir."""
+  table = [line.split("\t") for path in outdir.glob("*target*.mzTab")
+           for line in path.read_text().splitlines()
+           if line.startswith(("PSH", "PSM"))]
+  rt, ref = (table[0].index(c) for c in ("retention_time", "spectra_ref"))
+  return [(int(row[ref].rsplit("=", 1)[1]), row[rt]) for row in table[1:]]
 
 
 def _half_unit(text):

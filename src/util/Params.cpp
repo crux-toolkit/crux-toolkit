@@ -2273,7 +2273,7 @@ InitStringParam("protein-name-separator", ",",
                   "The format of the PSM file. Possible options are; assign-confidence and percolator. Default = assign-confidence.",
                   "Used by LFQ.", true);
   InitBoolParam("is-rt-seconds", false,
-                "Indicate whether retention time is in seconds or minutes (T) or not (F).  Default = F.",
+                "Read the retention times in the PSM file as seconds (T) or minutes (F). Crux writes minutes, but older versions wrote seconds for ms2, MGF and mzXML input.  Default = F.",
                 "Used by LFQ.", true);
   InitBoolParam("is-psm-filtered", false,
                 "Indicate whether the PSM file is filtered or not (T) or not (F).  Default = F.",

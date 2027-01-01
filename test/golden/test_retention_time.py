@@ -48,7 +48,7 @@ def test_reads_ms2(demo_times):
   assert len(demo_times) == 150
   assert sum(t is not None for t in demo_times.values()) == 76
   assert demo_times[10] is None
-  assert demo_times[12] == pytest.approx(3.4861 * 60)
+  assert demo_times[12] == pytest.approx(3.4861)
 
 
 def test_reads_mzml(k562_times):
@@ -133,7 +133,7 @@ def test_percolator_input_without_times(crux, comet_search, demo_times, name):
 def test_percolator_on_comet_pepxml(crux, comet_search, demo_times):
   """Comet rounds retention_time_sec to 0.1 s and leaves it out if absent."""
   rows, warned = _percolator(crux, comet_search, "comet.pep.xml")
-  rtcheck.check(rows, demo_times, slack=0.05)
+  rtcheck.check(rows, demo_times, slack=0.05 / 60)
   assert warned == 0
 
 
@@ -210,12 +210,8 @@ def test_mztab_unknown_is_null(crux, demo_times, tmp_path):
     copy_smoke_input(tmp_path, name)
   run_crux_in(crux, tmp_path, "tide-search", "--mztab-output", "T",
               "--output-dir", "out", "demo.ms2", "small-yeast.fasta")
-  table = [line.split("\t") for path in (tmp_path / "out").glob("*target*.mzTab")
-           for line in path.read_text().splitlines()
-           if line.startswith(("PSH", "PSM"))]
-  rt, ref = (table[0].index(c) for c in ("retention_time", "spectra_ref"))
-  rtcheck.check([(int(row[ref].rsplit("=", 1)[1]), row[rt])
-                 for row in table[1:]], demo_times, unknown="null")
+  rtcheck.check(rtcheck.read_mztab(tmp_path / "out"),
+                rtcheck.in_seconds(demo_times), unknown="null")
 
 
 def test_percolator_pepxml_leaves_out_unknown(crux, tmp_path):
@@ -237,4 +233,6 @@ def test_percolator_pepxml_leaves_out_unknown(crux, tmp_path):
            (re.findall(r'retention_time_sec="([^"]*)"', query) or [""])[0])
           for query in re.findall(r"<spectrum_query [^>]*>", pepxml)]
   assert {text == "" for _, text in rows} == {True, False}
-  rtcheck.check(rows, rtcheck.read_ms2(tmp_path / "half.ms2"))
+  # Percolator gets minutes with 4 decimals, so the seconds can be 0.003 off.
+  rtcheck.check(rows, rtcheck.in_seconds(
+      rtcheck.read_ms2(tmp_path / "half.ms2")), slack=0.003)

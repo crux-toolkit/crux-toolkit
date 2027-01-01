@@ -66,3 +66,11 @@ TEST(RetentionTimeTest, SpectrumRecordsRoundTrip) {
   EXPECT_TRUE(pb_spectrum.has_rtime());
   EXPECT_TRUE(Spectrum(pb_spectrum).HasRTime());
 }
+
+// Retention times are in minutes inside Crux (#753).
+TEST(RetentionTimeTest, Seconds) {
+  EXPECT_DOUBLE_EQ(RetentionTime::FromSeconds(644.634), 10.7439);
+  EXPECT_DOUBLE_EQ(RetentionTime::ToSeconds(10.7439), 644.634);
+  EXPECT_FALSE(RetentionTime::IsKnown(RetentionTime::FromSeconds(RetentionTime::Unknown())));
+  EXPECT_FALSE(RetentionTime::IsKnown(RetentionTime::ToSeconds(RetentionTime::Unknown())));
+}

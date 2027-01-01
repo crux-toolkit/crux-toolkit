@@ -235,6 +235,7 @@ void PepXMLReader::spectrumQueryOpen(
         carp(CARP_FATAL, "Invalid retention_time_sec '%s' in spectrum_query.",
              attr[i+1]);
       }
+      retention_time = RetentionTime::FromSeconds(retention_time);
     }
   }
 

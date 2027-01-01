@@ -56,7 +56,7 @@ class Spectrum {
 
   int SpectrumNumber() const { return spectrum_number_; }
   double PrecursorMZ() const { return precursor_m_z_; }
-  double RTime() const { return rtime_; }  // NaN if unknown
+  double RTime() const { return rtime_; }  // in minutes, NaN if unknown
   bool HasRTime() const { return RetentionTime::IsKnown(rtime_); }
 
   int NumChargeStates() const { return charge_states_.size(); }

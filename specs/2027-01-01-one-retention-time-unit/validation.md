@@ -43,3 +43,26 @@ How to know this phase is done and `one-retention-time-unit` can merge into `exp
 ## Merge criteria
 
 All checks above pass, with results recorded here. If one fails, fix it on the branch and check again. The stack merges bottom-up, so #791 and everything below it merge first. The next roadmap phase after this is 9 (#435, #453).
+
+## Results
+
+Local checks on Linux, 2027-01-01. CI on four platforms and the red run are still to do.
+
+| Check | Result |
+|---|---|
+| 1. Readers | PASS. ms2, MGF, mzXML, mzML in minutes and mzML in seconds give the same times, with `pwiz` and `mstoolkit`. SQT, `comet.pep.xml` and the error for a unit that isn't a time also pass. |
+| 2. Writers | PASS. The scan-by-scan check has one unit. Percolator's `retention_time_sec` can be 0.003 s off in `crux pipeline`, because `tide-search` writes minutes with 4 decimals. |
+| 3. `crux lfq` | PASS. Identical output for mzML in minutes and in seconds, and for a PSM file in seconds with `--is-rt-seconds T`. |
+| 4. Nothing else changes | PASS. Binaries from before and after, on the demo, K562 and three Comet inputs: only retention time cells differ in Percolator's PSM and peptide files, each by a factor of 60. K562 (mzML in minutes) doesn't change at all. `diameter` smoke tests pass with unchanged expected files. |
+| 5. The checks can fail | PASS locally: with the binary from #791, 7 of the 14 tests in `test_retention_time_units.py` fail, 5 of them by a factor of 60. |
+| 6. Platforms and docs | Linux: `ctest` 71/71, golden 111 passed and 6 expected failures, smoke 135/135. Docs written. |
+
+Changes from the plan:
+
+- **The test inputs are written by `rtinputs.py` when the tests run,** not committed as files. There is nothing to keep in step with the script.
+- **The fix and its tests are one commit,** without a separate commit of expected failures. The run on the #791 binary shows that the tests fail without the fix.
+- **Ten expected files keep their numbers,** because their inputs are result files from an older Crux.
+
+Found on the way, not part of this phase:
+
+- **`crux lfq` results depend on the spectrum file's path.** When two peptides fit the same peak, the order of an `unordered_set`, whose hash includes the path, decides which one gets it. On the K562 file, EGVVECSFVK and EYQELMNVK swap an intensity of 691907 when the file is in another folder. The binary from #791 does it too. The lfq test uses the same path in every run.
