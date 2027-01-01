@@ -40,6 +40,21 @@ until the marker is removed from both `INVARIANTS.md` and `MATRIX` in
 `test_invariants_on_golden.py`. To add an output, add its row to both
 places and wire its checks in `run_check()`.
 
+## PR CI
+
+Every pull request runs these tests on four platforms, after building Crux
+and running `ctest`: Linux, macOS on Apple silicon and Intel, and Windows
+(`.github/workflows/pr.yml`). Every platform uses the same golden files and
+tolerances.
+
+A test that fails on one platform because of a known bug is a strict
+expected failure on that platform only. [`PLATFORMS.md`](PLATFORMS.md)
+lists them, and `PLATFORM_XFAIL` in `conftest.py` must match it
+(`test_platforms.py` checks this). To see a platform's expected failures
+from another machine, set `CRUX_GOLDEN_PLATFORM` (for example
+`darwin-arm64`). When a test fails, the job uploads its outputs as
+`test-outputs-<os>`.
+
 ## Update golden files
 
 ```sh

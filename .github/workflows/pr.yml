@@ -1,0 +1,131 @@
+name: PR checks on all platforms
+
+# Builds Crux with the unit tests on every supported platform and runs
+# ctest and the golden-output tests (test/golden). Any platform whose
+# outputs differ from the golden files beyond TOLERANCES.md fails the PR,
+# except for known differences recorded in test/golden/PLATFORMS.md.
+# Releases are still built by main.yml.
+
+on:
+  pull_request:
+  workflow_dispatch:
+
+concurrency:
+  group: pr-checks-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  BUILD_TYPE: Release
+
+jobs:
+  build-and-test:
+    name: Build and test (${{ matrix.os }})
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-22.04, macos-15, macos-15-intel, windows-2022]
+    runs-on: ${{ matrix.os }}
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v6
+
+      - name: Set up Python
+        uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+
+      - name: Install Ninja (Ubuntu)
+        if: runner.os == 'Linux'
+        run: sudo apt-get install -y ninja-build
+
+      - name: Install Ninja (macOS)
+        if: runner.os == 'macOS'
+        run: brew install ninja
+
+      - name: Configure (Ubuntu, macOS)
+        if: runner.os != 'Windows'
+        shell: bash
+        run: |
+          cmake -E make_directory "${{ runner.workspace }}/build"
+          cd "${{ runner.workspace }}/build"
+          cmake "${{ github.workspace }}" -G Ninja \
+            -DCMAKE_BUILD_TYPE=$BUILD_TYPE -DCRUX_BUILD_TESTS=ON
+
+      - name: Install unzip (Windows)
+        # ext/CMakeLists.txt unpacks the MSToolkit patch with unzip, which
+        # the Visual Studio build's shell doesn't have on the runner.
+        if: runner.os == 'Windows'
+        run: choco install unzip -y
+
+      - name: Register Thermo MSFileReader (Windows)
+        # MSToolkit's MSReader.h #imports the MSFileReader type library, so
+        # it must be registered to compile even without vendor libraries.
+        # Same download and DLLs as the release build in main.yml.
+        if: runner.os == 'Windows'
+        shell: powershell
+        run: |
+          # The MSFileReader DLLs need old Visual C++ runtimes (regsvr32
+          # exits 3, "can't load", without them). Hosted runners run as
+          # administrator, so no gsudo is needed.
+          choco install vcredist-all -y --no-progress
+          cmake -E make_directory "${{ runner.workspace }}/thermo"
+          cd "${{ runner.workspace }}/thermo"
+          C:\msys64\usr\bin\wget.exe -q http://noble.gs.washington.edu/crux-downloads/Thermo.zip
+          unzip -q -P iacceptthelicense Thermo.zip -d dlls
+          # Only XRawfile2 holds the type library MSToolkit imports. The
+          # other two are not COM servers on this runner (regsvr32 exit 4,
+          # no DllRegisterServer), so they are tried but not required.
+          foreach ($dll in "XRawfile2_x64.dll", "fregistry_x64.dll", "Fileio_x64.dll") {
+            $p = Start-Process regsvr32 -Wait -PassThru `
+              -ArgumentList "/s", (Resolve-Path "dlls\Thermo\MSFileReader\$dll").Path
+            Write-Host "regsvr32 $dll exit code $($p.ExitCode)"
+            if ($p.ExitCode -ne 0 -and $dll -eq "XRawfile2_x64.dll") {
+              Write-Error "regsvr32 $dll failed"
+              exit 1
+            }
+          }
+
+      - name: Configure (Windows)
+        if: runner.os == 'Windows'
+        shell: bash
+        run: |
+          cmake -E make_directory "${{ runner.workspace }}/build"
+          cd "${{ runner.workspace }}/build"
+          cmake "${{ github.workspace }}" -G "Visual Studio 17 2022" -A x64 \
+            -DCRUX_BUILD_TESTS=ON -DINCLUDE_VENDOR_LIBRARIES=OFF
+
+      - name: Build
+        shell: bash
+        run: |
+          cd "${{ runner.workspace }}/build"
+          cmake --build . --config $BUILD_TYPE
+
+      - name: Unit tests (ctest)
+        shell: bash
+        run: |
+          cd "${{ runner.workspace }}/build"
+          ctest --output-on-failure -C $BUILD_TYPE
+
+      - name: Golden-output tests
+        if: success() || failure()
+        shell: bash
+        run: |
+          build="${{ runner.workspace }}/build"
+          crux="$build/src/crux"
+          [ -f "$build/src/$BUILD_TYPE/crux.exe" ] && crux="$build/src/$BUILD_TYPE/crux.exe"
+          pip install -r test/golden/requirements.txt
+          pytest test/golden -v -p no:cacheprovider --crux="$crux" \
+            --basetemp="${{ runner.workspace }}/golden-tmp" \
+            --junitxml="${{ runner.workspace }}/golden-junit.xml"
+
+      - name: Upload test outputs on failure
+        if: failure()
+        uses: actions/upload-artifact@v6
+        with:
+          name: test-outputs-${{ matrix.os }}
+          path: |
+            ${{ runner.workspace }}/golden-tmp
+            ${{ runner.workspace }}/golden-junit.xml
+            ${{ runner.workspace }}/build/Testing/Temporary/LastTest.log
+          if-no-files-found: ignore
