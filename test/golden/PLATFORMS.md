@@ -23,6 +23,22 @@ Never add a per-platform golden file or loosen a tolerance to make a platform pa
 | `darwin-x86_64` | `test_tide_pipeline_golden[tide-search.target.txt]` | #785 | Spectra with the same precursor mass in another order |
 | `darwin-x86_64` | `test_tide_pipeline_golden[tide-search.decoy.txt]` | #785 | Spectra with the same precursor mass in another order |
 | `darwin-x86_64` | `test_tide_pipeline_golden[make-pin.pin]` | #785 | Spectra with the same precursor mass in another order |
+| `darwin-arm64` | `test_k562_pipeline_golden[tide-search.target.txt]` | #788 | Proteins of a shared peptide in another order (and its flanking residues); one tie, see below |
+| `darwin-arm64` | `test_k562_pipeline_golden[tide-search.decoy.txt]` | #788 | Proteins of a shared peptide in another order (and its flanking residues) |
+| `darwin-arm64` | `test_k562_pipeline_golden[make-pin.pin]` | #788 | Proteins of a shared peptide in another order (and its flanking residues); one tie, see below |
+| `darwin-arm64` | `test_k562_pipeline_golden[percolator.target.psms.txt]` | #788 | Proteins of a shared peptide in another order (and its flanking residues); one tie, see below |
+| `darwin-x86_64` | `test_k562_pipeline_golden[tide-search.target.txt]` | #788 | Proteins of a shared peptide in another order (and its flanking residues); one tie, see below |
+| `darwin-x86_64` | `test_k562_pipeline_golden[tide-search.decoy.txt]` | #788 | Proteins of a shared peptide in another order (and its flanking residues) |
+| `darwin-x86_64` | `test_k562_pipeline_golden[make-pin.pin]` | #788 | Proteins of a shared peptide in another order (and its flanking residues); one tie, see below |
+| `darwin-x86_64` | `test_k562_pipeline_golden[percolator.target.psms.txt]` | #788 | Proteins of a shared peptide in another order (and its flanking residues); one tie, see below |
 | `win32` | `test_tide_pipeline_golden[tide-search.target.txt]` | #785 | Spectra with the same precursor mass in another order |
 | `win32` | `test_tide_pipeline_golden[tide-search.decoy.txt]` | #785 | Spectra with the same precursor mass in another order |
 | `win32` | `test_tide_pipeline_golden[make-pin.pin]` | #785 | Spectra with the same precursor mass in another order |
+| `win32` | `test_k562_pipeline_golden[tide-search.target.txt]` | #788 | Proteins of a shared peptide in another order (and its flanking residues) |
+| `win32` | `test_k562_pipeline_golden[tide-search.decoy.txt]` | #788 | Proteins of a shared peptide in another order (and its flanking residues) |
+| `win32` | `test_k562_pipeline_golden[make-pin.pin]` | #788 | Proteins of a shared peptide in another order (and its flanking residues) |
+| `win32` | `test_k562_pipeline_golden[percolator.target.psms.txt]` | #788 | Proteins of a shared peptide in another order (and its flanking residues) |
+
+## Tied peptides on macOS
+
+In the K562 search, scan 11442 (charge 2) has two top-scoring peptides with the same mass and score, `LELELK` and `IEIEIK`. Linux reports the first and macOS the second. `test_k562_pipeline_golden` on macOS therefore differs in that row too, besides the protein order of #788.

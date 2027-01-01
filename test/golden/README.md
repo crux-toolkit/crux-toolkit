@@ -21,6 +21,18 @@ space) as a test path. Or set `CRUX=<path>` instead.
 Each golden test runs in its own temporary directory and leaves nothing in
 the source tree.
 
+## Pipelines
+
+- **Demo** (`test_tide_search.py`): tide-index and tide-search on
+  `demo.ms2` and `small-yeast.fasta`, then assign-confidence and make-pin.
+- **K562** (`test_percolator_symmetry.py`): the same search on
+  `20100614_Velos1_TaGe_SA_K562_3.mzML` and `lfq-pipeline-human.fasta`,
+  then make-pin and crux percolator. One spectrum there has fewer decoy
+  than target candidates, which exposed #573. `handpin.py` builds the pin
+  from the tide-search files without Crux, and the tests compare it with
+  make-pin's pin, feature by feature, and compare Percolator's q-values on
+  both.
+
 ## Scientific invariants
 
 The run also checks scientific invariants on each output it produces:

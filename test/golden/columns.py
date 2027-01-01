@@ -86,6 +86,8 @@ MAKE_PIN = {
     "Charge1": EXACT,
     "Charge2": EXACT,
     "Charge3": EXACT,
+    "Charge4": EXACT,
+    "Charge5": EXACT,
     "enzN": EXACT,
     "enzC": EXACT,
     "enzInt": EXACT,
@@ -96,9 +98,23 @@ MAKE_PIN = {
     "Proteins": EXACT,
 }
 
+# percolator.target.psms.txt (crux percolator; scores and PEPs written with
+# 6 significant digits)
+PERCOLATOR_PSMS = {
+    "PSMId": EXACT,
+    "filename": EXACT,
+    "score": REL,
+    "q-value": QVALUE,
+    "posterior_error_prob": QVALUE,
+    "peptide": EXACT,
+    "proteinIds": EXACT,
+    "rt": REL,
+}
+
 # Section headings in TOLERANCES.md, mapped to the tables above.
 TABLES = {
     "tide-search tsv": TIDE_SEARCH_TSV,
     "assign-confidence tsv": ASSIGN_CONFIDENCE_TSV,
     "make-pin pin": MAKE_PIN,
+    "percolator psms tsv": PERCOLATOR_PSMS,
 }

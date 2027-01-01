@@ -116,6 +116,8 @@ The row order is the order Crux writes. Golden runs pin anything that changes it
 | `Charge1` | `exact` | 0/1 indicator. |
 | `Charge2` | `exact` | 0/1 indicator. |
 | `Charge3` | `exact` | 0/1 indicator. |
+| `Charge4` | `exact` | 0/1 indicator (written when the data has charge 4). |
+| `Charge5` | `exact` | 0/1 indicator (written when the data has charge 5). |
 | `enzN` | `exact` | 0/1 indicator. |
 | `enzC` | `exact` | 0/1 indicator. |
 | `enzInt` | `exact` | Count. |
@@ -124,3 +126,18 @@ The row order is the order Crux writes. Golden runs pin anything that changes it
 | `absdM` | `abs_da` | Mass difference (Da). |
 | `Peptide` | `exact` | Peptide with flanking residues. |
 | `Proteins` | `exact` | Protein identifiers. |
+
+### percolator psms tsv
+
+`percolator.target.psms.txt` from `crux percolator`. Scores and PEPs are written with 6 significant digits, so the rounded-output rule sets their tolerance.
+
+| Column | Class | Reason |
+|---|---|---|
+| `PSMId` | `exact` | Identifier: label, file index, scan, charge, rank. |
+| `filename` | `exact` | Input file name. |
+| `score` | `rel` | Percolator score. |
+| `q-value` | `qvalue` | q-value. |
+| `posterior_error_prob` | `qvalue` | Posterior error probability; its rank order must hold, as for q-values. |
+| `peptide` | `exact` | Peptide with flanking residues. |
+| `proteinIds` | `exact` | Protein identifiers. |
+| `rt` | `rel` | Retention time. |

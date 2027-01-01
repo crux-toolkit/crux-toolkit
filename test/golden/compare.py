@@ -81,10 +81,21 @@ def _ranks(values):
   return [index[v] for v in values]
 
 
+def fold_trailing(header, rows):
+  """Percolator pin files list a PSM's proteins as extra tab-separated
+  cells after the last column, Proteins. Fold them back into that column
+  (joined by tabs), so every row has one cell per column."""
+  if not header or header[-1] != "Proteins":
+    return header, rows
+  n = len(header)
+  return header, [row[:n - 1] + ["\t".join(row[n - 1:])]
+                  if len(row) > n else row for row in rows]
+
+
 def compare_tables(actual, expected, columns, name="output"):
   """Compare two (header, rows) tables. Return a list of messages."""
-  a_head, a_rows = actual
-  e_head, e_rows = expected
+  a_head, a_rows = fold_trailing(*actual)
+  e_head, e_rows = fold_trailing(*expected)
   diffs = []
   if a_head != e_head:
     return [f"{name}: columns differ:\n  actual:   {a_head}\n"

@@ -11,6 +11,11 @@
 
 #include <string>
 #include <fstream>
+
+#include <vector>
+
+class MatchCollection;
+namespace Crux { class Match; }
 #include <string>
 
 using namespace std;
@@ -38,6 +43,14 @@ class MakePinApplication: public CruxApplication {
    * runs make-pin application
    */
   static int main(const std::vector<std::string>& paths);
+
+  /**
+   * Gives each decoy match from a separate decoy search the lnNumSP/lnNumDSP
+   * of its spectrum's target matches, so the feature doesn't differ by
+   * label (#573). Fails if a decoy's spectrum has no target match.
+   */
+  static void useTargetExperimentSizeForDecoys(
+    MatchCollection* targets, const std::vector<Crux::Match*>& decoys);
 
   /**
    * \returns the command name for MakePinApplication

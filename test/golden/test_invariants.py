@@ -170,6 +170,29 @@ def test_pin_symmetry_decoy_feature_derived_differently():
   assert any("lnNumDSP" in m for m in out)
 
 
+def test_pin_symmetry_decoy_uses_target_count():
+  # #573: the decoy file reports 3 candidates and the target file 2. The
+  # pin must give the decoy ln(2), the target count, not its own ln(3).
+  target = (TIDE_HEAD, [_tide_row("target", "PEPTIDEK", distinct="2")])
+  decoy = (TIDE_HEAD, [_tide_row("decoy", "PEDITPEK", distinct="3")])
+  good = (PIN_HEAD, [_pin_row("1", "PEPTIDEK", 2),
+                     _pin_row("-1", "PEDITPEK", 2)])
+  assert inv.pin_symmetry(good, target, decoy) == []
+  own = (PIN_HEAD, [_pin_row("1", "PEPTIDEK", 2),
+                    _pin_row("-1", "PEDITPEK", 3)])
+  out = inv.pin_symmetry(own, target, decoy)
+  assert len(out) == 1 and out[0].startswith("decoy")
+  assert "lnNumDSP" in out[0]
+
+
+def test_pin_symmetry_decoy_without_target_spectrum_fails():
+  target = (TIDE_HEAD, [])
+  decoy = (TIDE_HEAD, [_tide_row("decoy", "PEDITPEK")])
+  pin = (PIN_HEAD, [_pin_row("-1", "PEDITPEK")])
+  out = inv.pin_symmetry(pin, target, decoy)
+  assert any("no target row for its spectrum" in m for m in out)
+
+
 def test_pin_symmetry_missing_column_fails():
   pin, target, decoy = _symmetry_tables()
   head = [c for c in pin[0] if c != "lnNumDSP"]
