@@ -128,7 +128,7 @@ endif(${CMAKE_SYSTEM_NAME} MATCHES "Windows")
 set(gtest_force_shared_crt ON CACHE BOOL "" FORCE)
 FetchContent_MakeAvailable(googletest)
 
-add_executable(crux_lfq_test crux_lfq_test.cpp)
+add_executable(crux_lfq_test crux_lfq_test.cpp crux_version_test.cpp)
 
 if(WIN32 AND NOT CYGWIN)
   if(INCLUDE_VENDOR_LIBRARIES)

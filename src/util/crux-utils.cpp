@@ -1580,12 +1580,29 @@ std::string generateJSONGA4Data(const std::string appName) {
     return jsonGA4Data.str();
 }
 
-std::string getDateFromCurxVersion(){
-  std::string version = std::string(CRUX_VERSION);
-  int len = version.length();
-  int date_len = 10;
-  std::string date = version.substr(len-date_len, date_len);
+// Returns the trailing YYYY-MM-DD of a Crux version string
+// ("5.0.0-<hash>-<date>" when built from git), or "" when there is none, as
+// for builds without git such as the source package (#755).
+std::string dateFromCruxVersion(const std::string& version){
+  const size_t date_len = 10;
+  if (version.length() < date_len) {
+    return "";
+  }
+  std::string date = version.substr(version.length() - date_len);
+  for (size_t i = 0; i < date_len; i++) {
+    bool dash = (i == 4 || i == 7);
+    if (dash ? date[i] != '-' : !isdigit(static_cast<unsigned char>(date[i]))) {
+      return "";
+    }
+  }
+  if (version.length() > date_len && version[version.length() - date_len - 1] != '-') {
+    return "";
+  }
   return date;
+}
+
+std::string getDateFromCurxVersion(){
+  return dateFromCruxVersion(std::string(CRUX_VERSION));
 }
 
 // Post usage data to Google Analytics 4 using async i/o
