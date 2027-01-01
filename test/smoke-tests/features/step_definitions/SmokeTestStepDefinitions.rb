@@ -24,6 +24,9 @@ end
 
 When /^I run ([^\s]+) as an intermediate step$/ do | cmd |
   @last_ret = @tester.exec(cmd)
+  unless @last_ret == 0
+    raise("intermediate step 'crux #{cmd}' exited with status #{@last_ret}")
+  end
 end
 
 When /^I ignore lines matching the pattern: \/(.*)\/$/ do | pattern |

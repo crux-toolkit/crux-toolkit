@@ -46,8 +46,7 @@ class CruxTester
         @last_stdout = nil
       end
       @crux_args = Array.new
-      return 0
-      #TODO return thread.value.exitstatus
+      return thread.value.exitstatus
     end
   end
 
