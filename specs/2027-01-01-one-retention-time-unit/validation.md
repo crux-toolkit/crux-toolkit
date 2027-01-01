@@ -46,7 +46,7 @@ All checks above pass, with results recorded here. If one fails, fix it on the b
 
 ## Results
 
-Local checks on Linux, 2027-01-01. CI on four platforms and the red run are still to do.
+Local checks on Linux, 2027-01-01, and CI as listed below.
 
 | Check | Result |
 |---|---|
@@ -54,8 +54,13 @@ Local checks on Linux, 2027-01-01. CI on four platforms and the red run are stil
 | 2. Writers | PASS. The scan-by-scan check has one unit. Percolator's `retention_time_sec` can be 0.003 s off in `crux pipeline`, because `tide-search` writes minutes with 4 decimals. |
 | 3. `crux lfq` | PASS. Identical output for mzML in minutes and in seconds, and for a PSM file in seconds with `--is-rt-seconds T`. |
 | 4. Nothing else changes | PASS. Binaries from before and after, on the demo, K562 and three Comet inputs: only retention time cells differ in Percolator's PSM and peptide files, each by a factor of 60. K562 (mzML in minutes) doesn't change at all. `diameter` smoke tests pass with unchanged expected files. |
-| 5. The checks can fail | PASS locally: with the binary from #791, 7 of the 14 tests in `test_retention_time_units.py` fail, 5 of them by a factor of 60. |
-| 6. Platforms and docs | Linux: `ctest` 71/71, golden 111 passed and 6 expected failures, smoke 135/135. Docs written. |
+| 5. The checks can fail | PASS, in CI too (red run below). Locally: with the binary from #791, 7 of the 14 tests in `test_retention_time_units.py` fail, 5 of them by a factor of 60. |
+| 6. Platforms and docs | PASS on all four platforms. Linux, locally: `ctest` 71/71, golden 111 passed and 6 expected failures, smoke 135/135. Docs written. |
+
+CI:
+
+- **PR #792, [run 53200803890](https://github.com/crux-toolkit/crux-toolkit/actions/runs/53200803890), 32b471f96: PASS on all four platforms.** ctest 71/71 on each. Golden tests: 111 passed and 6 expected failures on ubuntu-22.04; 104 passed and 13 expected failures on macos-15, macos-15-intel and windows-2022. No new platform exceptions.
+- **Red run, [53200828778](https://github.com/acquayefrank/crux-toolkit/actions/runs/53200828778)** (fork branch `p8b-red`, the unit from pwiz is ignored again): fails on all four platforms, 16 tests on ubuntu-22.04 and 13 on each of the others. Among them are ms2, MGF, mzXML and mzML in seconds with `pwiz`, the wrong-unit error and `crux lfq`.
 
 Changes from the plan:
 
