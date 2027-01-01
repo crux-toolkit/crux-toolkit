@@ -2,8 +2,11 @@
 
 GoogleTest unit tests for Crux. They cover crux-lfq (`crux_lfq_test.cpp`)
 and the Crux version date (`crux_version_test.cpp`). Every test builds its
-data in memory, so nothing has to be downloaded. The mzML files in
-`test-data/` are copied into the build directory but not read by any test.
+data in memory, so nothing has to be downloaded.
+
+`ctest` also runs `mzml_index_check`, if Python 3 is found. It checks that
+every mzML file under `test/` has an index that matches its bytes
+(`test/tools/mzml_index.py`), which Comet needs (#756).
 
 ## Build and run
 

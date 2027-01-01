@@ -62,7 +62,9 @@ Legend: 🔴 silent wrong results · 🟠 crash/data loss · 🟡 build/platform
 
 ### Phase 2a — Test mzML files Comet can read · 🟡 #756
 - The K562 and sliced mzML files are committed with CRLF line endings, and
-  Comet can't parse them. That leaves the Comet path untestable.
+  Comet can't parse them. That leaves the Comet path untestable. The CRLF
+  conversion broke the K562 files' index; `sliced-mzml.mzML` also had a
+  stale index of its own, even as LF.
 - **Done when:** `crux comet` runs on every committed mzML, and
   `.gitattributes` keeps them byte-exact.
 
