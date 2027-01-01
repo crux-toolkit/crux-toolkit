@@ -17,14 +17,12 @@ Never add a per-platform golden file or loosen a tolerance to make a platform pa
 
 | Platform | Test | Issue | Difference |
 |---|---|---|---|
-| `darwin-arm64` | `test_tide_pipeline_golden[tide-search.target.txt]` | #784 | Shuffled decoys differ (`std::random_shuffle`); also #785 |
-| `darwin-arm64` | `test_tide_pipeline_golden[tide-search.decoy.txt]` | #784 | Shuffled decoys differ (`std::random_shuffle`); also #785 |
-| `darwin-arm64` | `test_tide_pipeline_golden[assign-confidence.target.txt]` | #784 | Shuffled decoys differ (`std::random_shuffle`); also #785 |
-| `darwin-arm64` | `test_tide_pipeline_golden[make-pin.pin]` | #784 | Shuffled decoys differ (`std::random_shuffle`); also #785 |
-| `darwin-x86_64` | `test_tide_pipeline_golden[tide-search.target.txt]` | #784 | Shuffled decoys differ (`std::random_shuffle`); also #785 |
-| `darwin-x86_64` | `test_tide_pipeline_golden[tide-search.decoy.txt]` | #784 | Shuffled decoys differ (`std::random_shuffle`); also #785 |
-| `darwin-x86_64` | `test_tide_pipeline_golden[assign-confidence.target.txt]` | #784 | Shuffled decoys differ (`std::random_shuffle`); also #785 |
-| `darwin-x86_64` | `test_tide_pipeline_golden[make-pin.pin]` | #784 | Shuffled decoys differ (`std::random_shuffle`); also #785 |
+| `darwin-arm64` | `test_tide_pipeline_golden[tide-search.target.txt]` | #785 | Spectra with the same precursor mass in another order |
+| `darwin-arm64` | `test_tide_pipeline_golden[tide-search.decoy.txt]` | #785 | Spectra with the same precursor mass in another order |
+| `darwin-arm64` | `test_tide_pipeline_golden[make-pin.pin]` | #785 | Spectra with the same precursor mass in another order |
+| `darwin-x86_64` | `test_tide_pipeline_golden[tide-search.target.txt]` | #785 | Spectra with the same precursor mass in another order |
+| `darwin-x86_64` | `test_tide_pipeline_golden[tide-search.decoy.txt]` | #785 | Spectra with the same precursor mass in another order |
+| `darwin-x86_64` | `test_tide_pipeline_golden[make-pin.pin]` | #785 | Spectra with the same precursor mass in another order |
 | `darwin-arm64` | `test_k562_pipeline_golden[tide-search.target.txt]` | #784 | Shuffled decoys differ (`std::random_shuffle`), and the tailor scores with them |
 | `darwin-arm64` | `test_k562_pipeline_golden[tide-search.decoy.txt]` | #784 | Shuffled decoys differ (`std::random_shuffle`), and the tailor scores with them |
 | `darwin-arm64` | `test_k562_pipeline_golden[make-pin.pin]` | #784 | Shuffled decoys differ (`std::random_shuffle`), and the tailor scores with them |
