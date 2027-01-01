@@ -1,23 +1,21 @@
-"""Golden test: tide-index + tide-search on the smoke-test data.
+"""Golden tests: the tide-search pipeline on the smoke-test data.
 
-The seed and thread count are fixed so the output is reproducible: with
-more than one thread, tide-search writes the same rows in a different order
-(#780).
---mass-precision 8 writes masses finely enough for the 1e-6 Da tolerance.
+tide-index + tide-search on demo.ms2 and small-yeast.fasta, then
+assign-confidence and make-pin on the search results (see TIDE_PIPELINE in
+conftest.py). Each output is compared with its golden file.
 """
-from columns import TIDE_SEARCH_TSV
+import pytest
 
-INDEX_ARGS = ["--seed", "1"]
-SEARCH_ARGS = ["--num-threads", "1", "--mass-precision", "8"]
+from columns import ASSIGN_CONFIDENCE_TSV, MAKE_PIN, TIDE_SEARCH_TSV
+
+GOLDEN = {
+    "tide-search.target.txt": TIDE_SEARCH_TSV,
+    "tide-search.decoy.txt": TIDE_SEARCH_TSV,
+    "assign-confidence.target.txt": ASSIGN_CONFIDENCE_TSV,
+    "make-pin.pin": MAKE_PIN,
+}
 
 
-def test_tide_search_demo(run_crux, smoke_input, golden, tmp_path):
-  fasta = smoke_input("small-yeast.fasta")
-  spectra = smoke_input("demo.ms2")
-  run_crux("tide-index", *INDEX_ARGS, "--output-dir", "index-out",
-           fasta, "small-yeast-index")
-  run_crux("tide-search", *SEARCH_ARGS, "--output-dir", "search-out",
-           spectra, "small-yeast-index")
-  for kind in ("target", "decoy"):
-    golden(tmp_path / "search-out" / f"tide-search.{kind}.txt",
-           f"tide-search/tide-search.{kind}.txt", TIDE_SEARCH_TSV)
+@pytest.mark.parametrize("name", GOLDEN)
+def test_tide_pipeline_golden(tide_pipeline, golden, name):
+  golden(tide_pipeline[name], f"tide-search/{name}", GOLDEN[name])
