@@ -1,0 +1,46 @@
+# Golden-output tests
+
+These pytest tests run Crux commands on small committed inputs and compare
+each output with a committed **golden file**, one cell at a time. Each
+column has a tolerance class, such as exact, 1e-6 Da or a relative 1e-6.
+The policy is in [`TOLERANCES.md`](TOLERANCES.md).
+
+## Run
+
+Needs Python 3 and the pinned pytest:
+
+```sh
+pip install -r test/golden/requirements.txt
+pytest test/golden --crux=<build>/src/crux -v
+```
+
+Write it as `--crux=<path>`, with `=`. pytest reads `--crux <path>` (with a
+space) as a test path. Or set `CRUX=<path>` instead.
+
+`test_compare.py` checks the comparator itself, and doesn't need Crux.
+Each golden test runs in its own temporary directory and leaves nothing in
+the source tree.
+
+## Update golden files
+
+```sh
+pytest test/golden --crux=<build>/src/crux --update-golden
+```
+
+This rewrites the files under `expected/` with the current output. It's
+the only way golden files change. The PR that changes them must explain
+every difference.
+
+## Add a test
+
+1. Write `test_<command>.py`. Use these fixtures from `conftest.py`:
+   - `smoke_input` copies inputs from `test/smoke-tests` into the temporary
+     directory;
+   - `run_crux` runs Crux there and fails the test if Crux exits non-zero;
+   - `golden` compares an output with `expected/<name>`.
+2. Pin anything that changes the output: seeds, `--num-threads 1`, and
+   `--mass-precision 8` for masses.
+3. Give every output column a class in `columns.py` and in a new table in
+   `TOLERANCES.md`. A test checks that the two agree.
+4. Create the golden files with `--update-golden`. Check them by hand, then
+   commit them.
