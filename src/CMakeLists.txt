@@ -21,13 +21,21 @@ add_subdirectory(app/tide)
 add_subdirectory(app/crux-lfq)
 
 if(UNIX)
-  set(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} -std=c++14")
+  set(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} -std=c++17")
   set(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} -no-pie")
   set(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} -D_GLIBCXX_USE_CXX11_ABI=0")
 elseif(WIN32)
   # disable autolinking in boost
   add_definitions(-DBOOST_ALL_NO_LIB)
+  # Comet's headers (e.g. BS_thread_pool.hpp) require C++17. As in the Comet
+  # build, keep std::byte from clashing with the Windows SDK byte typedef.
+  set(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} /std:c++17 /Zc:__cplusplus")
+  add_definitions(-D_HAS_STD_BYTE=0)
 endif(UNIX)
+
+# Must match the rename in ext/patches/comet/CMakeLists.txt, which avoids a
+# clash between Comet's and Kojak's Threading classes.
+add_definitions(-DThreading=CometThreading)
 
 include_directories(${CMAKE_SOURCE_DIR}/src)
 include_directories(${CMAKE_SOURCE_DIR}/src/app/bullseye)
@@ -458,6 +466,8 @@ if (WIN32 AND NOT CYGWIN)
     tide-support
     crux-lfq-support
     mstoolkitlite
+    mstoolkitraw
+    mzimltools
     optimized libprotobuf
     debug libprotobufd
     ${PWIZ_LIBRARIES}
@@ -479,6 +489,7 @@ else()
     gflags
     bullseye
     hardklor
+    mzimltools
     mstoolkitlite
     perclibrary
     blas
@@ -505,7 +516,6 @@ else()
     boost_system
     boost_thread
     protobuf
-    protoc
     dl
     m
     ${SSL_SUPPORT}
