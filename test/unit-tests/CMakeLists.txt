@@ -14,13 +14,19 @@ if (NOT APPLE AND NOT WIN32)
 endif (NOT APPLE AND NOT WIN32)
 
 if(UNIX)
-  set(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} -std=c++14")
+  set(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} -std=c++17")
   set(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} -no-pie")
   set(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} -D_GLIBCXX_USE_CXX11_ABI=0")
 elseif(WIN32)
   # disable autolinking in boost
   add_definitions(-DBOOST_ALL_NO_LIB)
+  # Same settings as src/CMakeLists.txt: Comet's headers require C++17.
+  set(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} /std:c++17 /Zc:__cplusplus")
+  add_definitions(-D_HAS_STD_BYTE=0)
 endif(UNIX)
+
+# Same rename as in src/CMakeLists.txt and ext/patches/comet/CMakeLists.txt
+add_definitions(-DThreading=CometThreading)
 
 enable_testing()
 
@@ -248,6 +254,8 @@ if(WIN32 AND NOT CYGWIN)
     crux-support
     tide-support
     mstoolkitlite
+    mstoolkitraw
+    mzimltools
     optimized libprotobuf
     debug libprotobufd
     ${PWIZ_LIBRARIES}
@@ -276,6 +284,7 @@ else()
     gflags
     bullseye
     hardklor
+    mzimltools
     mstoolkitlite
     perclibrary
     blas
