@@ -148,7 +148,9 @@ def _edit_column(src, dst, column, edit):
     table = [row[:i] + row[i + 1:] for row in [header, *rows]]
   else:
     table = [header] + [row[:i] + [edit(row[i])] + row[i + 1:] for row in rows]
-  dst.write_text("".join("\t".join(row) + "\n" for row in table))
+  # newline="\n": Crux can't read a CRLF tsv, and Windows writes CRLF.
+  dst.write_text("".join("\t".join(row) + "\n" for row in table),
+                 newline="\n")
 
 
 def _make_pin(crux, tide_pipeline, tmp_path, edit):
@@ -226,7 +228,7 @@ def test_percolator_pepxml_leaves_out_unknown(crux, tmp_path):
       drop = not drop
     if not (drop and line.startswith("I\tRTime")):
       lines.append(line)
-  (tmp_path / "half.ms2").write_text("".join(lines))
+  (tmp_path / "half.ms2").write_text("".join(lines), newline="\n")
   copy_smoke_input(tmp_path, "small-yeast.fasta")
   run_crux_in(crux, tmp_path, "pipeline", "--pepxml-output", "T",
               "--output-dir", "out", "half.ms2", "small-yeast.fasta")
