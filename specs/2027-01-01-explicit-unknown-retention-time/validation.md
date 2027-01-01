@@ -60,6 +60,7 @@ CI:
 
 - **PR #791, [run 53189588177](https://github.com/crux-toolkit/crux-toolkit/actions/runs/53189588177), e6509ca35:**
   - ubuntu-22.04 and macos-15-intel passed.
-  - windows-2022: ctest passed, and 5 tests in `test_retention_time.py` failed. Their helper wrote the edited tsv with CRLF line endings on Windows, and Crux can't read a CRLF tsv. The same 5 fail on Linux if the helper writes CRLF. Fixed in the helper; to be confirmed by the next run.
-  - macos-15 was cancelled after 15 minutes without getting a runner, so it has no result yet.
+  - windows-2022: ctest passed, and 5 tests in `test_retention_time.py` failed. Their helper wrote the edited tsv with CRLF line endings on Windows, and Crux can't read a CRLF tsv. The same 5 fail on Linux if the helper writes CRLF. Fixed in the helper, and confirmed by the next run.
+  - macos-15 was cancelled after 15 minutes without getting a runner, so it had no result in this run.
+- **PR #791, [run 53193689512](https://github.com/crux-toolkit/crux-toolkit/actions/runs/53193689512), 467509a8e: PASS on all four platforms.** ctest 70/70 on each. Golden tests: 97 passed and 6 expected failures on ubuntu-22.04; 90 passed and 13 expected failures on macos-15, macos-15-intel and windows-2022. No new platform exceptions.
 - **Red run, [53189676162](https://github.com/acquayefrank/crux-toolkit/actions/runs/53189676162)** (fork branch `p8-red`, unknown is 0 again): 5 unit tests and the scan-by-scan tests for #752 fail on ubuntu-22.04, windows-2022 and macos-15-intel. macos-15 got no runner here either.
