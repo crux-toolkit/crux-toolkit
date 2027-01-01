@@ -38,3 +38,20 @@ How to know this phase is done and `explicit-unknown-retention-time` can merge i
 ## Merge criteria
 
 All checks above pass, with results recorded here. If one fails, fix it on the branch and check again. The stack merges bottom-up, so #789 and everything below it merge first. The next phase is then 8b, one retention-time unit across readers (#753).
+
+## Results
+
+Local checks on Linux, 2027-01-01. The four-platform CI run is still to do.
+
+| Check | Result |
+|---|---|
+| 1. Scan by scan | PASS. demo.ms2 and K562, all listed outputs; also mzTab, and Percolator's pepXML through `crux pipeline`. |
+| 2. Unknown in every input | PASS for tsv (empty, `nan`, `null`, no column, and `12.3x` as an error), `comet.txt`, `comet.pin` and `comet.pep.xml`. `crux lfq` gives the same quantities for an empty `rt` as for 0. No command-level test covers SQT or mzIdentML input with a missing time. |
+| 3. Nothing else changes | PASS. Binaries from before and after, on the same demo, K562 and three Comet inputs: in Percolator's PSM and peptide files, and in tide-search's files on the demo, only retention time cells differ, from 0 or `nan` to empty. |
+| 4. The checks can fail | PASS locally: 15 tests in `test_retention_time.py` fail with the binary from before the fix. The red run in CI is still to do. |
+| 5. Platforms and docs | Linux: `ctest` 70/70, golden 97 passed and 6 expected failures, smoke 135/135. Other platforms still to do. Docs written. |
+
+Two things found on the way:
+
+- **The smoke-test comparator ignored a value that was missing in only one file.** So an expected empty field matched any number. It now reports that, and treats two empty fields as equal when row order is ignored.
+- **Eight expected files keep their 0** (six for `assign-confidence`, two pins for `psm-convert`). Their inputs are result files from an older Crux that contain 0, which is read as 0 (see "Known limits").
