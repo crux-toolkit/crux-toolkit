@@ -29,19 +29,19 @@ risk, and the stack we commit to moving to. Facts reflect `master` @
 | protobuf | 3.19.4 | Tide index / spectrum records |
 | gflags | 2.2.2 | Command-line parsing |
 | Boost, Xerces-C, XSD | via pwiz build | Filesystem, XML, mzIdentML |
-| GoogleTest | v1.14.0 (FetchContent) | Unit tests (crux-lfq only) |
+| GoogleTest | v1.14.0 (FetchContent, only with `-DCRUX_BUILD_TESTS=ON`) | Unit tests (crux-lfq and the version date) |
 
 ### Tests and CI
 
 | Layer | Current state |
 |---|---|
 | Smoke tests | Ruby/Cucumber `.feature` files in `test/smoke-tests/features`, with expected outputs in `good_results/`. Python (numpy, pandas) helpers. Legacy Perl `crux-test.pl`; its `runall` script starts with `exit`, so it's dead. |
-| Unit tests | GoogleTest in `test/unit-tests`, covering **only crux-lfq**. **Not wired into the root `CMakeLists.txt`** and not run in CI. The tests build their data in memory; `test/unit-tests/README.md` still says to download PXD005590, which is out of date. |
+| Unit tests | GoogleTest in `test/unit-tests`, covering crux-lfq and the Crux version date. Built when configured with `-DCRUX_BUILD_TESTS=ON` (default `OFF`) and run with `ctest`; the data is built in memory. Run in CI only by the manual `test.yml` (Ubuntu); PR and all-platform runs are Phase 5. |
 | Legacy unit tests | `test/cppunit-tests` (cppunit 1.12.1), not built |
 | Lint | `test/lint` (cpplint + `cruxlint.sh`), not run in CI; open lint debt (#322, #325) |
 | CI: PR | `lint.yml`, which (despite its name) only checks that release notes changed |
 | CI: push to master | `main.yml` builds and packages on ubuntu-22.04, macos-15, macos-15-intel and windows-2022. It runs smoke tests (Ubuntu only). It only runs in the upstream repo or on manual dispatch. |
-| CI: manual | `test.yml`: Ubuntu Ninja build + Cucumber. The smoke test step is `continue-on-error`, with a later step to fail. |
+| CI: manual | `test.yml`: Ubuntu Ninja build, unit tests (`ctest`) + Cucumber. The smoke test step is `continue-on-error`, with a later step to fail. |
 
 ### Distribution
 
