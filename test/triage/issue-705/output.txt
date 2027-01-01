@@ -1,0 +1,15 @@
+# issue: #705
+# date: 2026-12-11T07:31:04Z
+# platform: Linux x86_64
+# Crux version 5.0.0-b8166f05d-2026-11-22
+
+tide-search: FATAL: Options found that don't match tide-search application:
+tide-search: 	-> auto_fragment_bin_tol used in comet, comet-index, pipeline
+comet usage:   [--auto_fragment_bin_tol false|warn|fail]
+comet usage:      Automatically estimate optimal value for the fragment_bin_tol parameter
+comet usage:      from the spectra themselves. false=no estimation, warn=try to estimate but
+comet usage:      use the default value in case of failure, fail=try to estimate and quit in
+tide-search usage:   [--auto-mz-bin-width false|warn|fail]
+tide-search usage:      Automatically estimate optimal value for the mz-bin-width parameter from
+
+# repro.sh exit=0

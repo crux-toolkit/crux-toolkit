@@ -1,0 +1,13 @@
+# issue: #651
+# date: 2026-12-11T07:24:39Z
+# platform: Linux x86_64
+# Crux version 5.0.0-b8166f05d-2026-11-22
+
+run https://github.com/crux-toolkit/crux-toolkit/actions/runs/45115241570
+  push on master @ b8166f05d: success
+  job Build Crux Distributions (macos-15): success; steps: configure-build-for-ubuntu=skipped configure-build-for-macos=success configure-build-for-windows-2022=skipped build=success build-package=success build-source-package=skipped
+  runner image: Image: macos-15-arm64
+  compile errors in the log: 0; FreeType ATSFontGetFileReference errors: 0
+  artifact: crux-5.0.0.b8166f0.macos-15 (60219377 bytes)
+
+# repro.sh exit=0

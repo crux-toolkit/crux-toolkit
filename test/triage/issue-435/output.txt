@@ -1,0 +1,21 @@
+# issue: #435
+# date: 2026-10-31T08:45:49Z
+# platform: Linux x86_64
+# Crux version 5.0.0-0f57aa531-2026-09-29
+
+search_summary: <aminoacid_modification aminoacid="M" massdiff="15.994900" mass="147.035385" variable="Y" symbol="*"/>
+search_summary: <aminoacid_modification aminoacid="S" massdiff="79.966331" mass="166.998359" variable="Y" symbol="#"/>
+search_summary: <aminoacid_modification aminoacid="T" massdiff="79.966331" mass="181.014010" variable="Y" symbol="#"/>
+search_summary: <aminoacid_modification aminoacid="Y" massdiff="79.966331" mass="243.029660" variable="Y" symbol="#"/>
+search_summary: <terminal_modification terminus="N" massdiff="42.010565" mass="272.181322" variable="Y" protein_terminus="N" symbol="@"/>
+search_summary: <terminal_modification terminus="N" massdiff="229.162932" mass="230.170757" variable="N" protein_terminus="N"/>
+search_summary: <aminoacid_modification aminoacid="C" massdiff="57.021464" mass="160.030649" variable="N"/>
+search_summary: <aminoacid_modification aminoacid="K" massdiff="229.162932" mass="357.257895" variable="N"/>
+make-pin exit=0
+PSMs compared: 46 of 46 in the pepXML
+Comet mass - CalcMass: [(-1.01, 24), (228.16, 22)]
+((1580, '2'), (988.532675, 'GNPIM[147]GR'), '760.3770', 'K.GNPIM[15.9949]GR.S')
+((2710, '4'), (2437.05023, 'MGDSNSSQEAYSDTTSTNASR'), '2208.8948', '-.MGDSNSSQEAYSDTTSTNASR.I')
+((2795, '3'), (1409.634194, 'LES[167]M[147]RLT[181]R'), '1181.4785', 'R.LES[79.9663]M[15.9949]RLT[79.9663]R.R')
+
+# repro.sh exit=0

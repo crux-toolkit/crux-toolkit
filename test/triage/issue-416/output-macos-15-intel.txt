@@ -1,0 +1,83 @@
+# issue: #416
+# date: 2026-12-11T09:56:13Z
+# platform: Darwin x86_64
+# Crux version 5.0.0-b8166f0-2026-11-22
+
+cucumber exit=1
+132 scenarios (73 failed, 59 passed)
+1013 steps (73 failed, 1 skipped, 939 passed)
+  failing: cucumber features/diameter.feature:17
+  failing: cucumber features/diameter.feature:18
+  failing: cucumber features/make-pin.feature:15
+  failing: cucumber features/make-pin.feature:16
+  failing: cucumber features/percolator.feature:14
+  failing: cucumber features/percolator.feature:15
+  failing: cucumber features/percolator.feature:16
+  failing: cucumber features/pipeline.feature:15
+  failing: cucumber features/pipeline.feature:16
+  failing: cucumber features/pipeline.feature:26
+  failing: cucumber features/psm-convert.feature:30
+  failing: cucumber features/psm-convert.feature:31
+  failing: cucumber features/psm-convert.feature:37
+  failing: cucumber features/psm-convert.feature:38
+  failing: cucumber features/psm-convert.feature:39
+  failing: cucumber features/psm-convert.feature:40
+  failing: cucumber features/psm-convert.feature:46
+  failing: cucumber features/psm-convert.feature:47
+  failing: cucumber features/psm-convert.feature:48
+  failing: cucumber features/psm-convert.feature:49
+  failing: cucumber features/tide-index.feature:16
+  failing: cucumber features/tide-index.feature:17
+  failing: cucumber features/tide-index.feature:18
+  failing: cucumber features/tide-index.feature:19
+  failing: cucumber features/tide-index.feature:20
+  failing: cucumber features/tide-index.feature:21
+  failing: cucumber features/tide-index.feature:22
+  failing: cucumber features/tide-index.feature:24
+  failing: cucumber features/tide-index.feature:25
+  failing: cucumber features/tide-index.feature:26
+  failing: cucumber features/tide-index.feature:27
+  failing: cucumber features/tide-index.feature:28
+  failing: cucumber features/tide-index.feature:29
+  failing: cucumber features/tide-index.feature:30
+  failing: cucumber features/tide-search.feature:25
+  failing: cucumber features/tide-search.feature:28
+  failing: cucumber features/tide-search.feature:29
+  failing: cucumber features/tide-search.feature:30
+  failing: cucumber features/tide-search.feature:31
+  failing: cucumber features/tide-search.feature:32
+  failing: cucumber features/tide-search.feature:33
+  failing: cucumber features/tide-search.feature:34
+  failing: cucumber features/tide-search.feature:35
+  failing: cucumber features/tide-search.feature:36
+  failing: cucumber features/tide-search.feature:37
+  failing: cucumber features/tide-search.feature:38
+  failing: cucumber features/tide-search.feature:39
+  failing: cucumber features/tide-search.feature:40
+  failing: cucumber features/tide-search.feature:42
+  failing: cucumber features/tide-search.feature:43
+  failing: cucumber features/tide-search.feature:44
+  failing: cucumber features/tide-search.feature:45
+  failing: cucumber features/tide-search.feature:48
+  failing: cucumber features/tide-search.feature:49
+  failing: cucumber features/tide-search.feature:50
+  failing: cucumber features/tide-search.feature:52
+  failing: cucumber features/tide-search.feature:53
+  failing: cucumber features/tide-search.feature:54
+  failing: cucumber features/tide-search.feature:55
+  failing: cucumber features/tide-search.feature:56
+  failing: cucumber features/tide-search.feature:57
+  failing: cucumber features/tide-search.feature:58
+  failing: cucumber features/tide-search.feature:59
+  failing: cucumber features/tide-search.feature:60
+  failing: cucumber features/tide-search.feature:61
+  failing: cucumber features/tide-search.feature:62
+  failing: cucumber features/tide-search.feature:63
+  failing: cucumber features/tide-search.feature:64
+  failing: cucumber features/tide-search.feature:65
+  failing: cucumber features/tide-search.feature:66
+  failing: cucumber features/tide-search.feature:67
+  failing: cucumber features/tide-search.feature:68
+  failing: cucumber features/tide-search2.feature:22
+
+# repro.sh exit=0

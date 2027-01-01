@@ -1,0 +1,18 @@
+# issue: #396
+# date: 2026-12-10T19:44:15Z
+# platform: Linux x86_64
+# Crux version 5.0.0-b8166f05d-2026-11-22
+
+tide-search exit=0
+make-pin exit=0
+tide-search.txt:
+  delta_lcn    rows=51 zero=23
+  delta_cn     rows=51 zero=22
+  sp score: (no such column)
+make-pin.pin:
+  deltLCn      rows=51 zero=23
+  deltCn       rows=51 zero=22
+  Sp: (no such column)
+  lnrSp: (no such column)
+
+# repro.sh exit=0

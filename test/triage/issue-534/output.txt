@@ -1,0 +1,18 @@
+# issue: #534
+# date: 2026-12-10T19:39:39Z
+# platform: Linux x86_64
+# Crux version 5.0.0-b8166f05d-2026-11-22
+
+--- crux comet --concat T: exit=1
+  log: FATAL: Options found that don't match comet application:
+  log: 	-> concat used in tide-search, pipeline, cascade-search
+--- crux comet --decoy_search 1: exit=0
+  files: comet.log.txt comet.params.txt comet.txt 
+--- crux comet --decoy_search 2: exit=0
+  files: comet.decoy.txt comet.log.txt comet.params.txt comet.target.txt 
+--- crux pipeline --search-engine comet: exit=1
+  log: INFO: Writing results to output directory 'p-concat'.
+  log: FATAL: Cannot perform post-processing without decoys. Set decoy_search to 1 or 2.
+  files: pipeline.log.txt pipeline.params.txt 
+
+# repro.sh exit=0

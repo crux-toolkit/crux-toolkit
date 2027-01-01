@@ -121,10 +121,12 @@ Legend: 🔴 silent wrong results · 🟠 crash/data loss · 🟡 build/platform
   Comet/Tide inputs.
 
 ### Phase 10 — Percolator result depends on input format · #368
+- **Excluded:** #368 is assigned to caspilton, so it is left to them and not worked on here.
 - **Done when:** tsv, pin, pepXML and mzIdentML inputs of the same search
   give identical Percolator output (format-equivalence invariant).
 
 ### Phase 11 — Percolator N-terminal modification handling · #375
+- **Excluded:** #375 is assigned to caspilton, so it is left to them and not worked on here.
 - **Done when:** N-term mods round-trip identically through every format.
 
 ### Phase 12 — `-nan` modification mass in pepXML · #471
@@ -143,6 +145,7 @@ Legend: 🔴 silent wrong results · 🟠 crash/data loss · 🟡 build/platform
   convention), fixed or documented, and benchmarked on known-answer data.
 
 ### Phase 16 — Comet adds Cys static mod implicitly · #485
+- **Excluded:** #485 is assigned to caspilton, so it is left to them and not worked on here.
 - **Done when:** `crux comet` defaults match standalone Comet, or the
   difference is documented and loudly logged.
 
@@ -295,6 +298,7 @@ existing outputs unless the user turns it on.
 ### Phase 69 — Amino-acid-dependent neutral losses · #91
 ### Phase 70 — predict-peptide-ions with modifications · #389
 ### Phase 71 — b/y ion fractions in txt output · #672
+- **Excluded:** #672 is assigned to caspilton, so it is left to them and not worked on here.
 ### Phase 72 — Comet E-value as Percolator feature · #547
 ### Phase 73 — Q-Ranker spec features with modified peptides · #167
 ### Phase 74 — PinWriter uses DelimitedFileWriter · #113

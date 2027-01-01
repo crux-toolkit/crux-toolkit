@@ -1,0 +1,11 @@
+# issue: #722
+# date: 2026-12-11T08:27:15Z
+# platform: Linux x86_64
+# Crux version 5.0.0-b8166f05d-2026-11-22
+
+docs from b8166f05d
+crux usage lists spectrum-converter: 1
+doc/user/index.html mentions: 0
+https://crux.ms/ mentions: 0
+
+# repro.sh exit=0

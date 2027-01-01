@@ -1,0 +1,14 @@
+# issue: #453
+# date: 2026-12-10T19:39:06Z
+# platform: Linux x86_64
+# Crux version 5.0.0-b8166f05d-2026-11-22
+
+comet exit=0
+scan 10: comet.txt spectrum neutral mass 1270.665447, comet.pin ExpMass 1271.672724 (difference 1.00728)
+scan 11: comet.txt spectrum neutral mass 1488.525447, comet.pin ExpMass 1489.532724 (difference 1.00728)
+scan 12: comet.txt spectrum neutral mass 1414.658171, comet.pin ExpMass 1415.665447 (difference 1.00728)
+percolator exit=0
+percolator.target.psms.txt columns: PSMId score q-value posterior_error_prob peptide proteinIds rt
+first row: comet/comet_156_3_1 0 0.0140845 0.000604602 K.ELESAAYDHAEPVQPEDAPQDIANDELK.D YGL009C nan
+
+# repro.sh exit=0

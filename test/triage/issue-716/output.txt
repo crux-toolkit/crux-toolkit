@@ -1,0 +1,21 @@
+# issue: #716
+# date: 2026-12-11T07:15:54Z
+# platform: Linux x86_64
+# Crux version 5.0.0-0f57aa531-2026-09-29
+
+input: I	RTime	3.4861
+input: I	RTime	9.5441
+input: I	RTime	9.2816
+comet exit=0
+--- percolator on comet.txt: exit=0
+ make-pin.pin:
+  rt=-1.00000000 x830
+ percolator.target.psms.txt:
+  rt=-1 x118
+--- percolator on comet.pep.xml: exit=0
+ make-pin.pin:
+  rt=0.00000000 x830
+ percolator.target.psms.txt:
+  rt=0 x118
+
+# repro.sh exit=0

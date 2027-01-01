@@ -1,0 +1,18 @@
+# issue: #293
+# date: 2026-12-11T07:31:21Z
+# platform: Linux x86_64
+# Crux version 5.0.0-b8166f05d-2026-11-22
+
+version string: 5.0.0-b8166f05d
+tide-search --output-version in usage: 0
+tide-search exit=0
+  tide-search.decoy.mzid: version string present: 0; Crux version mentions: version="1.0" version="1.1.0" 
+  tide-search.decoy.pep.xml: version string present: 0; Crux version mentions: version="1.0" 
+  tide-search.decoy.sqt: version string present: 0; Crux version mentions: 
+  tide-search.decoy.txt: version string present: 0; Crux version mentions: 
+  tide-search.target.mzid: version string present: 0; Crux version mentions: version="1.0" version="1.1.0" 
+  tide-search.target.pep.xml: version string present: 0; Crux version mentions: version="1.0" 
+  tide-search.target.sqt: version string present: 0; Crux version mentions: 
+  tide-search.target.txt: version string present: 0; Crux version mentions: 
+
+# repro.sh exit=0

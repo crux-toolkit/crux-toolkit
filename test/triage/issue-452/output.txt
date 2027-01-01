@@ -1,0 +1,10 @@
+# issue: #452
+# date: 2026-12-11T08:33:54Z
+# platform: Linux x86_64
+# Crux version 5.0.0-b8166f05d-2026-11-22
+
+crux lfq exit=0; files: crux-lfq-mod-pep.txt crux-lfq-peaks.txt lfq.log.txt lfq.params.txt 
+  crux-lfq-mod-pep.txt: 1 rows; columns: Sequence|Unmodified Sequence|Protein ID|Intensity_/mnt/c/Users/acquayefrank/Code/crux-toolkit/test/smoke-tests/sliced-mz
+  crux-lfq-peaks.txt: 0 rows; columns: File Name|Base Sequence|Full Sequence|Peptide Monoisotopic Mass|MS2 Retention Time|Precursor Charge|Theoretical MZ|Peak 
+
+# repro.sh exit=0

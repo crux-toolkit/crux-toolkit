@@ -1,0 +1,9 @@
+# issue: #754
+# date: 2026-10-31T04:59:24Z
+# platform: Linux x86_64
+# Crux version 5.0.0-0f57aa531-2026-09-29
+
+direct run: exit=1
+CruxTester#exec returned 0
+
+# repro.sh exit=0

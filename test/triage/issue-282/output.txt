@@ -1,0 +1,11 @@
+# issue: #282
+# date: 2026-12-11T07:32:37Z
+# platform: Linux x86_64
+# Crux version 5.0.0-b8166f05d-2026-11-22
+
+--score myscore: exit=1 FATAL: The PSM feature "myscore" is not supported.
+/home/acquayefrank/code/crux-toolkit/test/triage/issue-282/repro.sh: line 13: 46662 Segmentation fault      (core dumped) "$CRUX" assign-confidence --no-analytics T --output-dir a2 generic-xcorr.txt > a2.log 2>&1
+score column renamed to 'xcorr score': exit=139 (segmentation fault) 
+  output rows: 0
+
+# repro.sh exit=0

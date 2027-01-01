@@ -1,0 +1,13 @@
+# issue: #491
+# date: 2026-12-10T20:12:40Z
+# platform: Linux x86_64
+# Crux version 5.0.0-b8166f05d-2026-11-22
+
+source: 35:const string Database::binary_suffix = "-binary-fasta";
+source: 36:const string Database::decoy_binary_suffix = "-binary-fasta-decoy";
+source: 541:  const char* binary_suffix = Database::binary_suffix.c_str();
+source: 543:    binary_suffix = Database::decoy_binary_suffix.c_str();
+source: 44:  sprintf(buf, "modified_peptides_partial_%d_%d", getpid(), filenum);
+concurrent spectral-counts exit codes:  7 0; 1 1;
+
+# repro.sh exit=0

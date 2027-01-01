@@ -1,0 +1,22 @@
+# issue: #638
+# date: 2026-12-10T19:52:33Z
+# platform: Linux x86_64
+# Crux version 5.0.0-b8166f05d-2026-11-22
+
+/mnt/c/Users/acquayefrank/Code/crux-toolkit/test/triage/issue-638/repro.sh: line 11: 29613 Segmentation fault      (core dumped) "$CRUX" spectral-counts --no-analytics T --threshold 0.99 --protein-database "$db" --output-dir sc-$v $in > sc-$v.log 2>&1
+--- score2.txt, crlf: exit=139 (segmentation fault)
+  ERROR lines (peptide not found in protein): 0
+  0 proteins, NSAF nan on 0
+/mnt/c/Users/acquayefrank/Code/crux-toolkit/test/triage/issue-638/repro.sh: line 11: 29626 Segmentation fault      (core dumped) "$CRUX" spectral-counts --no-analytics T --threshold 0.99 --protein-database "$db" --output-dir sc-$v $in > sc-$v.log 2>&1
+--- score2.txt, lf: exit=139 (segmentation fault)
+  ERROR lines (peptide not found in protein): 0
+  0 proteins, NSAF nan on 0
+--- score2.txt, crlf-psmid: exit=0
+  log:    Protein Q9U8Z4^M doesn't have the full sequence
+  ERROR lines (peptide not found in protein): 0
+  34 proteins, NSAF nan on 15
+--- score2.txt, lf-psmid: exit=0
+  ERROR lines (peptide not found in protein): 3
+  24 proteins, NSAF nan on 0
+
+# repro.sh exit=0

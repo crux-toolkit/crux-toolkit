@@ -1,0 +1,24 @@
+# issue: #409
+# date: 2026-12-10T20:12:25Z
+# platform: Linux x86_64
+# Crux version 5.0.0-b8166f05d-2026-11-22
+
+setup (tide-index, tide-search, percolator) exit=0
+/mnt/c/Users/acquayefrank/Code/crux-toolkit/test/triage/issue-409/repro.sh: line 17: 30587 Segmentation fault      (core dumped) "$CRUX" spectral-counts --no-analytics T --threshold 0.99 --protein-database ../db/yeast.fasta --output-dir sc$i ../$psms > sc$i.log 2>&1
+/mnt/c/Users/acquayefrank/Code/crux-toolkit/test/triage/issue-409/repro.sh: line 17: 30593 Segmentation fault      (core dumped) "$CRUX" spectral-counts --no-analytics T --threshold 0.99 --protein-database ../db/yeast.fasta --output-dir sc$i ../$psms > sc$i.log 2>&1
+/mnt/c/Users/acquayefrank/Code/crux-toolkit/test/triage/issue-409/repro.sh: line 17: 30585 Segmentation fault      (core dumped) "$CRUX" spectral-counts --no-analytics T --threshold 0.99 --protein-database ../db/yeast.fasta --output-dir sc$i ../$psms > sc$i.log 2>&1
+/mnt/c/Users/acquayefrank/Code/crux-toolkit/test/triage/issue-409/repro.sh: line 17: 30583 Segmentation fault      (core dumped) "$CRUX" spectral-counts --no-analytics T --threshold 0.99 --protein-database ../db/yeast.fasta --output-dir sc$i ../$psms > sc$i.log 2>&1
+/mnt/c/Users/acquayefrank/Code/crux-toolkit/test/triage/issue-409/repro.sh: line 17: 30594 Segmentation fault      (core dumped) "$CRUX" spectral-counts --no-analytics T --threshold 0.99 --protein-database ../db/yeast.fasta --output-dir sc$i ../$psms > sc$i.log 2>&1
+run 1 exit=0
+run 2 exit=139
+run 3 exit=0
+run 4 exit=139
+run 5 exit=139
+run 6 exit=0
+run 7 exit=139
+run 8 exit=139
+5 of 8 concurrent runs failed
+run with no PSM passing --threshold: exit=1 FATAL: No matches passed the threshold!
+left in the working directory: yeast-binary-fasta 
+
+# repro.sh exit=0

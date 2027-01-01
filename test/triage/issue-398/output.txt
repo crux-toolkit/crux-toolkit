@@ -1,0 +1,12 @@
+# issue: #398
+# date: 2026-12-11T07:26:02Z
+# platform: Linux x86_64
+# Crux version 5.0.0-b8166f05d-2026-11-22
+
+ptr_fun(make_pair) in AssignConfidenceApplication.cpp: 0
+  still in src/app/CreateDocs.cpp:396:                  not1(ptr_fun<int, int>(isspace))));
+  still in src/app/CreateDocs.cpp:398:                  not1(ptr_fun<int, int>(isspace))).base(), comment.end());
+Crux version 5.0.0-b8166f05d-2026-11-22
+  built with: CMAKE_CXX_COMPILER_AR:FILEPATH=/usr/bin/gcc-ar-13
+
+# repro.sh exit=0

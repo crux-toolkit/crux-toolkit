@@ -1,0 +1,13 @@
+# issue: #501
+# date: 2026-12-11T07:29:48Z
+# platform: Linux x86_64
+# Crux version 5.0.0-b8166f05d-2026-11-22
+
+  sample.target.pep.xml used by 6 rows (pepXML, search_engine="Crux")
+  sample.target.psms.txt used by 1 rows (tab: file scan charge...)
+  sample2.target.psms.txt used by 1 rows (tab: file scan charge...)
+  test.target.txt used by 5 rows (tab: PSMId filename score...)
+  three_psms.psms.txt used by 1 rows (tab: file_idx scan charge...)
+commented-out rows: spectral-counts-mzid 
+
+# repro.sh exit=0

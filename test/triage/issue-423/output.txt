@@ -1,0 +1,18 @@
+# issue: #423
+# date: 2026-12-11T07:14:24Z
+# platform: Linux x86_64
+# Crux version 5.0.0-b8166f05d-2026-11-22
+
+comet exit=0
+percolator --mzid-output T exit=0 
+  files written: percolator.decoy.peptides.txt percolator.decoy.psms.txt percolator.log.txt percolator.params.txt percolator.target.peptides.txt percolator.target.psms.txt 
+psm-convert mzidentml exit=0 
+--- pc/psm-convert.mzid: xmllint exit=3, 639 validity errors
+    484 Schemas validity error : Element 'DBSequence': The attribute 'searchDatabase_ref' is required but missing.
+    150 Schemas validity error : Element 'SpectrumIdentificationResult': The attribute 'spectraData_ref' is required but missing.
+      1 Schemas validity error : Element 'SpectrumIdentificationProtocol': The attribute 'analysisSoftware_ref' is required but missing.
+      1 Schemas validity error : Element 'SpectrumIdentification': Missing child element(s). Expected is one of ( InputSpectra, SearchDatabaseRef ).
+      1 Schemas validity error : Element 'SpectrumIdentification', attribute 'activityDate': '' is not a valid value of the atomic type 'xs:dateTime'.
+      1 Schemas validity error : Element 'SpectraData': Missing child element(s). Expected is one of ( ExternalFormatDocumentation, FileFormat, SpectrumIDFormat ).
+
+# repro.sh exit=0

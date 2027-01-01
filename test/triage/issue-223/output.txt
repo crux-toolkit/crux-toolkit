@@ -1,0 +1,10 @@
+# issue: #223
+# date: 2026-12-11T07:32:00Z
+# platform: Linux x86_64
+# Crux version 5.0.0-b8166f05d-2026-11-22
+
+params file: 2387 lines, 397 options
+  section: # Comet Parameters #
+  first 10 options in file order: max-charge-feature output-file verbosity parameter-file overwrite min-length max-length min-mass max-mass min-peaks 
+
+# repro.sh exit=0

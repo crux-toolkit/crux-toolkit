@@ -1,0 +1,12 @@
+# issue: #162
+# date: 2026-12-11T08:27:20Z
+# platform: Linux x86_64
+# Crux version 5.0.0-b8166f05d-2026-11-22
+
+docs from b8166f05d
+crux-api.html last changed: bb144dc92 2007-10-03
+types described: amino_acid chemical_modification peptide  database peptide_iterator peak spectrum peak_iterator spectrum_collection spectrum_iterator peptide_spectrum_match psm_score_function 
+mentions CruxApplication: 0
+src classes it names that exist: 0
+
+# repro.sh exit=0

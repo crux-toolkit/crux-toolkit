@@ -1,0 +1,9 @@
+# issue: #325
+# date: 2026-12-11T07:32:17Z
+# platform: Linux x86_64
+# Crux version 5.0.0-b8166f05d-2026-11-22
+
+test/lint/exclude_rules.txt:11:readability/casting
+readability/casting findings: 529 in 85 files
+
+# repro.sh exit=0

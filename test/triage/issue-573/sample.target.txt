@@ -1,0 +1,6 @@
+file	scan	charge	spectrum precursor m/z	spectrum neutral mass	peptide mass	delta_cn	delta_lcn	exact p-value	refactored xcorr	xcorr rank	distinct matches/spectrum	sequence	modifications	cleavage type	protein id	flanking aa	target/decoy
+../../../data/rep1/Pf_R15-600_MixES-Sol_SG-1_rKCTi_VO3_101_210221090157.mzML	10775	2	401.2664	800.5182	800.5120	1.85696	2.14727	5.9777999e-05	0.85000000	1	523	LISSLLR		trypsin-full-digest	sp|Q9BQ52|RNZ2_HUMAN(624)	RT	target
+../../../data/rep1/Pf_R15-600_MixES-Sol_SG-1_rKCTi_VO3_101_210221090157.mzML	10775	2	401.2664	800.5182	800.5120	0	0.290315	0.0043003009	0.60000000	2	523	SVTIILR		trypsin-full-digest	PF3D7_0308200.1-p1(371)	KG	target
+../../../data/rep1/Pf_R15-600_MixES-Sol_SG-1_rKCTi_VO3_101_210221090157.mzML	10775	2	401.2664	800.5182	799.5140	0	0.290315	0.0043003009	0.60000000	3	523	RRSLIR		trypsin-full-digest	PF3D7_1475900.1-p1(576)	KN	target
+../../../data/rep1/Pf_R15-600_MixES-Sol_SG-1_rKCTi_VO3_101_210221090157.mzML	10775	2	401.2664	800.5182	799.5140	0.290315	0.290315	0.0043003009	0.60000000	4	523	RRSILR		trypsin-full-digest	sp|Q9UMN6|KMT2B_HUMAN(600)	KE	target
+../../../data/rep1/Pf_R15-600_MixES-Sol_SG-1_rKCTi_VO3_101_210221090157.mzML	10775	2	401.2664	800.5182	798.5076	0.221109	0	0.0083910062	0.55000000	5	523	ASLKPRK		trypsin-full-digest	sp|Q66LE6|2ABD_HUMAN(396)	RV	target

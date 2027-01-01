@@ -1,0 +1,11 @@
+# issue: #735
+# date: 2026-12-11T07:26:06Z
+# platform: Linux x86_64
+# Crux version 5.0.0-b8166f05d-2026-11-22
+
+ext/patches/comet/CMakeLists.txt:49:        -O3 -fpermissive -Wall -Wextra -Wno-write-strings
+ext/patches/comet/CMakeLists.txt:55:        -g -O0 -fpermissive -Wall -Wextra -Wno-write-stri
+ext/patches/comet/CMakeLists.txt:126:      -O3 -static -std=c++14 -fpermissive -Wall -Wextra 
+ext/patches/comet/CMakeLists.txt:132:      -O0 -static -std=c++14 -g -fpermissive -Wall -Wext
+
+# repro.sh exit=0

@@ -1,0 +1,19 @@
+# issue: #85
+# date: 2026-12-11T08:30:23Z
+# platform: Linux x86_64
+# Crux version 5.0.0-b8166f05d-2026-11-22
+
+crux tide-index: 34 options; matching /mod|cleav/: 11
+  [--cterm-peptide-mods-spec <string>]
+  [--cterm-protein-mods-spec <string>]
+  [--max-mods <integer>]
+  [--min-mods <integer>]
+  [--missed-cleavages <integer>]
+  [--mod-precision <integer>]
+  [--mods-spec <string>]
+  [--nterm-peptide-mods-spec <string>]
+  [--nterm-protein-mods-spec <string>]
+  [--auto-modifications T|F]
+  [--auto-modifications-spectra <string>]
+
+# repro.sh exit=0

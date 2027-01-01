@@ -1,0 +1,20 @@
+# issue: #753
+# date: 2026-12-10T19:38:10Z
+# platform: Linux x86_64
+# Crux version 5.0.0-b8166f05d-2026-11-22
+
+tide-index exit=0
+--- tide-search sliced-mzml.mzML: exit=0
+  scan 82: input 94.381185 (minute) -> reported retention time 94.3812
+  scan 74: input 94.324436666667 (minute) -> reported retention time 94.3244
+  scan 20: input 94.013328333333 (minute) -> reported retention time 94.0133
+--- tide-search small.raw2xml.mzXML: exit=0
+  scan 34: input 20.5749 (seconds, PT..S) -> reported retention time 20.5749
+  scan 33: input 19.7116 (seconds, PT..S) -> reported retention time 19.7116
+  scan 14: input 7.8013 (seconds, PT..S) -> reported retention time 7.8013
+--- tide-search demo.ms2: exit=0
+  scan 120: input 4.5967 (I RTime, minutes) -> reported retention time 275.8020
+  scan 17: input 3.5071 (I RTime, minutes) -> reported retention time 210.4260
+  scan 80: input 7.2660 (I RTime, minutes) -> reported retention time 435.9600
+
+# repro.sh exit=0

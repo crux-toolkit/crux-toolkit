@@ -1,0 +1,17 @@
+# issue: #707
+# date: 2026-12-10T19:40:23Z
+# platform: Linux x86_64
+# Crux version 5.0.0-b8166f05d-2026-11-22
+
+tide-search exit=0
+tide-search.txt protein id (row 1): COPY_YGL009C(98),YGL009C(98)
+make-pin exit=0
+pin header: Proteins is column 27 of 27
+pin row: 28 fields; Proteins..end = [COPY_YGL009C][YGL009C]
+pin row: 28 fields; Proteins..end = [COPY_YBR115C][YBR115C]
+percolator exit=0
+percolator call: INFO: percolator --results-peptides perc/percolator.target.peptides.txt --decoy-results-peptides perc/percolator.decoy.peptides.txt --results-psms perc/percolator.target.psms.txt --de
+percolator target PSMs whose proteinIds has 1 protein(s): 13
+e.g. proteinIds [YOR168W] (every peptide here is in 2 proteins)
+
+# repro.sh exit=0

@@ -1,0 +1,12 @@
+# issue: #94
+# date: 2026-12-10T19:49:35Z
+# platform: Linux x86_64
+# Crux version 5.0.0-b8166f05d-2026-11-22
+
+bullseye exit=0
+hardklor exit=0
+be/hardklor.mono.txt: 2072 lines, line 2: P 418.2200 1 2516.7000 419.2273 419.2273-420.3209 0.2537 _ 0.9844
+hk/hardklor.mono.txt: 2072 lines, line 2: P 418.2200 1 2516.7000 419.2273 419.2273-420.3209 0.2537 _ 0.9844
+bullseye and hardklor hardklor.mono.txt are identical
+
+# repro.sh exit=0

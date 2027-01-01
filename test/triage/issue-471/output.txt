@@ -1,0 +1,21 @@
+# issue: #471
+# date: 2026-12-09T22:19:17Z
+# platform: Linux x86_64
+# Crux version 5.0.0-0f57aa531-2026-09-29
+
+tide-index exit=0 (default static mod C+57.02146)
+--- tide-search --pepxml-output T: exit=0
+  spectrum_query=23 mod_aminoacid_mass=6 nan=0 static-C-mods=6
+  e.g. <mod_aminoacid_mass position="5" mass="160.0307"/>
+  e.g. <mod_aminoacid_mass position="7" mass="160.0307"/>
+--- psm-convert tide-search.txt pepxml: exit=0
+  spectrum_query=23 mod_aminoacid_mass=6 nan=0 static-C-mods=6
+  e.g. <mod_aminoacid_mass position="5" mass="160.0307"/>
+  e.g. <mod_aminoacid_mass position="7" mass="160.0307"/>
+--- percolator --pepxml-output T on tide-search.txt: exit=0
+  spectrum_query=9 mod_aminoacid_mass=0 nan=0 static-C-mods=0
+  pin peptides with C: 4, with a C[...] mass: 0
+  e.g. pin peptide: R.LAVCGIAAICQK.R
+  e.g. pin peptide: K.LSAIESLAGVEILCSDK.T
+
+# repro.sh exit=0

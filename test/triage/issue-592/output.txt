@@ -1,0 +1,22 @@
+# issue: #592
+# date: 2026-12-11T07:19:12Z
+# platform: Linux x86_64
+# Crux version 5.0.0-b8166f05d-2026-11-22
+
+diameter exit=0 
+  diameter.features.pin
+  diameter.log.txt
+  diameter.params.txt
+  diameter.psm-features.filtered.txt
+  diameter.psm-features.txt
+  diameter.tmp.txt
+  diameter_test.mzXML.spectrumrecords.ms1
+  diameter_test.mzXML.spectrumrecords.ms2
+  percolator-output
+  percolator-output/percolator.decoy.peptides.txt
+  percolator-output/percolator.decoy.psms.txt
+  percolator-output/percolator.target.peptides.txt
+  percolator-output/percolator.target.psms.txt
+  percolator-output/percolator.weights.txt
+
+# repro.sh exit=0

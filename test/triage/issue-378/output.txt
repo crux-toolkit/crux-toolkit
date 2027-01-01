@@ -1,0 +1,15 @@
+# issue: #378
+# date: 2026-12-10T19:43:16Z
+# platform: Linux x86_64
+# Crux version 5.0.0-b8166f05d-2026-11-22
+
+input columns: id label scannr main_var_xx_swath_prelim_score var_bseries_score var_dotprod_score var_elution_model_fit_score var_intensity_score var_isotope_correlation_score...
+percolator exit=0
+INFO: Warning: protein decoy prefix decoy_ doesn't match the decoy protein identifier DECOY_AQUA4SWATH_YeastB.
+INFO: Calculating posterior error probabilities (PEPs).
+percolator.target.psms.txt columns: PSMId score q-value posterior_error_prob peptide proteinIds rt
+  row 1: AQUA4SWATH_HMLangeE_DQSVGDPNVDLIR(UniMod:267)/2_run0_split_napedro_L120224_001_SW_combined.featureXML 0 0.0891089 0.364829 -.DQSVGDPNVDLIR.- AQUA4SWATH_HMLangeE nan
+percolator.target.peptides.txt columns: PSMId score q-value posterior_error_prob peptide proteinIds rt
+  row 1: AQUA4SWATH_HMLangeE_DQSVGDPNVDLIR(UniMod:267)/2_run0_split_napedro_L120224_001_SW_combined.featureXML 0 0.0891089 0.364829 -.DQSVGDPNVDLIR.- AQUA4SWATH_HMLangeE nan
+
+# repro.sh exit=0

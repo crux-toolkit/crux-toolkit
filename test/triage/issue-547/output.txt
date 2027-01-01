@@ -1,0 +1,10 @@
+# issue: #547
+# date: 2026-12-11T08:33:14Z
+# platform: Linux x86_64
+# Crux version 5.0.0-b8166f05d-2026-11-22
+
+comet exit=0; comet.txt e-value column: 1
+make-pin exit=0; pin columns: SpecId Label filename ScanNr rt ExpMass CalcMass lnrSp deltCn XCorr byIonsMatched byIonsTotal Sp IonFrac PepLen Charge1 Charge2 Charge3 enzN enzC enzInt lnNumSP dM absdM Peptide Proteins
+  E-value-like features: 0
+
+# repro.sh exit=0

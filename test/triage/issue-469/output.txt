@@ -1,0 +1,15 @@
+# issue: #469
+# date: 2026-12-10T20:14:41Z
+# platform: Linux x86_64
+# Crux version 5.0.0-b8166f05d-2026-11-22
+
+comet exit=0; comet.pin peptides with n[: 332
+percolator exit=0 
+percolator --pepxml-output T exit=0  (1 pep.xml)
+percolator.target.psms.txt rows with n[: 21, e.g. K.n[42.0106]NKSGPTPTR.S
+psm-convert comet/comet.txt exit=0 
+  830 rows, 332 with an n-terminal mod in modifications, 150 distinct scans
+psm-convert perc/percolator.target.psms.txt exit=0 
+  118 rows, 0 with an n-terminal mod in modifications, 3 distinct scans
+
+# repro.sh exit=0

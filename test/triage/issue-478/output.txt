@@ -1,0 +1,11 @@
+# issue: #478
+# date: 2026-12-10T19:48:47Z
+# platform: Linux x86_64
+# Crux version 5.0.0-b8166f05d-2026-11-22
+
+source: 166:  for (int fragCharge = 1; fragCharge < maxCharge; fragCharge++) {
+plain.ms2 (precursor charges: 2+ ): exit=0 Deleted 0 precursor, 10 isotope and 0 out-of-range peaks
+pairs.ms2 (precursor charges: 2+ ): exit=0 Deleted 0 precursor, 11 isotope and 0 out-of-range peaks
+pairs.ms2 should delete 2 more isotope peaks than plain.ms2 (one per pair); 1 more means the 2+ pair was not checked.
+
+# repro.sh exit=0

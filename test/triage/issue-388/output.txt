@@ -1,0 +1,20 @@
+# issue: #388
+# date: 2026-12-09T22:24:10Z
+# platform: Linux x86_64
+# Crux version 5.0.0-0f57aa531-2026-09-29
+
+proteins: 56 + 56 I/L twins
+tide-index exit=0
+--- tide-search --top-match 5: exit=0
+  scan 129 z=2 xcorr=-0.00052729 ranks: 2 3 peptides: EIEEITGVR ELEELTGVR
+  scan 37 z=2 xcorr=-0.01391114 ranks: 2 3 peptides: LAVCGIAAICQK IAVCGIAAICQK
+  scan 120 z=2 xcorr=0.04299834 ranks: 2 3 peptides: TIENNVK TLENNVK
+  tied groups (same scan, charge and xcorr): 17, with unequal ranks: 17
+--- tide-search --top-match 1: exit=0
+  tied groups (same scan, charge and xcorr): 0, with unequal ranks: 0
+  22/1: ranks 1 and 2 both xcorr=0.62858182 (NFLETVELQVGLK, NFIETVEIQVGIK); rows under --top-match 1: 1
+  77/2: ranks 1 and 2 both xcorr=0.50675191 (NFLETVELQVGLK, NFIETVEIQVGIK); rows under --top-match 1: 1
+  141/3: ranks 1 and 2 both xcorr=0.09610565 (NFLETVELQVGLK, NFIETVEIQVGIK); rows under --top-match 1: 1
+spectra tied at the top xcorr: 3; reported with a single row under --top-match 1: 3
+
+# repro.sh exit=0

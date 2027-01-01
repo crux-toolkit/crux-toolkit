@@ -1,0 +1,22 @@
+# issue: #457
+# date: 2026-12-11T07:15:30Z
+# platform: Linux x86_64
+# Crux version 5.0.0-b8166f05d-2026-11-22
+
+mods in the input:  2 accession="UNIMOD:35" name="Oxidation"; 9 accession="UNIMOD:4" name="Carbamidomethyl";
+--- variant acc: 125 REV_ lines; make-pin exit=0 
+        7 ERROR: Cannot find first,last scan from spectrumID:file=DTAN
+        7 ERROR: Error parsing scans line:file=DTAN
+        8 ERROR: Unknown modification: 0.N
+  pin rows by Label: -1=34 1=1 
+--- variant id: 250 REV_ lines; make-pin exit=1 FATAL: No decoy matches found!  Did you set 'decoy-prefix' properly?
+        7 ERROR: Cannot find first,last scan from spectrumID:file=DTAN
+        7 ERROR: Error parsing scans line:file=DTAN
+        8 ERROR: Unknown modification: 0.N
+--- variant both: 250 REV_ lines; make-pin exit=0 
+        7 ERROR: Cannot find first,last scan from spectrumID:file=DTAN
+        7 ERROR: Error parsing scans line:file=DTAN
+        8 ERROR: Unknown modification: 0.N
+  pin rows by Label: -1=34 1=1 
+
+# repro.sh exit=0

@@ -1,0 +1,16 @@
+# issue: #418
+# date: 2026-12-11T07:17:06Z
+# platform: Linux x86_64
+# Crux version 5.0.0-b8166f05d-2026-11-22
+
+tide-search exit=0
+cascade-search exit=0
+--- ts: param-medic lines in log: 1
+  INFO: param-medic processing input file /mnt/c/Users/acquayefrank/Code/crux-toolkit/test/smoke-tests/20100614_Velos1_TaGe_SA_K562_3.mzML...
+  precursor-window in params file: precursor-window=50
+--- cs: param-medic lines in log: 0
+  INFO: Estimation method = tdc.
+  INFO: Estimation method = tdc.
+  precursor-window in params file: precursor-window=50
+
+# repro.sh exit=0

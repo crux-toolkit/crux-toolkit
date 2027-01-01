@@ -1,0 +1,21 @@
+# issue: #756
+# date: 2026-10-31T04:59:14Z
+# platform: Linux x86_64
+# Crux version 5.0.0-0f57aa531-2026-09-29
+
+i/crlf  w/crlf  attr/                 	20100614_Velos1_TaGe_SA_K562_3.mzML
+i/crlf  w/crlf  attr/                 	20100614_Velos1_TaGe_SA_K562_4.mzML
+i/crlf  w/crlf  attr/                 	sliced-mzml.mzML
+20100614_Velos1_TaGe_SA_K562_3.mzML: 5/802 index offsets point at an element
+20100614_Velos1_TaGe_SA_K562_4.mzML: 7/672 index offsets point at an element
+sliced-mzml.mzML: 1/101 index offsets point at an element
+--- sliced-mzml.mzML: exit=249
+INFO:    - Load spectra:/mnt/c/Users/acquayefrank/Code/crux-toolkit/test/smoke-tests/sliced-mzml.mzML(1) : parseOffset() 4: Syntax error parsing XML.
+--- lf-stale.mzML: exit=249
+INFO:    - Load spectra:lf-stale.mzML(1) : parseOffset() 4: Syntax error parsing XML.
+--- crlf-reidx.mzML: exit=0
+PSM rows: 344
+--- lf-reidx.mzML: exit=0
+PSM rows: 344
+
+# repro.sh exit=0
