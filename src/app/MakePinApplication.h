@@ -24,6 +24,9 @@ class MakePinApplication: public CruxApplication {
 
  public:
 
+  /// The warning for input in which no PSM has a retention time
+  static const char* const NO_RETENTION_TIMES;
+
   /**
    * \returns a blank MakePinApplication object
    */

@@ -101,7 +101,7 @@ class SpectrumZState {
   );
 
   /**
-   * \returns The retention time for this z-state
+   * \returns The retention time for this z-state, NaN if unknown
    */
   double getRTime() const;
 

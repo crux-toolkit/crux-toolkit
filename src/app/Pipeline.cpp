@@ -228,6 +228,7 @@ int PipelineApplication::runPostProcessor(
   string pin;
   if (resultsFiles.size() == 1 && StringUtils::IEndsWith(resultsFiles.front(), ".pin")) {
     pin = resultsFiles.front();
+    PercolatorApplication::warnIfNoRetentionTimes(pin);
   } else {
     // If passed anything but a single pin file, run make-pin
     pin = make_file_path("make-pin.pin");

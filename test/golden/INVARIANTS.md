@@ -6,7 +6,7 @@ The golden tests also check scientific invariants on every output they produce (
 
 | Check | Definition |
 |---|---|
-| `no_nan_inf` | No cell is NaN or Inf, unless TOLERANCES.md allows it for that column (none does yet). |
+| `no_nan_inf` | No cell is NaN or Inf, unless TOLERANCES.md allows it for that column (only `rt` in the pin). |
 | `target_decoy_symmetry` | Targets and decoys have the same columns. Every feature is finite for both. Each feature in the derivation table below is derived from its source the same way for targets and decoys. This is checked row by row, and violations are reported by label. |
 | `monotone_qvalues` | With rows sorted from the best score to the worst, by the score the q-values were computed from, q-values never decrease. Rows with tied scores form a group. No q-value in a group may be below the largest q-value of a better group. |
 | `peptide_mass` | `M = Σ residue masses + H₂O + Σ modification deltas`, within 1e-6 Da, or within the rounding of the written value if that's larger. |
@@ -72,4 +72,4 @@ Each cell is one of:
 - **Two pipelines** (see `conftest.py`): the demo one (`demo.ms2`, `small-yeast.fasta`) and a K562 one (`20100614_Velos1_TaGe_SA_K562_3.mzML`, `lfq-pipeline-human.fasta`). In the K562 one, tide-index can't make decoys for 17 low-complexity human peptides, so scan 11602 (charge 2) has 7 target candidates and 6 decoy candidates. Before the #573 fix, make-pin wrote ln 7 for the target and ln 6 for the decoy, and `target_decoy_symmetry` failed there. In the demo pipeline the counts are equal on every spectrum, which is why the check couldn't see the bug.
 
 - **assign-confidence's score.** For tide-search input, assign-confidence computes q-values from `tailor score`, not XCorr. Its log says "Automatically detected score type: tailor score". So `monotone_qvalues` sorts by `tailor score`. Sorted by XCorr, the q-values aren't monotone, which is expected.
-- **Retention time.** assign-confidence writes `retention time` as `0.0000` even though tide-search wrote it (#716, #752). None of these checks covers that; the golden file records it.
+- **Retention time.** A scan with no retention time in the spectrum file has an empty field, or `nan` in a pin, never 0 (#716, #752). `test_retention_time.py` checks every row against the spectrum file.

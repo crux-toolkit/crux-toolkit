@@ -264,6 +264,9 @@ ExternalProject_Add(
     COMMAND ${CMAKE_COMMAND} -E copy
       ${CMAKE_CURRENT_SOURCE_DIR}/patches/percolator/picked_protein/CMakeLists.txt
       ${CMAKE_CURRENT_BINARY_DIR}/build/src/percolator/src/picked_protein
+    COMMAND ${CMAKE_COMMAND}
+      -DPERCOLATOR_SRC=${CMAKE_CURRENT_BINARY_DIR}/build/src/percolator/src
+      -P ${CMAKE_CURRENT_SOURCE_DIR}/patches/percolator/unknown_retention_time.cmake
   INSTALL_COMMAND ""
 )
 

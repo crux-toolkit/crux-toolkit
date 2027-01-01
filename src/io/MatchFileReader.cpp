@@ -9,6 +9,7 @@
 
 #include "model/MatchCollection.h"
 #include "model/Modification.h"
+#include "util/RetentionTime.h"
 
 using namespace std;
 
@@ -473,6 +474,23 @@ Crux::Peptide* MatchFileReader::parsePeptide() {
   return peptide;
 }
 
+/**
+ * Set the retention time of the current row's spectrum. It stays unknown if
+ * the file has no such column or the field says so.
+ */
+void MatchFileReader::parseRetentionTime(Crux::Spectrum* spectrum) {
+  if (empty(RETENTION_TIME_COL)) {
+    return;
+  }
+  double rtime;
+  const string& text = getString(RETENTION_TIME_COL);
+  if (!RetentionTime::TryParse(text, &rtime)) {
+    carp(CARP_FATAL, "Invalid retention time '%s' for scan %d.",
+         text.c_str(), spectrum->getFirstScan());
+  }
+  spectrum->setRTime(rtime);
+}
+
 Crux::Spectrum* MatchFileReader::parseSpectrum() {
   
   if (getInteger(SCAN_COL) != -1) {
@@ -481,9 +499,7 @@ Crux::Spectrum* MatchFileReader::parseSpectrum() {
                               getFloat(SPECTRUM_PRECURSOR_MZ_COL),
                               vector<int>(1, getInteger(CHARGE_COL)),
                               getString(FILE_COL));
-    if (!empty(RETENTION_TIME_COL)) {
-      new_spectrum->setRTime(getFloat(RETENTION_TIME_COL));
-    }
+    parseRetentionTime(new_spectrum);
     return new_spectrum;
   } else {
     // This part allows Percolator output files to be read in
@@ -502,9 +518,7 @@ Crux::Spectrum* MatchFileReader::parseSpectrum() {
                               getFloat(SPECTRUM_PRECURSOR_MZ_COL),
                               vector<int>(1, stoi(tokens[3])),
                               getString(FILE_COL));
-    if (!empty(RETENTION_TIME_COL)) {
-      new_spectrum->setRTime(getFloat(RETENTION_TIME_COL));
-    }
+    parseRetentionTime(new_spectrum);
     return new_spectrum;
   }
     

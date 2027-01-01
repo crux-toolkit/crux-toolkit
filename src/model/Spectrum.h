@@ -65,7 +65,7 @@ class Spectrum{
   bool             has_mz_peak_array_; ///< Is the mz_peak_array populated.
   Peak         **mz_peak_array_;  ///< Allows rapid peak retrieval by mz.
   bool             charge_state_assigned_;
-  FLOAT_T          retention_time_;
+  FLOAT_T          retention_time_;  ///< NaN if unknown (RetentionTime.h)
 
   // added by Yang
   FLOAT_T iso_window_lower_mz_;
@@ -144,7 +144,8 @@ class Spectrum{
   FLOAT_T getIsoWindowUpperMZ() const;
   bool assignZStateDIA();
 
-  FLOAT_T getRTime() const;
+  FLOAT_T getRTime() const;  ///< NaN if unknown; ask hasRTime() first
+  bool hasRTime() const;
   void setRTime(double retention_time);
   /**
    * Prints a spectrum object to file.

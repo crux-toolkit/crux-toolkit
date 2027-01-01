@@ -24,6 +24,7 @@
 #include <vector>
 #include "header.pb.h"
 #include "spectrum.pb.h"
+#include "util/RetentionTime.h"
 
 using namespace std;
 
@@ -34,7 +35,7 @@ class Spectrum {
  public:
   // Manual instantiation and specification
   Spectrum(int spectrum_number, double precursor_m_z)
-    : spectrum_number_(spectrum_number), rtime_(0.0),
+    : spectrum_number_(spectrum_number), rtime_(RetentionTime::Unknown()),
       precursor_m_z_(precursor_m_z) {
   }
   void ReservePeaks(int num) {
@@ -55,7 +56,8 @@ class Spectrum {
 
   int SpectrumNumber() const { return spectrum_number_; }
   double PrecursorMZ() const { return precursor_m_z_; }
-  double RTime() const { return rtime_; }
+  double RTime() const { return rtime_; }  // NaN if unknown
+  bool HasRTime() const { return RetentionTime::IsKnown(rtime_); }
 
   int NumChargeStates() const { return charge_states_.size(); }
   int ChargeState(int index) const { return charge_states_[index]; }

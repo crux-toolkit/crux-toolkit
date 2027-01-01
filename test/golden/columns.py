@@ -10,6 +10,7 @@ EXACT = Column("exact")
 ABS_DA = Column("abs_da")
 REL = Column("rel")
 QVALUE = Column("qvalue")
+REL_OR_NAN = Column("rel", allow_nan=True)
 
 # tide-search.target.txt and tide-search.decoy.txt
 TIDE_SEARCH_TSV = {
@@ -71,7 +72,7 @@ MAKE_PIN = {
     "Label": EXACT,
     "filename": EXACT,
     "ScanNr": EXACT,
-    "rt": REL,
+    "rt": REL_OR_NAN,
     "ExpMass": ABS_DA,
     "CalcMass": ABS_DA,
     "deltLCn": REL,

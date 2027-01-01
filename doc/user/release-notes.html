@@ -83,6 +83,24 @@
     <h4>Minor changes</h4>
     <ul>
 	  <li>29 December 2026: Updated to Comet 2026.03.1. </li>
+      <li>1 January 2027: An unknown retention time is now written as an empty
+      field instead of 0 or <code>nan</code> (issues #716 and #752). This
+      changes the <code>retention time</code> column of
+      <code>tide-search</code>, <code>cascade-search</code> and
+      <code>assign-confidence</code> output, and the <code>rt</code> column of
+      <code>crux percolator</code> output. Pin files, from
+      <code>make-pin</code> or <code>psm-convert</code>, have <code>nan</code>
+      in the <code>rt</code> column, because Percolator does not accept an
+      empty field there. mzTab
+      has <code>null</code>, and Percolator's pepXML leaves out
+      <code>retention_time_sec</code>. Scripts that read these columns as
+      numbers may need a change. All readers, including <code>crux
+      lfq</code>, accept an empty field, <code>nan</code>, <code>null</code>
+      or a missing column as unknown, and stop on other text that is not a
+      number. <code>make-pin</code> and <code>crux percolator</code> warn if no
+      PSM has a retention time, as with Comet's <code>.txt</code> and
+      <code>.pin</code> files; its <code>.pep.xml</code> file has them. Known
+      retention times, scores and q-values are unchanged.</li>
       <li>20 December 2026: <code>make-pin</code> and <code>crux
       percolator</code> now give each decoy PSM the
       <code>lnNumDSP</code>/<code>lnNumSP</code> feature of its spectrum's

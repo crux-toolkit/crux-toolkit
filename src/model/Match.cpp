@@ -30,6 +30,7 @@
 #include "Peptide.h"
 #include "util/Params.h"
 #include "util/FileUtils.h"
+#include "util/RetentionTime.h"
 
 #include <string>
 
@@ -279,7 +280,8 @@ void Match::printOneMatchField(
     break;
   case RETENTION_TIME_COL:
     output_file->setColumnCurrentRow((MATCH_COLUMNS_T)column_idx, 
-                                      spectrum->getRTime());
+                                      RetentionTime::ToString(spectrum->getRTime(),
+                                        Params::GetInt("mass-precision")));
     break;
   case SPECTRUM_PRECURSOR_MZ_COL:
     output_file->setColumnCurrentRow((MATCH_COLUMNS_T)column_idx, 

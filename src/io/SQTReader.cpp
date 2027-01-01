@@ -12,6 +12,7 @@
 #include "LineFileReader.h"
 #include "MatchCollectionParser.h"
 #include "SQTReader.h"
+#include "util/RetentionTime.h"
 #include "util/StringUtils.h"
 
 using namespace std;
@@ -292,9 +293,11 @@ void SQTReader::parseInfo(const string& line) {
   vector<string> tokens = StringUtils::Split(line, '\t');
   if (tokens.size() >= 3 && tokens[1] == "RTime" && current_spectrum_ != NULL) {
     double rtime;
-    if (StringUtils::TryFromString(tokens[2], &rtime)) {
-      current_spectrum_->setRTime(rtime);
+    if (!RetentionTime::TryParse(tokens[2], &rtime)) {
+      carp(CARP_FATAL, "Invalid retention time '%s' for scan %d.",
+           tokens[2].c_str(), current_spectrum_->getFirstScan());
     }
+    current_spectrum_->setRTime(rtime);
   }
 }
 

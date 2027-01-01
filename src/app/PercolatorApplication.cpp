@@ -14,6 +14,7 @@
 #include "util/CarpStreamBuf.h"
 #include "util/FileUtils.h"
 #include "util/Params.h"
+#include "util/RetentionTime.h"
 #include "util/StringUtils.h"
 #include "io/MzIdentMLWriter.h"
 #include "model/ProteinMatchCollection.h"
@@ -43,6 +44,7 @@ PercolatorApplication::~PercolatorApplication() {
 int PercolatorApplication::main(int argc, char** argv) {
   vector<string> inputs = Params::GetStrings("peptide-spectrum matches");
   string input_pin = inputs.front();
+  bool made_pin = false;
 
   // Check if we need to run make-pin first
   if (inputs.size() > 1 ||
@@ -105,6 +107,7 @@ int PercolatorApplication::main(int argc, char** argv) {
         carp(CARP_FATAL, "make-pin failed. Not running Percolator.");
       }
       carp(CARP_INFO, "File conversion complete.");
+      made_pin = true;
     }
   }
 
@@ -116,7 +119,35 @@ int PercolatorApplication::main(int argc, char** argv) {
                       "--percolator-seed option.");
   }
 
+  if (!made_pin) {
+    warnIfNoRetentionTimes(input_pin);
+  }
   return main(input_pin);
+}
+
+void PercolatorApplication::warnIfNoRetentionTimes(const string& pin) {
+  ifstream in(pin.c_str());
+  string line;
+  if (!getline(in, line)) {
+    return; // Percolator reports missing and empty files
+  }
+  const vector<string> header = StringUtils::Split(StringUtils::ToLower(StringUtils::Trim(line)), '\t');
+  size_t col = 0;
+  while (col < header.size() && header[col] != "rt" && header[col] != "retentiontime") {
+    col++;
+  }
+  if (col < header.size()) {
+    while (getline(in, line)) {
+      const vector<string> fields = StringUtils::Split(line, '\t');
+      double rtime;
+      // The optional second line holds default directions, not a PSM.
+      if (fields.size() > col && StringUtils::ToLower(fields[0]) != "defaultdirection" &&
+          (!RetentionTime::TryParse(fields[col], &rtime) || RetentionTime::IsKnown(rtime))) {
+        return;
+      }
+    }
+  }
+  carp(CARP_WARNING, "%s", MakePinApplication::NO_RETENTION_TIMES);
 }
 
 /**

@@ -18,6 +18,11 @@
 
 using namespace std;
 
+const char* const MakePinApplication::NO_RETENTION_TIMES =
+  "No PSM in the input has a retention time, so retention times will be "
+  "unknown in the output. Comet's .txt and .pin files don't have them, but "
+  "its .pep.xml file does.";
+
 /**
  * \returns a blank PercolatorApplication object
  */
@@ -54,6 +59,7 @@ int MakePinApplication::main(const vector<string>& paths) {
   MatchCollection* decoy_collection = new MatchCollection();
 
   int max_charge = 0;
+  bool has_rtime = false;
   // Decoy matches from input files that hold no target matches, i.e. the
   // decoy files of separate target and decoy searches.
   vector<Crux::Match*> separate_decoys;
@@ -86,6 +92,7 @@ int MakePinApplication::main(const vector<string>& paths) {
         target_collection->addMatch(match);
         has_targets = true;
       }
+      has_rtime = has_rtime || match->getSpectrum()->hasRTime();
       int charge = match->getCharge();
       if (charge > max_charge) {
         max_charge = charge;
@@ -111,6 +118,10 @@ int MakePinApplication::main(const vector<string>& paths) {
     carp(CARP_FATAL, "No target matches found!");
   } else if (decoy_collection->getMatchTotal() == 0) {
     carp(CARP_FATAL, "No decoy matches found!  Did you set 'decoy-prefix' properly?");
+  }
+
+  if (!has_rtime) {
+    carp(CARP_WARNING, "%s", NO_RETENTION_TIMES);
   }
 
   //prepare output file 

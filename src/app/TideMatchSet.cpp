@@ -2,6 +2,7 @@
 
 #include "TideMatchSet.h"
 #include "util/Params.h"
+#include "util/RetentionTime.h"
 #include "util/StringUtils.h"
 #include "tide/peptide.h"
 #include "crux_version.h"
@@ -720,8 +721,10 @@ cnt[i] counts only decoys, for i = 0-->decoy_num
         report += mztab_modifications;  // the fasta file name
         break;
       case RETENTION_TIME_COL:
+        report += RetentionTime::ToString(sc->spectrum->RTime(), mass_precision_);
+        break;
       case MZTAB_RETENTION_TIME:
-        report += StringUtils::ToString(sc->spectrum->RTime(), mass_precision_);  ;  // retention time
+        report += RetentionTime::ToString(sc->spectrum->RTime(), mass_precision_, "null");
         break;
       case MZTAB_SPECTRA_REF:
         report += "ms_run["+ StringUtils::ToString(spectrum_file_cnt+1, 0) +"]:index=" +  StringUtils::ToString(sc->spectrum->SpectrumNumber(), 0);  // the fasta file name

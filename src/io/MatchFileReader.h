@@ -25,6 +25,7 @@ class MatchFileReader: public DelimitedFileReader, public PSMReader {
     Crux::Match* parseMatch();
     Crux::Peptide* parsePeptide();
     Crux::Spectrum* parseSpectrum();
+    void parseRetentionTime(Crux::Spectrum* spectrum);
 
     int match_indices_[NUMBER_MATCH_COLUMNS];
 

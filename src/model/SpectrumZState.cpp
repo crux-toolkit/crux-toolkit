@@ -9,6 +9,7 @@
 
 #include "io/carp.h"
 #include "util/mass.h"
+#include "util/RetentionTime.h"
 
 
 /**
@@ -17,7 +18,7 @@
 SpectrumZState::SpectrumZState() {
   charge_ = 0;
   neutral_mass_ = 0;
-  rtime_ = 0;
+  rtime_ = RetentionTime::Unknown();
   area_ = 0;
 }
 
@@ -28,7 +29,7 @@ SpectrumZState::SpectrumZState(
 
   neutral_mass_ = neutral_mass;
   charge_ = charge;
-  rtime_ = 0;
+  rtime_ = RetentionTime::Unknown();
   area_ = 0;
 }
 

@@ -59,6 +59,11 @@ def _mass_tolerance(text, factor=1):
 
 # ---------------------------------------------------------------- no_nan_inf
 
+# An unknown retention time is nan in a pin: Percolator stops on an empty
+# field there (#716, #752). test_retention_time.py checks which scans have it.
+PIN_NAN_ALLOWED = ("rt",)
+
+
 def no_nan_inf(table, allowed=()):
   header, rows = table
   out = []
@@ -292,7 +297,7 @@ def pin_symmetry(pin, tide_target, tide_decoy):
     d = dict(zip(t_head, row))
     target_count[(d.get("file", ""), d["scan"], d["charge"])] = float(
         d["distinct matches/spectrum"])
-  out = no_nan_inf(pin)
+  out = no_nan_inf(pin, allowed=PIN_NAN_ALLOWED)
   counts = {"1": 0, "-1": 0}
   for r, row in enumerate(rows, start=2):
     p = dict(zip(header, row))
