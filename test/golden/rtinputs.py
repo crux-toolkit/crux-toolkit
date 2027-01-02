@@ -81,7 +81,8 @@ MZML_UNITS = {
 }
 
 
-def write_mzml(path, data, unit):
+def write_mzml(path, data, unit, times=TIMES):
+  """A spectrum whose charge is None is an MS1 scan."""
   per_minute, cv, accession, name = MZML_UNITS[unit]
 
   def param(accession, name, value="", unit=""):
@@ -121,25 +122,27 @@ def write_mzml(path, data, unit):
           f'<spectrumList count="{len(data)}" '
           'defaultDataProcessingRef="dp">\n')
   for index, (scan, mz, z, peaks) in enumerate(data):
-    time = param("MS:1000016", "scan start time", TIMES[scan] * per_minute,
+    time = param("MS:1000016", "scan start time", times[scan] * per_minute,
                  f' unitCvRef="{cv}" unitAccession="{accession}" '
                  f'unitName="{name}"')
     mz_unit = ' unitCvRef="MS" unitAccession="MS:1000040" unitName="m/z"'
+    precursor = "" if z is None else (
+        '<precursorList count="1"><precursor>'
+        '<selectedIonList count="1"><selectedIon>'
+        + param("MS:1000744", "selected ion m/z", mz, mz_unit)
+        + param("MS:1000041", "charge state", z)
+        + "</selectedIon></selectedIonList><activation>"
+        + param("MS:1000133", "collision-induced dissociation")
+        + "</activation></precursor></precursorList>")
     text += (f'<spectrum index="{index}" id="controllerType=0 '
              f'controllerNumber=1 scan={scan}" '
              f'defaultArrayLength="{len(peaks)}">'
-             + param("MS:1000580", "MSn spectrum")
-             + param("MS:1000511", "ms level", 2)
+             + (param("MS:1000579", "MS1 spectrum") if z is None else
+                param("MS:1000580", "MSn spectrum"))
+             + param("MS:1000511", "ms level", 1 if z is None else 2)
              + param("MS:1000127", "centroid spectrum")
              + '<scanList count="1">' + param("MS:1000795", "no combination")
-             + f"<scan>{time}</scan></scanList>"
-             '<precursorList count="1"><precursor>'
-             '<selectedIonList count="1"><selectedIon>'
-             + param("MS:1000744", "selected ion m/z", mz, mz_unit)
-             + param("MS:1000041", "charge state", z)
-             + "</selectedIon></selectedIonList><activation>"
-             + param("MS:1000133", "collision-induced dissociation")
-             + '</activation></precursor></precursorList>'
+             + f"<scan>{time}</scan></scanList>{precursor}"
              '<binaryDataArrayList count="2">'
              + array([m for m, _ in peaks], "MS:1000514", "m/z array")
              + array([i for _, i in peaks], "MS:1000515", "intensity array")

@@ -8,6 +8,7 @@
 #include <ostream>
 #include <sstream>
 #include <string>
+#include <tuple>
 #include <unordered_map>
 #include <unordered_set>
 #include <vector>
@@ -110,6 +111,18 @@ struct Identification {
                useForProteinQuant == other.useForProteinQuant &&
                proteinGroups == other.proteinGroups &&
                protein_id == other.protein_id;
+    }
+
+    // The order of identifications wherever the first one counts, e.g. for the
+    // retention time shown for a peak: by scan, then charge, then sequence. The
+    // other fields break ties, the file last because its path can change (#793).
+    bool operator<(const Identification& other) const {
+        return std::tie(scanId, precursorCharge, sequence, modifications,
+                        ms2RetentionTimeInMinutes, monoIsotopicMass, peptideMass,
+                        protein_id, spectralFile) <
+               std::tie(other.scanId, other.precursorCharge, other.sequence, other.modifications,
+                        other.ms2RetentionTimeInMinutes, other.monoIsotopicMass, other.peptideMass,
+                        other.protein_id, other.spectralFile);
     }
 
     Identification& operator=(const Identification& other) {
@@ -288,7 +301,7 @@ void processRange(int start, int end,
                   PpmTolerance& ppmTolerance,
                   unordered_map<string, vector<pair<double, double>>>&
                       modifiedSequenceToIsotopicDistribution,
-                  CruxLFQResults* lfqResults);
+                  vector<ChromatographicPeak>* peaks);
 
 vector<IndexedMassSpectralPeak*> peakFind(
     double idRetentionTime, const double& mass, int charge, const string& spectra_file,

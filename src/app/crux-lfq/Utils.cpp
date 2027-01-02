@@ -31,7 +31,6 @@ using std::string;
 using std::unordered_map;
 using std::vector;
 
-std::mutex mtx;          // Declare a mutex
 std::mutex csvWriteMtx;  // Mutex for CSV file writes
 
 namespace CruxLFQ {
@@ -449,7 +448,7 @@ void processRange(int start, int end,
                   PpmTolerance& ppmTolerance,
                   unordered_map<string, vector<pair<double, double>>>&
                       modifiedSequenceToIsotopicDistribution,
-                  CruxLFQResults* lfqResults) {
+                  vector<ChromatographicPeak>* peaks) {
     for (int i = start; i < end; ++i) {
         const Identification& identification = ms2IdsForThisFile[i];
 
@@ -550,12 +549,7 @@ void processRange(int start, int end,
 
         msmsFeature.calculateIntensityForThisFeature(INTEGRATE);
 
-        // May need to change this
-        {
-            std::lock_guard<std::mutex> lock(mtx);
-            lfqResults->Peaks[spectralFile].push_back(msmsFeature);
-        }
-
+        peaks->push_back(msmsFeature);
     }
 }
 
@@ -581,19 +575,23 @@ void quantifyMs2IdentifiedPeptides(
     const int numThreads = std::min(MaxThreads, static_cast<int>(ms2IdsForThisFile.size()));
     const int batchSize = (ms2IdsForThisFile.size() + numThreads - 1) / numThreads;
 
+    // Each thread has its own list of peaks. Joined in order, they are in the
+    // order of the identifications, whichever thread finishes first (#793).
+    std::vector<std::vector<ChromatographicPeak>> threadPeaks(numThreads);
+
     // Create and run threads
     std::vector<std::thread> threads;
     for (int i = 0; i < numThreads; ++i) {
         int start = i * batchSize;
         int end = std::min(start + batchSize, static_cast<int>(ms2IdsForThisFile.size()));
-        threads.emplace_back(std::thread([start, end,
+        std::vector<ChromatographicPeak>* peaks = &threadPeaks[i];
+        threads.emplace_back(std::thread([start, end, peaks,
                                           &ms2IdsForThisFile,
                                           &spectraFile,
                                           &chargeStates,
                                           &peakfindingTol,
                                           &ppmTolerance,
-                                          &modifiedSequenceToIsotopicDistribution,
-                                          &lfqResults]() {
+                                          &modifiedSequenceToIsotopicDistribution]() {
             processRange(start, end,
                          ms2IdsForThisFile,
                          spectraFile,
@@ -601,13 +599,18 @@ void quantifyMs2IdentifiedPeptides(
                          peakfindingTol,
                          ppmTolerance,
                          modifiedSequenceToIsotopicDistribution,
-                         lfqResults);
+                         peaks);
         }));
     }
 
     // Join threads
     for (auto& thread : threads) {
         thread.join();
+    }
+
+    vector<ChromatographicPeak>& filePeaks = lfqResults->Peaks[spectraFile];
+    for (const auto& peaks : threadPeaks) {
+        filePeaks.insert(filePeaks.end(), peaks.begin(), peaks.end());
     }
 }
 
@@ -1084,9 +1087,10 @@ void runErrorChecking(const string& spectraFile, CruxLFQResults& lfqResults) {
     // merge duplicate peaks and handle MBR/MSMS peakfinding conflicts
     unordered_map<IndexedMassSpectralPeak, ChromatographicPeak>
         errorCheckedPeaksGroupedByApex;
+    vector<IndexedMassSpectralPeak> apexOrder;  // the map's keys, in the order added
     vector<ChromatographicPeak> errorCheckedPeaks;
 
-    std::sort(lfqResults.Peaks[spectraFile].begin(),
+    std::stable_sort(lfqResults.Peaks[spectraFile].begin(),
               lfqResults.Peaks[spectraFile].end(),
               [](const ChromatographicPeak& a, const ChromatographicPeak& b) {
                   return a.isMbrPeak < b.isMbrPeak;
@@ -1109,7 +1113,7 @@ void runErrorChecking(const string& spectraFile, CruxLFQResults& lfqResults) {
         IndexedMassSpectralPeak apexImsPeak = tryPeak.apex.indexedPeak;
         auto it = errorCheckedPeaksGroupedByApex.find(apexImsPeak);
         if (it != errorCheckedPeaksGroupedByApex.end()) {
-            ChromatographicPeak storedPeak = it->second;
+            ChromatographicPeak& storedPeak = it->second;
             if (tryPeak.isMbrPeak && &storedPeak == nullptr) {
                 continue;
             }
@@ -1137,16 +1141,14 @@ void runErrorChecking(const string& spectraFile, CruxLFQResults& lfqResults) {
 
         } else {
             errorCheckedPeaksGroupedByApex.insert({apexImsPeak, tryPeak});
+            apexOrder.push_back(apexImsPeak);
         }
     }
     // Assuming 'errorCheckedPeaks' is a std::vector and
     // 'errorCheckedPeaksGroupedByApex' is a std::map
 
-    for (const auto& pair : errorCheckedPeaksGroupedByApex) {
-        const ChromatographicPeak& value = pair.second;
-        if (&value != nullptr) {
-            errorCheckedPeaks.push_back(value);
-        }
+    for (const auto& apex : apexOrder) {
+        errorCheckedPeaks.push_back(errorCheckedPeaksGroupedByApex.at(apex));
     }
 
     lfqResults.Peaks[spectraFile] = errorCheckedPeaks;

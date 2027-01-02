@@ -252,7 +252,7 @@ struct ChromatographicPeak {
             // Order the mergedIdentifications by PosteriorErrorProbability
             // This is redundant in our case since the PosteriorErrorProbability will be zero for all Identifications
             // TODO perhaps this block of code should be removed.
-            std::sort(mergedIdentifications.begin(), mergedIdentifications.end(), [](const Identification &a, const Identification &b) { return a.posteriorErrorProbability < b.posteriorErrorProbability; });
+            std::stable_sort(mergedIdentifications.begin(), mergedIdentifications.end(), [](const Identification &a, const Identification &b) { return a.posteriorErrorProbability < b.posteriorErrorProbability; });
 
             // Set the mergedIdentifications as the new Identifications for this feature
             identifications = mergedIdentifications;

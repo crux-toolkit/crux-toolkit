@@ -83,6 +83,22 @@
     <h4>Minor changes</h4>
     <ul>
 	  <li>29 December 2026: Updated to Comet 2026.03.1. </li>
+      <li>2 January 2027: <code>crux lfq</code> no longer gives a peak that
+      fits two peptides to only one of them (issue #793). Before, one peptide
+      got the whole intensity and the other was <code>NotDetected</code>, and
+      which one could change with the folder of the spectrum file and with
+      <code>--num-threads</code>. <strong>Now both get intensity 0 and the
+      detection type <code>MSMSAmbiguousPeakfinding</code>, so a peptide that
+      had such a peak to itself loses that value.</strong> With
+      <code>--quantify-ambiguous-peptides T</code>, which had no effect on
+      these peaks before, both get the intensity of the whole peak. In
+      <code>crux-lfq-peaks.txt</code>, <code>PSMs Mapped</code> now counts
+      every PSM of a peak, the retention time, charge and m/z are those of the
+      PSM with the lowest scan number, and <code>Num Charge States
+      Observed</code> can change. With <code>--integrate T</code>, the
+      intensity of a peak with several PSMs can also change, because it now
+      covers the scans found for each of them. The output no longer depends on
+      the number of threads or the order of the PSM file.</li>
       <li>1 January 2027: Retention times are now in minutes in all
       tab-delimited and pin files, whatever the input format (issue #753).
       Before, <code>tide-search</code> and the commands that read its output
