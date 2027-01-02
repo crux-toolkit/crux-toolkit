@@ -2261,7 +2261,7 @@ InitStringParam("protein-name-separator", ",",
                   "The factor by which the intensity of the isotopic peak must be greater than the intensity of the next highest peak in order to be considered a true peak.  Default = 6.0.",
                   "Used by LFQ.", true);
   InitBoolParam("quantify-ambiguous-peptides", false,
-                "Indicate whether to quantify peptides that are not unique to a single protein (T) or not (F).  Default = F.",
+                "What to do with a peak that fits more than one peptide. T gives each of these peptides the intensity of the whole peak, and F gives them 0. In both cases they are marked MSMSAmbiguousPeakfinding. A peptide that also has a peak of its own keeps the intensity of that peak. With F, it does so only if the shared peak is at most 30% of the two together.  Default = F.",
                 "Used by LFQ.", true);
   InitBoolParam("use-shared-peptides-for-protein-quant", false,
                 "Indicate whether to use peptides that are shared between proteins when quantifying proteins (T) or not (F).  Default = F.",

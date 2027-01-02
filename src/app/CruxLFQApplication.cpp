@@ -116,6 +116,8 @@ int CruxLFQApplication::main(const string& psm_file, const vector<string>& spec_
         uniqueIdentifications.insert(id);
     }
     std::copy(uniqueIdentifications.begin(), uniqueIdentifications.end(), std::back_inserter(allIdentifications));
+    // The order of an unordered_set depends on the paths of the files (#793).
+    std::sort(allIdentifications.begin(), allIdentifications.end());
 
     lfqResults.setPeptideModifiedSequencesAndProteinGroups(allIdentifications);
 

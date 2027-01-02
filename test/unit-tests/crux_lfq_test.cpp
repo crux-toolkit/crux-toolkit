@@ -315,6 +315,29 @@ TEST(ChromatographicPeakTest, MergeFeatureWithAddsEnvelopes) {
     EXPECT_DOUBLE_EQ(peak1.intensity, 200.0);  // apex of merged = 200
 }
 
+// Two peptides with the same apex: the peak lists both (#793).
+TEST(RunErrorCheckingTest, KeepsBothPeptidesOfASharedPeak) {
+    for (bool swap : {false, true}) {
+        ChromatographicPeak peak1(makeId(swap ? "PEPTDIEK" : "PEPTIDEK"), false, "file.mzML");
+        ChromatographicPeak peak2(makeId(swap ? "PEPTIDEK" : "PEPTDIEK"), false, "file.mzML");
+        IndexedMassSpectralPeak apex(500.0, 100.0, 0, 1, 1.0);
+        peak1.isotopicEnvelopes.emplace_back(apex, 2, 200.0);
+        peak2.isotopicEnvelopes.emplace_back(apex, 2, 200.0);
+
+        CruxLFQResults results(std::vector<std::string>{"file.mzML"});
+        results.Peaks["file.mzML"] = {peak1, peak2};
+        runErrorChecking("file.mzML", results);
+
+        ASSERT_EQ(results.Peaks["file.mzML"].size(), 1u);
+        const ChromatographicPeak& merged = results.Peaks["file.mzML"][0];
+        ASSERT_EQ(merged.identifications.size(), 2u);
+        EXPECT_EQ(merged.identifications[0].sequence, peak1.identifications[0].sequence);
+        EXPECT_EQ(merged.identifications[1].sequence, peak2.identifications[0].sequence);
+        EXPECT_EQ(merged.NumIdentificationsByBaseSeq, 2);
+        EXPECT_DOUBLE_EQ(merged.intensity, 100.0);
+    }
+}
+
 // ============================================================
 // LFQPeptides
 // ============================================================

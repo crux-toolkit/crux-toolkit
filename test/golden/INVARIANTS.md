@@ -73,3 +73,4 @@ Each cell is one of:
 
 - **assign-confidence's score.** For tide-search input, assign-confidence computes q-values from `tailor score`, not XCorr. Its log says "Automatically detected score type: tailor score". So `monotone_qvalues` sorts by `tailor score`. Sorted by XCorr, the q-values aren't monotone, which is expected.
 - **Retention time.** A scan with no retention time in the spectrum file has an empty field, or `nan` in a pin, never 0 (#716, #752). `test_retention_time.py` checks every row against the spectrum file. Times are in minutes, whatever the input format (#753); `test_retention_time_units.py` checks that.
+- **Shared peaks in `crux lfq`.** A peak that fits two peptides is reported as ambiguous for both, and the output is the same for any folder, thread count and order of PSMs (#793). `test_lfq_shared_peaks.py` checks the intensities against values worked out by hand.
