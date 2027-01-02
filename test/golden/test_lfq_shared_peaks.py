@@ -18,8 +18,9 @@ C13 = 1.0033548381
 WATER = 18.0105646863
 RESIDUES = {"A": 71.0371137878, "D": 115.0269430320, "E": 129.0425930962,
             "G": 57.0214637236, "I": 113.0840639785, "K": 128.0949630177,
-            "L": 113.0840639785, "P": 97.0527638520, "T": 101.0476784729,
+            "L": 113.0840639785, "M": 131.0404846, "P": 97.0527638520, "T": 101.0476784729,
             "V": 99.0684139143}
+OXIDATION = 15.9949
 
 # The same residues in another order, so the same mass.
 FIRST, SECOND = "PEPTIDEK", "PEPTDIEK"
@@ -39,10 +40,18 @@ SHAPE = (0.1, 0.3, 0.7, 1, 0.6, 0.2, 0.1)
 MS1_SCANS = range(10, 271, 10)
 
 
-def _write_inputs(workdir, psms, later_peak=LARGE_LATER_PEAK):
-  """psms: [(scan, peptide)], all with charge 2."""
+def _mass(peptide):
+  bare = peptide.replace(f"[{OXIDATION}]", "")
+  return (sum(RESIDUES[aa] for aa in bare) + WATER
+          + OXIDATION * peptide.count("["))
+
+
+def _write_inputs(workdir, psms, later_peak=LARGE_LATER_PEAK, shared=FIRST,
+                  shared_peak=SHARED_PEAK):
+  """psms: [(scan, peptide)], all with charge 2. shared: a peptide with the
+  mass of the shared peak."""
   def isotopes(peptide, top, height):
-    mass = sum(RESIDUES[aa] for aa in peptide) + WATER
+    mass = _mass(peptide)
     return [((mass + i * C13) / 2 + PROTON, intensity * height)
             for i, intensity in enumerate(top)]
 
@@ -51,10 +60,10 @@ def _write_inputs(workdir, psms, later_peak=LARGE_LATER_PEAK):
     peaks = [(300.0, 50.0)]
     if scan <= 70:
       height = SHAPE[scan // 10 - 1]
-      peaks += isotopes(FIRST, SHARED_PEAK, height)
+      peaks += isotopes(shared, shared_peak, height)
       peaks += isotopes(OTHER, OTHER_PEAK, height)
     elif scan >= 210:
-      peaks += isotopes(FIRST, later_peak, SHAPE[scan // 10 - 21])
+      peaks += isotopes(shared, later_peak, SHAPE[scan // 10 - 21])
     data.append((scan, None, None, sorted(peaks)))
   rtinputs.write_mzml(workdir / "x.mzML", data, "minute",
                       {scan: scan / 10 for scan in MS1_SCANS})
@@ -64,8 +73,21 @@ def _write_inputs(workdir, psms, later_peak=LARGE_LATER_PEAK):
       (f"target_0_{scan}_2_1", "x.mzML", "1", "0.001", "0.001",
        f"K.{peptide}.A", f"protein_{peptide}", str(scan / 10))
       for scan, peptide in psms]
-  (workdir / "psms.txt").write_text(
-      "".join("\t".join(row) + "\n" for row in rows), newline="\n")
+  _write_table(workdir / "psms.txt", rows)
+  # The same PSMs in the other format
+  columns = ("scan", "charge", "spectrum precursor m/z", "peptide mass",
+             "sequence", "unmodified sequence", "spectrum neutral mass",
+             "retention time", "tdc q-value", "protein id", "file")
+  rows = [columns] + [
+      (scan, 2, _mass(peptide) / 2 + PROTON, _mass(peptide), peptide,
+       peptide.replace(f"[{OXIDATION}]", ""), _mass(peptide), scan / 10,
+       0.001, f"protein_{peptide}", "x.mzML") for scan, peptide in psms]
+  _write_table(workdir / "psms-ac.txt", rows)
+
+
+def _write_table(path, rows):
+  path.write_text("".join("\t".join(map(str, row)) + "\n" for row in rows),
+                  newline="\n")
 
 
 def _read(path):
@@ -73,11 +95,14 @@ def _read(path):
     return list(csv.DictReader(f, delimiter="\t"))
 
 
-def _lfq(crux, workdir, *args):
+PSM_FILES = {"percolator": "psms.txt", "assign-confidence": "psms-ac.txt"}
+
+
+def _lfq(crux, workdir, *args, psm_format="percolator"):
   """Return {peptide: (intensity, detection type)} and the rows of peaks."""
-  run_crux_in(crux, workdir, "lfq", "--psm-file-format", "percolator",
+  run_crux_in(crux, workdir, "lfq", "--psm-file-format", psm_format,
               "--is-psm-filtered", "T", "--output-dir", "out", *args,
-              "psms.txt", "x.mzML")
+              PSM_FILES[psm_format], "x.mzML")
   peptides = {row["Sequence"]: (float(row["Intensity_x.mzML"]),
                                 row["Detection Type_x.mzML"])
               for row in _read(workdir / "out" / "crux-lfq-mod-pep.txt")}
@@ -121,6 +146,23 @@ def test_peptide_with_its_own_peak_too(crux, tmp_path, later_peak, quantify,
       FIRST: expected,
       SECOND: (8000 if quantify == "T" else 0, AMBIGUOUS),
       OTHER: (16200, "MSMS")}
+
+
+@pytest.mark.parametrize("quantify,intensity", [("F", 0), ("T", 10000)])
+@pytest.mark.parametrize("psm_format", PSM_FILES)
+def test_same_peptide_modified_at_two_positions(crux, tmp_path, psm_format,
+                                                quantify, intensity):
+  """Both forms have the same sequence without modifications. For this larger
+  peptide, crux lfq adds four isotope peaks: 20000 / 2 = 10000."""
+  forms = (f"M[{OXIDATION}]PEPMTIDEK", f"MPEPM[{OXIDATION}]TIDEK")
+  _write_inputs(tmp_path, [(35, forms[0]), (38, forms[1]), (36, OTHER)],
+                shared=forms[0], shared_peak=(10000, 6000, 2800, 1200))
+  peptides, _ = _lfq(crux, tmp_path, "--mods-spec", "2M+15.9949",
+                     "--quantify-ambiguous-peptides", quantify,
+                     psm_format=psm_format)
+  assert peptides == {forms[0]: (intensity, AMBIGUOUS),
+                      forms[1]: (intensity, AMBIGUOUS),
+                      OTHER: (16200, "MSMS")}
 
 
 # ------------------------------------------------- the same output every time

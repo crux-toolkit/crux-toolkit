@@ -227,7 +227,9 @@ struct ChromatographicPeak {
 
         for (const Identification &id : identifications) {
             distinctBaseSequences.insert(id.sequence);
-            distinctModifiedSequences.insert(id.modifications);
+            // Not id.modifications: from an assign-confidence file, that is the
+            // sequence without its modifications (#793).
+            distinctModifiedSequences.insert(id.sequence);
         }
         NumIdentificationsByBaseSeq = distinctBaseSequences.size();
         NumIdentificationsByFullSeq = distinctModifiedSequences.size();

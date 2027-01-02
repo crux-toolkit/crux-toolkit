@@ -32,7 +32,7 @@ Measured on 2027-01-02 with the build of #792, one Percolator PSM file and `2010
 - **Match-between-runs.** It isn't implemented in Crux, so the branches for MBR peaks in `runErrorChecking` stay as they are.
 - **Splitting a shared peak's intensity between its peptides.** That would be a new method.
 - **How peaks are found, cut and integrated.**
-- **Peptides with the same sequence but different modifications.** `crux lfq` groups by sequence in some places and by modified sequence in others. If this turns out to matter for shared peaks, record it and ask, rather than change it here.
+- **Peptides with the same sequence but different modifications.** `crux lfq` groups by sequence in some places and by modified sequence in others. If this turns out to matter for shared peaks, record it and ask, rather than change it here. *(It did matter. The user chose to fix the shared-peak case here: see the results in `validation.md`.)*
 - **#794** (MGF crash) is Phase 41a.
 
 ## Decisions (confirmed with the user before this directory was written)

@@ -52,12 +52,12 @@ Local checks on Linux, 2027-01-02. CI on four platforms and the red run are stil
 | 1. Shared peak | PASS. On the hand-made file, all intensities equal the values worked out by hand, with `--quantify-ambiguous-peptides` F and T, and on both sides of the 30% rule. EGVVECSFVK and EYQELMNVK are both ambiguous on the K562 file. |
 | 2. Same output every time | PASS. Byte-identical for two folders, 1, 3 and 4 threads, a repeated run with 4 threads and a reversed PSM file. With `--normalize T`, 1 and 4 threads agree, as they already did before. |
 | 3. Nothing else changes | PASS, with one more kind of change than listed above: `Num Charge States Observed` in 2 rows, because a merged peak has the charge states found for all its PSMs. On the K562 file, only the two peptides change in `crux-lfq-mod-pep.txt`. |
-| 4. The checks can fail | PASS locally: with the build of #792, 9 of the 10 tests in `test_lfq_shared_peaks.py` fail. The one with `--normalize T` passes. |
-| 5. Platforms and docs | Linux: `ctest` 72/72, golden 121 passed and 6 expected failures, smoke 135/135 after updating two expected files. Docs written. |
+| 4. The checks can fail | PASS locally: with the build of #792, 13 of the 14 tests in `test_lfq_shared_peaks.py` fail. The one with `--normalize T` passes. With only the merge fixed, the two tests for the `assign-confidence` format fail. |
+| 5. Platforms and docs | Linux: `ctest` 72/72, golden 125 passed and 6 expected failures, smoke 135/135 after updating two expected files. Docs written. |
 
 Expected files: only `pipeline-lfq-mod-pep.txt` and `pipeline-lfq-peaks.txt` change. The first has 4 changed peptides in 2 shared peaks (ILNPEEIEK and YGVSGYPTLK share the other one). The second has 76 changed rows out of 657: 74 show the changes listed above, and 2 are the shared peaks. No peak intensity changes. The rows are also in the new fixed order.
 
 Found on the way:
 
 - **`--integrate T` changes more.** Merged peaks cover the scans found for each of their PSMs, so the intensity of 30 of 494 peptides changes on the K562 file. The release note says so.
-- **Two forms of one peptide, in the `assign-confidence` format.** M[15.9949]PEPMTIDEK and MPEPM[15.9949]TIDEK share a peak. In the `percolator` format both are ambiguous. In the `assign-confidence` format one still gets everything and the other is `NotDetected`, because `crux lfq` counts unmodified sequences there. The result no longer depends on folder or threads. This was listed as out of scope, to be recorded and decided by the user.
+- **Two forms of one peptide, in the `assign-confidence` format.** M[15.9949]PEPMTIDEK and MPEPM[15.9949]TIDEK share a peak. In the `percolator` format both became ambiguous. In the `assign-confidence` format one still got everything and the other was `NotDetected`, because `crux lfq` compared the sequences without their modifications there. This was listed as out of scope, to be decided by the user, who chose to fix it in this branch. Both formats now agree.
