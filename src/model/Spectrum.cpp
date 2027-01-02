@@ -398,6 +398,23 @@ bool Spectrum::parseMstoolkitSpectrum
 }
 
 /**
+ * \returns a retention time from proteowizard in minutes, whatever its unit.
+ */
+static double pwizTimeInMinutes(const pzd::CVParam& time, int scan) {
+  const double value = time.valueAs<double>();
+  if (time.units == pzd::UO_minute || time.units == pzd::MS_minute_OBSOLETE) {
+    return value; // exactly as in the file
+  }
+  const double seconds = time.timeInSeconds(); // 0 if not a unit of time
+  if (seconds == 0 && value != 0) {
+    carp(CARP_FATAL, "The retention time of scan %d has the unit '%s', which "
+         "is not a unit of time.", scan,
+         time.units == pzd::CVID_Unknown ? "unknown" : time.unitsName().c_str());
+  }
+  return RetentionTime::FromSeconds(seconds);
+}
+
+/**
  * Transfer values from a proteowizard SpectrumInfo object to the
  * crux spectrum.
  */
@@ -424,11 +441,11 @@ bool Spectrum::parsePwizSpecInfo(
   //  MS_retention_time = 1000894,
   /// retention time: A time interval from the start of chromatography when an analyte exits a chromatographic column.
   if (pwiz_spectrum->hasCVParam(pwiz::msdata::MS_retention_time)) {   
-    retention_time_ = pwiz_spectrum->cvParam(pwiz::msdata::MS_retention_time).valueAs<double>();
+    retention_time_ = pwizTimeInMinutes(pwiz_spectrum->cvParam(pwiz::msdata::MS_retention_time), firstScan);
   // MS_scan_start_time = 1000016,
   /// scan start time: The time that an analyzer started a scan, relative to the start of the MS run.    
   } else if (!pwiz_spectrum->scanList.empty() && pwiz_spectrum->scanList.scans[0].hasCVParam(pwiz::msdata::MS_scan_start_time)) {   
-    retention_time_ = pwiz_spectrum->scanList.scans[0].cvParam(pwiz::msdata::MS_scan_start_time).valueAs<double>();
+    retention_time_ = pwizTimeInMinutes(pwiz_spectrum->scanList.scans[0].cvParam(pwiz::msdata::MS_scan_start_time), firstScan);
   }
   // The following does not work.
   // } else if (pwiz_spectrum->scanList.scans[0].hasCVParam(pwiz::msdata::MS_retention_time)) {   

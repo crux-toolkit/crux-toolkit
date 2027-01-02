@@ -40,7 +40,7 @@ The row order is the order Crux writes. Golden runs pin anything that changes it
 | `file` | `exact` | Input file name, passed by relative name. |
 | `scan` | `exact` | Scan number from the spectrum file. |
 | `charge` | `exact` | Integer charge state. |
-| `retention time` | `rel` | Real value carried over from the spectrum file; empty if the scan has none. |
+| `retention time` | `rel` | Minutes, from the spectrum file; empty if the scan has none. |
 | `spectrum precursor m/z` | `abs_da` | Mass (m/z). |
 | `spectrum neutral mass` | `abs_da` | Mass (Da). |
 | `peptide mass` | `abs_da` | Mass (Da). |
@@ -72,7 +72,7 @@ The row order is the order Crux writes. Golden runs pin anything that changes it
 | `file` | `exact` | Input file name. |
 | `scan` | `exact` | Scan number. |
 | `charge` | `exact` | Integer charge state. |
-| `retention time` | `rel` | Real value; empty if the scan has none. |
+| `retention time` | `rel` | Minutes; empty if the scan has none. |
 | `spectrum precursor m/z` | `abs_da` | Mass (m/z). |
 | `spectrum neutral mass` | `abs_da` | Mass (Da). |
 | `peptide mass` | `abs_da` | Mass (Da). |
@@ -101,7 +101,7 @@ The row order is the order Crux writes. Golden runs pin anything that changes it
 | `Label` | `exact` | 1 for target, -1 for decoy. |
 | `filename` | `exact` | Input file name. |
 | `ScanNr` | `exact` | Scan number. |
-| `rt` | `rel` (NaN allowed) | Real value; `nan` if the scan has none, because Percolator stops on an empty field here. |
+| `rt` | `rel` (NaN allowed) | Minutes; `nan` if the scan has none, because Percolator stops on an empty field here. |
 | `ExpMass` | `abs_da` | Mass (Da, M+H). |
 | `CalcMass` | `abs_da` | Mass (Da, M+H). |
 | `deltLCn` | `rel` | Score difference. |
@@ -140,4 +140,4 @@ The row order is the order Crux writes. Golden runs pin anything that changes it
 | `posterior_error_prob` | `qvalue` | Posterior error probability; its rank order must hold, as for q-values. |
 | `peptide` | `exact` | Peptide with flanking residues. |
 | `proteinIds` | `exact` | Protein identifiers. |
-| `rt` | `rel` | Retention time; empty if the scan has none. |
+| `rt` | `rel` | Minutes; empty if the scan has none. |

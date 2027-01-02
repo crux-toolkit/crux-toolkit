@@ -20,7 +20,7 @@ message Spectrum {
 
   optional int32 scan_id = 5;   // This is used to store scan_id
   optional double precursor_m_z = 6;
-  optional double rtime = 8;
+  optional double rtime = 8; // in minutes
   repeated int32 charge_state = 7 [packed = true]; // may as well use packed
   
   optional int32 ms1_spectrum_number = 9;

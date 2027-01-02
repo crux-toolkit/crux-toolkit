@@ -289,7 +289,7 @@ void SQTReader::parseLocus(const string& line) {
 void SQTReader::parseInfo(const string& line) {
   // Parse 'I' (information) lines. These may contain retention time info.
   // Format: I\t<key>\t<value>
-  // Example: I\tRTime\t644.634
+  // Example: I\tRTime\t10.7439, in minutes as in ms2 files
   vector<string> tokens = StringUtils::Split(line, '\t');
   if (tokens.size() >= 3 && tokens[1] == "RTime" && current_spectrum_ != NULL) {
     double rtime;
