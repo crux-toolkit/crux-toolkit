@@ -116,7 +116,15 @@ Legend: 🔴 silent wrong results · 🟠 crash/data loss · 🟡 build/platform
 - **Done when:** pwiz, MSToolkit, pepXML and SQT readers all yield RT in one
   documented unit, checked on files whose RT is in seconds and in minutes.
 
+### Phase 8c — crux lfq: a peak shared by two peptides · #793
+- One peptide gets the whole peak and the other is lost. Which one depends on
+  the spectrum file's folder and on `num-threads`.
+- **Done when:** a shared peak is reported as ambiguous for both peptides, and
+  the output is the same for any folder and thread count.
+
 ### Phase 9 — TMT static-mod mass offset · #435, #453
+- **Partly excluded:** #453 is closed and assigned to caspilton among others,
+  so only #435 is worked on here.
 - Spectrum neutral mass and peptide mass are off by multiples of the static
   mod (likely the same root cause in both issues).
 - **Done when:** masses equal hand-computed values for TMT and non-TMT
@@ -233,6 +241,10 @@ Legend: 🔴 silent wrong results · 🟠 crash/data loss · 🟡 build/platform
 - **Done when:** a run starts by clearing its own outputs, and produces only
   the documented files.
 
+### Phase 41a — MGF files with CRLF and blank lines crash Comet · #794
+- **Done when:** `comet` and `tide-search --spectrum-parser mstoolkit` read
+  `test.mgf`, and give the same results as for its copy with LF line endings.
+
 ---
 
 ## Stage D — Build and platform 🟡
@@ -331,4 +343,4 @@ All 95 open issues appear above exactly once:
 
 Issues opened after the 2026-10-30 snapshot are listed here when they are
 added to a phase: #754 (Phase 1a), #755 (Phase 1b), #756 (Phase 2a),
-#752 (Phase 8a), #753 (Phase 8b).
+#752 (Phase 8a), #753 (Phase 8b), #793 (Phase 8c), #794 (Phase 41a).
